@@ -450,7 +450,7 @@
   rdfs:comment "当該synsetは相手synsetの事例である"@ja ;
   owl:inverseOf :instance_hypernym .
 
-:instrument a :SynsetRelType ;
+:instrument a :SynsetRelType, :SenseRelType ;
   rdfs:label "instrument"@en ;
   rdfs:comment "A concept which is the instrument necessary for the action or event expressed by a given concept."@en ;
   owl:inverseOf :involved_instrument .
@@ -515,7 +515,7 @@
   rdfs:comment "X takes place during or as part of Y, and whenever X takes place, Y takes place"@en ;
   owl:inverseOf :subevent .
 
-:location a :SynsetRelType ;
+:location a :SynsetRelType, :SenseRelType ;
   rdfs:label "location"@en ;
   rdfs:comment "A concept which is the place where the event expressed by a given concept happens."@en ;
   owl:inverseOf :involved_location .
@@ -586,7 +586,7 @@
   rdfs:comment "A relation between an adjectival X (quantifier/determiner) and a nominal (pronominal) Y"@en ;
   owl:inverseOf :restricted_by .
 
-:result a :SynsetRelType ;
+:result a :SynsetRelType, :SenseRelType ;
   rdfs:label "result"@en ;
   rdfs:comment "A concept which comes into existence as a result of a given concept."@en ;
   owl:inverseOf :involved_result .
@@ -622,67 +622,67 @@
   rdfs:comment "A concept which is the place where the action or event expressed by a given concept leads to."@en ;
   owl:inverseOf :involved_target_direction .
 
-:feminine a :SynsetRelType ;
+:feminine a :SynsetRelType, :SenseRelType ;
   rdfs:label "feminine form"@en ;
   rdfs:comment "A concept used to refer to female members of a class"@en ;
   owl:inverseOf :has_feminine .
 
-:has_feminine a :SynsetRelType ;
+:has_feminine a :SynsetRelType, :SenseRelType ;
   rdfs:label "has feminine form"@en ;
   rdfs:comment "A concept which has a special concept for female members of its class"@en ;
   owl:inverseOf :feminine .
 
-:masculine a :SynsetRelType ;
+:masculine a :SynsetRelType, :SenseRelType ;
   rdfs:label "masculine form"@en ;
   rdfs:comment "A concept used to refer to male members of a class"@en ;
   owl:inverseOf :has_masculine .
 
-:has_masculine a :SynsetRelType ;
+:has_masculine a :SynsetRelType, :SenseRelType ;
   rdfs:label "has masculine form"@en ;
   rdfs:comment "A concept which has a special concept for male members of its class"@en ;
   owl:inverseOf :masculine .
 
-:young a :SynsetRelType ;
+:young a :SynsetRelType, :SenseRelType ;
   rdfs:label "young form"@en ;
   rdfs:comment "A concept used to refer to young members of a class"@en ;
   owl:inverseOf :has_young .
 
-:has_young a :SynsetRelType ;
+:has_young a :SynsetRelType, :SenseRelType ;
   rdfs:label "has young form"@en ;
   rdfs:comment "A concept which has a special concept for young members of its class"@en ;
   owl:inverseOf :young .
 
-:diminutive a :SynsetRelType ;
+:diminutive a :SynsetRelType, :SenseRelType ;
   rdfs:label "diminutive"@en ;
   rdfs:comment "A concept used to refer to generally smaller members of a class"@en ;
   owl:inverseOf :has_diminutive .
 
-:has_diminutive a :SynsetRelType ;
+:has_diminutive a :SynsetRelType, :SenseRelType ;
   rdfs:label "has diminutive form"@en ;
   rdfs:comment "A concept which has a special concept for generally smaller members of its class"@en ;
   owl:inverseOf :diminutive .
 
-:augmentative a :SynsetRelType ;
+:augmentative a :SynsetRelType, :SenseRelType ;
   rdfs:label "augmentative"@en ;
   rdfs:comment "A concept used to refer to generally larger members of a class"@en ;
   owl:inverseOf :has_augmentative .
 
-:has_augmentative a :SynsetRelType ;
+:has_augmentative a :SynsetRelType, :SenseRelType ;
   rdfs:label "has augmentative form"@en ;
   rdfs:comment "A concept which has a special concept for generally larger members of its class"@en ;
   owl:inverseOf :augmentative .
 
-:anto_gradable a :SynsetRelType ;
+:anto_gradable a :SynsetRelType, :SenseRelType ;
   rdfs:label "gradable antonym"@en ;
   rdfs:comment "word pairs whose meanings are opposite and which lie on a continuous spectrum"@en ;
   owl:inverseOf :anto_gradable .
 
-:anto_simple a :SynsetRelType ;
+:anto_simple a :SynsetRelType, :SenseRelType ;
   rdfs:label "simple antonym"@en ;
   rdfs:comment "word pairs whose meanings are opposite but whose meanings do not lie on a continuous spectrum"@en ;
   owl:inverseOf :anto_simple .
 
-:anto_converse a :SynsetRelType ;
+:anto_converse a :SynsetRelType, :SenseRelType ;
   rdfs:label "converse antonym"@en ;
   rdfs:comment "word pairs that name or describe a single relationship from opposite perspectives"@en ;
   owl:inverseOf :anto_converse .
@@ -692,31 +692,31 @@
   rdfs:comment "A concept that means the same except for the style or connotation"@en ;
   owl:inverseOf :ir_synonym .
 
-:simple_aspect_ip a :SynsetRelType ;
+:simple_aspect_ip a :SynsetRelType, :SenseRelType ;
   rdfs:label "simple aspect (imperfect to perfect)"@en ;
   rdfs:comment "A concept which is linked to another through a change from imperfective to perfective aspect"@en ;
   owl:inverseOf :simple_aspect_pi .
 
-:secondary_aspect_ip a :SynsetRelType ;
+:secondary_aspect_ip a :SynsetRelType, :SenseRelType ;
   rdfs:label "secondary aspect (imperfect to perfect)"@en ;
   rdfs:comment "A concept which is linked to another through a change in aspect (ip)"@en ;
   owl:inverseOf :secondary_aspect_pi .
 
-:simple_aspect_pi a :SynsetRelType ;
+:simple_aspect_pi a :SynsetRelType, :SenseRelType ;
   rdfs:label "simple aspect (perfect to imperfect)"@en ;
   rdfs:comment "A concept which is linked to another through a change from perfective to imperfective aspect"@en ;
   owl:inverseOf :simple_aspect_ip .
 
-:secondary_aspect_pi a :SynsetRelType ;
+:secondary_aspect_pi a :SynsetRelType, :SenseRelType ;
   rdfs:label "secondary aspect (perfect to imperfect)"@en ;
   rdfs:comment "A concept which is linked to another through a change in aspect (pi)"@en ;
   owl:inverseOf :secondary_aspect_ip .
 
-:material a :SynsetRelType ;
+:material a :SynsetRelType, :SenseRelType ;
   rdfs:label "material"@en ;
   rdfs:comment "A word which is typically the material of a given word (e.g. \"wood\")"@en .
 
-:event a :SynsetRelType ;
+:event a :SynsetRelType, :SenseRelType ;
   rdfs:label "event"@en ;
   rdfs:comment "An noun representing the event of a verb (e.g., \"(a) meet\" - \"(to) meet\")"@en .
 
@@ -728,15 +728,15 @@
   rdfs:label "location"@en ;
   rdfs:comment "A verb derived from the action performed at a place (e.g., \"(a) forge\" - \"(to) forge\")"@en .
 
-:by_means_of a :SynsetRelType ;
+:by_means_of a :SynsetRelType, :SenseRelType ;
   rdfs:label "by means of"@en ;
   rdfs:comment "A word which is typically the means by which something is done (e.g.,g \"deceive\" - \"deception\")"@en .
 
-:undergoer a :SynsetRelType ;
+:undergoer a :SynsetRelType, :SenseRelType ;
   rdfs:label "undergoer"@en ;
   rdfs:comment "A word which is typically the undergoer of a given word (e.g. \"honor\" - \"honoree\")"@en .
 
-:property a :SynsetRelType ;
+:property a :SynsetRelType, :SenseRelType ;
   rdfs:label "property"@en ;
   rdfs:comment "Cause something to have a particular property (e.g., \"magnetize\" - \"magnetization\")"@en .
 
@@ -744,23 +744,23 @@
   rdfs:label "result"@en ;
   rdfs:comment "A word which is typically the result of a given word (e.g. \"nitrify\" - \"nitrate\")"@en .
 
-:state a :SynsetRelType ;
+:state a :SynsetRelType, :SenseRelType ;
   rdfs:label "state"@en ;
   rdfs:comment "A state caused by the verb (e.g., \"sensitize\" - \"sensitization\")"@en .
 
-:uses a :SynsetRelType ;
+:uses a :SynsetRelType, :SenseRelType ;
   rdfs:label "uses"@en ;
   rdfs:comment "A verb that uses a noun (e.g., \"(to) talc\" - \"talc\")"@en .
 
-:destination a :SynsetRelType ;
+:destination a :SynsetRelType, :SenseRelType ;
   rdfs:label "destination"@en ;
   rdfs:comment "The noun indicates the destination of a verb (e.g., \"retire\" - \"retiree\")"@en .
 
-:body_part a :SynsetRelType ;
+:body_part a :SynsetRelType, :SenseRelType ;
   rdfs:label "body part"@en ;
   rdfs:comment "A word which is typically a body part of a given word (e.g. \"finger\")"@en .
 
-:vehicle a :SynsetRelType ;
+:vehicle a :SynsetRelType, :SenseRelType ;
   rdfs:label "vehicle"@en ;
   rdfs:comment "A verb indicating movement with a particular vehicle (e.g., \"(to) ship\" - \"ship\")"@en .
 

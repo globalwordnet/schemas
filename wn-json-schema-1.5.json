@@ -4,7 +4,7 @@
     "required": ["@context", "@graph"],
     "additionalProperties": false,
     "properties": {
-        "@context": { "enum": ["http://globalwordnet.github.io/schemas/wn-json-context-1.0.json"]},
+        "@context": { "enum": ["http://globalwordnet.github.io/schemas/wn-json-context-1.5.json"]},
         "@graph": {
             "type": "array",
             "minItems": 1,
@@ -25,7 +25,7 @@
                     "@id": { "type": "string" },
                     "@type": { "enum": ["lime:Lexicon", "wn:LexiconExtension"] },
                     "label": { "type": "string" },
-                    "language": { "language": "string" },
+                    "language": { "type": "string" },
                     "email": { "type": "string" },
                     "license": { "type": "string" },
                     "version": { "type": "string" },
@@ -271,7 +271,7 @@
                                                                 "destination",
                                                                 "body_part",
                                                                 "vehicle",
-                                                                "other" ]
+                                                                "other", "simple_aspect_ip", "secondary_aspect_ip", "simple_aspect_pi", "secondary_aspect_pi", "feminine", "has_feminine", "masculine", "has_masculine", "young", "has_young", "diminutive", "has_diminutive", "augmentative", "has_augmentative", "anto_gradable", "anto_simple", "anto_converse" ]
                                                         },
                                                         "target": { "type": "string" },
                                                         "status": { "type": "string" }, 
@@ -506,7 +506,7 @@
                                                                 "destination",
                                                                 "body_part",
                                                                 "vehicle",
-                                                                "other" ]
+                                                                "other", "collocation", "simple_aspect_ip", "secondary_aspect_ip", "simple_aspect_pi", "secondary_aspect_pi", "feminine", "has_feminine", "masculine", "has_masculine", "young", "has_young", "diminutive", "has_diminutive", "augmentative", "has_augmentative", "anto_gradable", "anto_simple", "anto_converse" ]
                                                         },
                                                         "target": { "type": "string" },
                                                         "status": { "type": "string" },
@@ -833,7 +833,7 @@
                                                     "target_direction",
                                                     "subevent",
                                                     "is_subevent_of",
-                                                    "antonym"
+                                                    "antonym", "feminine", "has_feminine", "masculine", "has_masculine", "young", "has_young", "diminutive", "has_diminutive", "augmentative", "has_augmentative", "anto_gradable", "anto_simple", "anto_converse", "ir_synonym"
                                                 ]
                                             },
                                             "target": { "type": "string" },
@@ -1003,7 +1003,7 @@
                                                     "target_direction",
                                                     "subevent",
                                                     "is_subevent_of",
-                                                    "antonym"
+                                                    "antonym", "feminine", "has_feminine", "masculine", "has_masculine", "young", "has_young", "diminutive", "has_diminutive", "augmentative", "has_augmentative", "anto_gradable", "anto_simple", "anto_converse", "ir_synonym"
                                                 ]
                                             },
                                             "target": { "type": "string" },

@@ -118,9 +118,9 @@ The set of relations between senses is limited to the following
 * `pertainym`: A relational adjective. Adjectives that are pertainyms are usually defined by such phrases as "of or pertaining to" and do not have antonyms. A pertainym can point to a noun or another pertainym
 * `derivation`: A word that is derived from some other word
 * `domain_topic`: Indicates the category of this word
-* `domain_member_topic`: Indicates a word involved in this category described by this word
+* `has_domain_topic`: Indicates a word involved in this category described by this word
 * `domain_region`: Indicates the region of this word
-* `domain_member_region`: Indicates a word involved in the region described by this word
+* `has_domain_region`: Indicates a word involved in the region described by this word
 * `exemplifies`: Indicates the usage of this word
 * `is_exemplified_by`: Indicates a word involved in the usage described by this word
 * `similar`: Similar, though not necessarily interchangeable
@@ -361,9 +361,9 @@ Synsets need not be language-specific but senses must be
 
 ```xml
             <Sense id="example-sv-2-n-1" synset="example-en-1-n">
-                <SenseExample dc:source="Europarl Corpus">
+                <Example dc:source="Europarl Corpus">
                     Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför
-                </SenseExample>
+                </Example>
             </Sense>
         </LexicalEntry>
     </Lexicon>
@@ -394,7 +394,7 @@ An example of encoding is given below:
 
 ```xml
 <LexicalEntry id="ex-rabbit-n">
-    <Lemma writtenForm="rabbit" partOfSpeech="n"/>
+    <Lemma writtenForm="rabbit" partOfSpeech="n">
         <Pronunciation variety="en-GB-fonxsamp en-US-fonxsamp"
                     audio ="https://path/rabbit.flac">'r\{bIt</Pronunciation>
         <Pronunciation variety="en-AU-fonxsamp" notation="weak vowel merger"
@@ -675,9 +675,9 @@ list below and a `target` and may have Dublin Core properties
 * `pertainym`: A relational adjective. Adjectives that are pertainyms are usually defined by such phrases as "of or pertaining to" and do not have antonyms. A pertainym can point to a noun or another pertainym
 * `derivation`: A word that is derived from some other word
 * `domain_topic`: Indicates the category of this word
-* `domain_member_topic`: Indicates a word involved in this category described by this word
+* `has_domain_topic`: Indicates a word involved in this category described by this word
 * `domain_region`: Indicates the region of this word
-* `domain_member_region`: Indicates a word involved in the region described by this word
+* `has_domain_region`: Indicates a word involved in the region described by this word
 * `exemplifies`: Indicates the usage of this word
 * `is_exemplified_by`: Indicates a word involved in the usage described by this word
 * `collocation`: A lexical item that habitually co-occurs with this word within the semantic context of a synset
@@ -749,9 +749,9 @@ Synset relations are given as for sense relations except the `target` must be th
 * `also`: See also, a reference of weak meaning
 * `attribute`: A noun for which adjectives express values. The noun weight is an attribute, for which the adjectives light and heavy express values.
 * `domain_topic`: Indicates the category of this word
-* `domain_member_topic`: Indicates a word involved in this category described by this word
+* `has_domain_topic`: Indicates a word involved in this category described by this word
 * `domain_region`: Indicates the region of this word
-* `domain_member_region`: Indicates a word involved in the region described by this word
+* `has_domain_region`: Indicates a word involved in the region described by this word
 * `exemplifies`: Indicates the usage of this word
 * `is_exemplified_by`: Indicates a word involved in the usage described by this word
 

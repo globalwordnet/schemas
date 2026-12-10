@@ -232,10 +232,10 @@ pertainym</li>
 <li><code>derivation</code>: A word that is derived from some other
 word</li>
 <li><code>domain_topic</code>: Indicates the category of this word</li>
-<li><code>domain_member_topic</code>: Indicates a word involved in this
+<li><code>has_domain_topic</code>: Indicates a word involved in this
 category described by this word</li>
 <li><code>domain_region</code>: Indicates the region of this word</li>
-<li><code>domain_member_region</code>: Indicates a word involved in the
+<li><code>has_domain_region</code>: Indicates a word involved in the
 region described by this word</li>
 <li><code>exemplifies</code>: Indicates the usage of this word</li>
 <li><code>is_exemplified_by</code>: Indicates a word involved in the
@@ -576,9 +576,9 @@ class="sourceCode xml"><code class="sourceCode xml"><span id="cb12-1"><a href="#
 <p>Synsets need not be language-specific but senses must be</p>
 <div class="sourceCode" id="cb13"><pre
 class="sourceCode xml"><code class="sourceCode xml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;example-sv-2-n-1&quot;</span> <span class="ot">synset=</span><span class="st">&quot;example-en-1-n&quot;</span>&gt;</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">SenseExample</span> <span class="ot">dc:source=</span><span class="st">&quot;Europarl Corpus&quot;</span>&gt;</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">Example</span> <span class="ot">dc:source=</span><span class="st">&quot;Europarl Corpus&quot;</span>&gt;</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                    Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                &lt;/<span class="kw">SenseExample</span>&gt;</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                &lt;/<span class="kw">Example</span>&gt;</span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>            &lt;/<span class="kw">Sense</span>&gt;</span>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">LexicalEntry</span>&gt;</span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Lexicon</span>&gt;</span>
@@ -608,7 +608,7 @@ pronuncation</p>
 <p>An example of encoding is given below:</p>
 <div class="sourceCode" id="cb15"><pre
 class="sourceCode xml"><code class="sourceCode xml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;ex-rabbit-n&quot;</span>&gt;</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;rabbit&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;rabbit&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>&gt;</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">Pronunciation</span> <span class="ot">variety=</span><span class="st">&quot;en-GB-fonxsamp en-US-fonxsamp&quot;</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>                    <span class="ot">audio</span> <span class="ot">=</span><span class="st">&quot;https://path/rabbit.flac&quot;</span>&gt;&#39;r\{bIt&lt;/<span class="kw">Pronunciation</span>&gt;</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">Pronunciation</span> <span class="ot">variety=</span><span class="st">&quot;en-AU-fonxsamp&quot;</span> <span class="ot">notation=</span><span class="st">&quot;weak vowel merger&quot;</span></span>
@@ -1012,10 +1012,10 @@ pertainym</li>
 <li><code>derivation</code>: A word that is derived from some other
 word</li>
 <li><code>domain_topic</code>: Indicates the category of this word</li>
-<li><code>domain_member_topic</code>: Indicates a word involved in this
+<li><code>has_domain_topic</code>: Indicates a word involved in this
 category described by this word</li>
 <li><code>domain_region</code>: Indicates the region of this word</li>
-<li><code>domain_member_region</code>: Indicates a word involved in the
+<li><code>has_domain_region</code>: Indicates a word involved in the
 region described by this word</li>
 <li><code>exemplifies</code>: Indicates the usage of this word</li>
 <li><code>is_exemplified_by</code>: Indicates a word involved in the
@@ -1093,10 +1093,10 @@ interchangeable</li>
 The noun weight is an attribute, for which the adjectives light and
 heavy express values.</li>
 <li><code>domain_topic</code>: Indicates the category of this word</li>
-<li><code>domain_member_topic</code>: Indicates a word involved in this
+<li><code>has_domain_topic</code>: Indicates a word involved in this
 category described by this word</li>
 <li><code>domain_region</code>: Indicates the region of this word</li>
-<li><code>domain_member_region</code>: Indicates a word involved in the
+<li><code>has_domain_region</code>: Indicates a word involved in the
 region described by this word</li>
 <li><code>exemplifies</code>: Indicates the usage of this word</li>
 <li><code>is_exemplified_by</code>: Indicates a word involved in the
