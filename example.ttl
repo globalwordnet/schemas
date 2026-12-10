@@ -1,6 +1,6 @@
 @prefix cc: <http://creativecommons.org/ns#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
-@prefix ili: <http://ili.globalwordnet.org/ili/> .
+@prefix iliid: <http://ili.globalwordnet.org/ili/> .
 @prefix lime: <http://www.w3.org/ns/lemon/lime#> .
 @prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -62,7 +62,7 @@
 <#example-en-10161911-n> a ontolex:LexicalConcept ;
   wn:partOfSpeech wn:noun ;
   skos:inScheme <#example-en> ;
-  wn:ili ili:i90287 ;
+  wn:ili iliid:i90287 ;
   wn:definition [
     rdf:value "the father of your father or mother"@en
   ] .

@@ -2,7 +2,7 @@
     "@context": {
         "cc": "http://creativecommons.org/ns#",
         "dc": "http://purl.org/dc/terms/",
-        "ili": "http://ili.globalwordnet.org/ili/",
+        "iliid": "http://ili.globalwordnet.org/ili/",
         "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
         "lime": "http://www.w3.org/ns/lemon/lime#",
         "ontolex": "http://www.w3.org/ns/lemon/ontolex#",
