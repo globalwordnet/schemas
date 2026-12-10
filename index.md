@@ -377,6 +377,25 @@ An example of encoding is given below:
          </LexicalEntry>
 
 
+***Example offsets***
+
+An `<Example>` may have an `offsets` attribute marking where the lemma occurs in the text of the example. Each span is a `start:end` pair of zero-indexed character offsets. The end offset is exclusive, like a Python slice, and offsets count Unicode code points, not bytes or UTF-16 code units:
+
+        <Sense id="ex-do-justice-v-1" synset="do-justice-1-v">
+            <Example offsets="11:14,33:40">The diners did the food and wine justice</Example>
+        </Sense>
+
+Commas separate the parts of a single discontinuous occurrence, as above. Spaces separate multiple occurrences, if the lemma appears more than once in the same example:
+
+        <Example offsets="4:7 25:28">The dog chased the other dog</Example>
+
+The two may be combined:
+
+        <Example offsets="3:6,11:18 25:28,33:40">We did him justice, they did her justice</Example>
+
+The offsets index the text content of the `<Example>` element exactly, so the text must not be indented or wrapped inside the element. The attribute may also be used on examples of synsets, where it marks the lemma in the same way. In JSON and RDF it is given as the string-valued property `offsets`, with the same format.
+
+
 **Wordnet Extensions**
 
 A file may contain a lexicon extension which serves to augment an existing lexicon with new lexical entries, synsets, senses, relations, etc.
