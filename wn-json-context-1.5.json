@@ -245,7 +245,7 @@
         "subordinating_conjunction": { "@id": "wn:subordinating_conjunction" },
         "auxiliary": { "@id": "wn:auxiliary" },
         "other": { "@id": "wn:other" },
-        "unknown": { "@id": "wn:unknown" },
+        "unknown": { "@id": "wn:unknown" }
 
 
      }
