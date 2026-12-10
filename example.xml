@@ -133,7 +133,7 @@
              dc:publisher="Global Wordnet Association">
         <!-- The list of lexical entries (words) in your wordnet -->
         <LexicalEntry id="w4">
-            <Lemma writtenForm="farfar" partOfSpeech="n"/>
+            <Lemma writtenForm="farfar" partOfSpeech="n" reconstructed="false"/>
             <Form  writtenForm="farfäder">
                 <Tag category="penn">NNS</Tag>
             </Form>
