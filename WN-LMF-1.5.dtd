@@ -235,7 +235,9 @@
   subcategorizationFrame CDATA #REQUIRED
   senses IDREFS #IMPLIED>
 <!ELEMENT Count (#PCDATA)>
+<!-- xml:space has no effect on Count; it is kept for compatibility with 1.4 -->
 <!ATTLIST Count
+    xml:space (default|preserve) "default"
     dc:contributor CDATA #IMPLIED
     dc:coverage CDATA #IMPLIED
     dc:creator CDATA #IMPLIED
