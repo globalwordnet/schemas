@@ -118,9 +118,9 @@ The set of relations between senses is limited to the following
 * `pertainym`: A relational adjective. Adjectives that are pertainyms are usually defined by such phrases as "of or pertaining to" and do not have antonyms. A pertainym can point to a noun or another pertainym
 * `derivation`: A word that is derived from some other word
 * `domain_topic`: Indicates the category of this word
-* `domain_member_topic`: Indicates a word involved in this category described by this word
+* `has_domain_topic`: Indicates a word involved in this category described by this word
 * `domain_region`: Indicates the region of this word
-* `domain_member_region`: Indicates a word involved in the region described by this word
+* `has_domain_region`: Indicates a word involved in the region described by this word
 * `exemplifies`: Indicates the usage of this word
 * `is_exemplified_by`: Indicates a word involved in the usage described by this word
 * `similar`: Similar, though not necessarily interchangeable
@@ -361,9 +361,9 @@ Synsets need not be language-specific but senses must be
 
 ```xml
             <Sense id="example-sv-2-n-1" synset="example-en-1-n">
-                <SenseExample dc:source="Europarl Corpus">
+                <Example dc:source="Europarl Corpus">
                     Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför
-                </SenseExample>
+                </Example>
             </Sense>
         </LexicalEntry>
     </Lexicon>
@@ -394,7 +394,7 @@ An example of encoding is given below:
 
 ```xml
 <LexicalEntry id="ex-rabbit-n">
-    <Lemma writtenForm="rabbit" partOfSpeech="n"/>
+    <Lemma writtenForm="rabbit" partOfSpeech="n">
         <Pronunciation variety="en-GB-fonxsamp en-US-fonxsamp"
                     audio ="https://path/rabbit.flac">'r\{bIt</Pronunciation>
         <Pronunciation variety="en-AU-fonxsamp" notation="weak vowel merger"
@@ -675,9 +675,9 @@ list below and a `target` and may have Dublin Core properties
 * `pertainym`: A relational adjective. Adjectives that are pertainyms are usually defined by such phrases as "of or pertaining to" and do not have antonyms. A pertainym can point to a noun or another pertainym
 * `derivation`: A word that is derived from some other word
 * `domain_topic`: Indicates the category of this word
-* `domain_member_topic`: Indicates a word involved in this category described by this word
+* `has_domain_topic`: Indicates a word involved in this category described by this word
 * `domain_region`: Indicates the region of this word
-* `domain_member_region`: Indicates a word involved in the region described by this word
+* `has_domain_region`: Indicates a word involved in the region described by this word
 * `exemplifies`: Indicates the usage of this word
 * `is_exemplified_by`: Indicates a word involved in the usage described by this word
 * `collocation`: A lexical item that habitually co-occurs with this word within the semantic context of a synset
@@ -705,9 +705,15 @@ The syntactic behavior is given here as follows:
 }],
 ```
  
+The XML attributes `script`, `note`, `lexicalized`, `adjposition` and
+`sourceSense` are properties with the same names in JSON, on the objects
+corresponding to the elements that carry them. Syntactic behaviours may be
+given under `synBehavior` on a lexicon or an entry, listing the senses they
+apply to in `senses`. A sense with more than one count gives `count` as a list.
+
 Synsets are listed under the `synset` property.
 A synset requires only an `@id`. It may take an `ili` which is a code from the 
-CILI (starting with `ili:i`), a `definition`, an `iliDefinition` (which must 
+CILI (starting with `iliid:i`), a `definition`, an `iliDefinition` (which must 
 be given in English), `status`, `confidenceScore`, `relations` and Dublin Core properties.
 
 In contrast to the XML form the `ili` is optional. If there is no match omit this
@@ -717,7 +723,7 @@ tag, if you wish to propose a new synset add only a `iliDefinition`.
 "synset": [{
     "@id": "example-en-10161911-n",
     "partOfSpeech": "noun",
-    "ili": "ili:i90287",
+    "ili": "iliid:i90287",
 ```
 
 Definitions must have a `gloss` and may be have a `language`, in addition, 
@@ -749,9 +755,9 @@ Synset relations are given as for sense relations except the `target` must be th
 * `also`: See also, a reference of weak meaning
 * `attribute`: A noun for which adjectives express values. The noun weight is an attribute, for which the adjectives light and heavy express values.
 * `domain_topic`: Indicates the category of this word
-* `domain_member_topic`: Indicates a word involved in this category described by this word
+* `has_domain_topic`: Indicates a word involved in this category described by this word
 * `domain_region`: Indicates the region of this word
-* `domain_member_region`: Indicates a word involved in the region described by this word
+* `has_domain_region`: Indicates a word involved in the region described by this word
 * `exemplifies`: Indicates the usage of this word
 * `is_exemplified_by`: Indicates a word involved in the usage described by this word
 
@@ -888,7 +894,7 @@ The standard namespaces are
 
 ```sparql
 @prefix dc: <http://purl.org/dc/terms/> .
-@prefix ili: <http://ili.globalwordnet.org/ili/> .
+@prefix iliid: <http://ili.globalwordnet.org/ili/> .
 @prefix lime: <http://www.w3.org/ns/lemon/lime#> .
 @prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -952,7 +958,7 @@ A more extended example is given here:
 <#example-en-1-n-1> a ontolex:LexicalSense ;
   ontolex:reference <#example-en-1-n> .
 
-[] a ontolex:SenseRelation ;
+[] a vartrans:SenseRelation ;
   vartrans:source <#example-en-1-n-1> ;
   vartrans:category wn:derivation ;
   vartrans:target <#example-en-10161911-n-1> ;
@@ -971,7 +977,7 @@ A more extended example is given here:
 <#example-en-10161911-n> a ontolex:LexicalConcept ;
   wn:partOfSpeech wn:noun ;
   skos:inScheme <#example-en> ;
-  wn:ili ili:i90287 ;
+  wn:ili iliid:i90287 ;
   wn:definition [
     rdf:value "the father of your father or mother"@en
   ] ;
@@ -1021,7 +1027,7 @@ A more extended example is given here:
     ]
   ] ;
   wn:partOfSpeech wn:noun ;
-  wn:sense <#example-sv-2-n-1> .
+  ontolex:sense <#example-sv-2-n-1> .
 
 <#example-sv-2-n-1> a ontolex:LexicalSense ;
   ontolex:reference <#example-en-1-n> ;

@@ -2,7 +2,8 @@
     "@context": {
         "cc": "http://creativecommons.org/ns#",
         "dc": "http://purl.org/dc/terms/",
-        "ili": "http://ili.globalwordnet.org/ili/",
+        "iliid": "http://ili.globalwordnet.org/ili/",
+        "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
         "lime": "http://www.w3.org/ns/lemon/lime#",
         "ontolex": "http://www.w3.org/ns/lemon/ontolex#",
         "owl": "http://www.w3.org/2002/07/owl#",
@@ -11,12 +12,11 @@
         "skos": "http://www.w3.org/2004/02/skos/core#",
         "synsem": "http://www.w3.org/ns/lemon/synsem#",
         "vartrans": "http://www.w3.org/ns/lemon/vartrans#",
-        "wn": "http://globalwordnet.github.io/schemas/wn#",
+        "wn": "https://globalwordnet.github.io/schemas/wn#",
         "wordnetlicense": "http://wordnet.princeton.edu/wordnet/license/",
         "xsd": "http://www.w3.org/2001/XMLSchema#",
 
         "gloss" : "rdf:value",
-        "iliDef": { "@id": "wn:iliDef", "@language": "en" },
         "example": { "@id": "wn:example", "@type": "@id" },
         "ili": { "@id": "wn:ili", "@type": "@id" },
         "partOfSpeech": {
@@ -30,14 +30,14 @@
         "value": "rdf:value",
         "sense": { "@id": "ontolex:sense", "@type": "@id"},
         "definition": { "@id": "skos:definition", "@type": "@id" },
-        "iliDefintion": { "@id": "wn:iliDefinition", "@type": "@id" },
+        "iliDefinition": { "@id": "wn:iliDefinition", "@type": "@id" },
         "lemma": "ontolex:canonicalForm",
         "form": "ontolex:otherForm",
         "tag": { "@id": "wn:tag", "@type": "@id" },
         "writtenForm": "ontolex:writtenRep",
         "label": { "@id": "rdfs:label" },
-        "synBehaviour": { "@id": "synsem:synBehavior", "@type": "@id" },
-        "subcat": { "@id": "wn:senseSubcat", "@type": "@id" },
+        "synBehavior": { "@id": "synsem:synBehavior", "@type": "@id" },
+        "subcat": { "@reverse": "wn:senseSubcat", "@type": "@id" },
         "license": { "@id": "cc:license", "@type": "@id" },
         "relations": { "@reverse": "vartrans:source", "@type": "@id" },
         "script": { "@id": "wn:script" },
@@ -60,6 +60,7 @@
         "url": { "@id": "schema:url", "@type": "@id" },
         "email": { "@id": "schema:email" },
         "version": { "@id": "owl:versionInfo" },
+        "adjposition": { "@id": "wn:adjposition", "@type": "@vocab", "@context": { "a": "wn:attributive", "ip": "wn:immediately_postnominal", "p": "wn:predicative" } },
         "lexicalized": { "@id": "wn:lexicalized", "@type": "xsd:boolean" },
 
 
@@ -98,7 +99,7 @@
         "entails": { "@id": "wn:entails", "@type": "@id" },
         "eq_synonym": { "@id": "wn:eq_synonym", "@type": "@id" },
         "event": { "@id": "wn:event", "@type": "@id" },
-        "examplifies": { "@id": "wn:examplifies", "@type": "@id" },
+        "exemplifies": { "@id": "wn:exemplifies", "@type": "@id" },
         "feminine": { "@id": "wn:feminine", "@type": "@id" },
         "has_augmentative": { "@id": "wn:has_augmentative", "@type": "@id" },
         "has_diminutive": { "@id": "wn:has_diminutive", "@type": "@id" },
@@ -121,7 +122,6 @@
         "instance_hypernym": { "@id": "wn:instance_hypernym", "@type": "@id" },
         "instance_hyponym": { "@id": "wn:instance_hyponym", "@type": "@id" },
         "instrument": { "@id": "wn:instrument", "@type": "@id" },
-        "instrument": { "@id": "wn:instrument", "@type": "@id" },
         "involved": { "@id": "wn:involved", "@type": "@id" },
         "involved_agent": { "@id": "wn:involved_agent", "@type": "@id" },
         "involved_direction": { "@id": "wn:involved_direction", "@type": "@id" },
@@ -137,7 +137,6 @@
         "is_exemplified_by": { "@id": "wn:is_exemplified_by", "@type": "@id" },
         "is_subevent_of": { "@id": "wn:is_subevent_of", "@type": "@id" },
         "location": { "@id": "wn:location", "@type": "@id" },
-        "location": { "@id": "wn:location", "@type": "@id" },
         "manner_of": { "@id": "wn:manner_of", "@type": "@id" },
         "masculine": { "@id": "wn:masculine", "@type": "@id" },
         "material": { "@id": "wn:material", "@type": "@id" },
@@ -149,8 +148,6 @@
         "meronym": { "@id": "wn:meronym", "@type": "@id" },
         "metaphor": { "@id": "wn:metaphor", "@type": "@id" },
         "metonym": { "@id": "wn:metonym", "@type": "@id" },
-        "near_antonym": { "@id": "wn:near_antonym", "@type": "@id" },
-        "near_synonym": { "@id": "wn:near_synonym", "@type": "@id" },
         "other": { "@id": "wn:other" },
         "participle": { "@id": "wn:participle", "@type": "@id" },
         "patient": { "@id": "wn:patient", "@type": "@id" },
@@ -158,7 +155,6 @@
         "property": { "@id": "wn:property", "@type": "@id" },
         "restricted_by": { "@id": "wn:restricted_by", "@type": "@id" },
         "restricts": { "@id": "wn:restricts", "@type": "@id" },
-        "result": { "@id": "wn:result", "@type": "@id" },
         "result": { "@id": "wn:result", "@type": "@id" },
         "role": { "@id": "wn:role", "@type": "@id" },
         "secondary_aspect_ip": { "@id": "wn:secondary_aspect_ip", "@type": "@id" },
@@ -200,7 +196,7 @@
         "status": { "@id": "wn:status" },
         "confidenceScore": { "@id": "wn:confidenceScore" },
         "seeAlso": { "@id": "rdfs:seeAlso", "@type": "@id" },
-        "senses": { "@id": "rdf:senses", "@type": "@id" },
+        "senses": { "@id": "wn:senseSubcat", "@type": "@id" },
 
         "entry" : {
             "@id": "lime:entry",
@@ -244,8 +240,7 @@
         "symbol": { "@id": "wn:symbol" },
         "subordinating_conjunction": { "@id": "wn:subordinating_conjunction" },
         "auxiliary": { "@id": "wn:auxiliary" },
-        "other": { "@id": "wn:other" },
-        "unknown": { "@id": "wn:unknown" }
+        "unknown": { "@id": "wn:unknown_pos" }
 
 
      }

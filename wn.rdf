@@ -29,6 +29,25 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <owl:versionInfo xml:lang="en">Development</owl:versionInfo>
   </voaf:Vocabulary>
+  <owl:Class rdf:about="https://globalwordnet.github.io/schemas/wn#AdjPosition">
+    <rdfs:label xml:lang="en">adjective position</rdfs:label>
+    <owl:oneOf>
+      <rdf:Description>
+        <rdf:first rdf:resource="https://globalwordnet.github.io/schemas/wn#attributive"/>
+        <rdf:rest>
+          <rdf:Description>
+            <rdf:first rdf:resource="https://globalwordnet.github.io/schemas/wn#immediately_postnominal"/>
+            <rdf:rest>
+              <rdf:Description>
+                <rdf:first rdf:resource="https://globalwordnet.github.io/schemas/wn#predicative"/>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+              </rdf:Description>
+            </rdf:rest>
+          </rdf:Description>
+        </rdf:rest>
+      </rdf:Description>
+    </owl:oneOf>
+  </owl:Class>
   <owl:Class rdf:about="https://globalwordnet.github.io/schemas/wn#Count">
     <rdfs:label xml:lang="en">count</rdfs:label>
   </owl:Class>
@@ -175,6 +194,12 @@
   <PartOfSpeech rdf:about="https://globalwordnet.github.io/schemas/wn#adjective_satellite">
     <rdfs:label xml:lang="en">adjective satellite</rdfs:label>
   </PartOfSpeech>
+  <owl:ObjectProperty rdf:about="https://globalwordnet.github.io/schemas/wn#adjposition">
+    <rdfs:comment xml:lang="en">The syntactic position in which an adjective may occur</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalSense"/>
+    <rdfs:label xml:lang="en">adjective position</rdfs:label>
+    <rdfs:range rdf:resource="https://globalwordnet.github.io/schemas/wn#AdjPosition"/>
+  </owl:ObjectProperty>
   <PartOfSpeech rdf:about="https://globalwordnet.github.io/schemas/wn#adposition">
     <rdfs:label xml:lang="en">adposition</rdfs:label>
     <owl:sameAs rdf:resource="http://www.lexinfo.net/ontology/3.0/lexinfo#adposition"/>
@@ -197,16 +222,19 @@
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#also"/>
   </SynsetRelType>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#anto_converse">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">word pairs that name or describe a single relationship from opposite perspectives</rdfs:comment>
     <rdfs:label xml:lang="en">converse antonym</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#anto_converse"/>
   </SynsetRelType>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#anto_gradable">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">word pairs whose meanings are opposite and which lie on a continuous spectrum</rdfs:comment>
     <rdfs:label xml:lang="en">gradable antonym</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#anto_gradable"/>
   </SynsetRelType>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#anto_simple">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">word pairs whose meanings are opposite but whose meanings do not lie on a continuous spectrum</rdfs:comment>
     <rdfs:label xml:lang="en">simple antonym</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#anto_simple"/>
@@ -225,12 +253,17 @@
     <rdfs:label xml:lang="en">attribute</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#attribute"/>
   </SynsetRelType>
+  <AdjPosition rdf:about="https://globalwordnet.github.io/schemas/wn#attributive">
+    <rdfs:comment xml:lang="en">Used before the noun (a)</rdfs:comment>
+    <rdfs:label xml:lang="en">attributive</rdfs:label>
+  </AdjPosition>
   <owl:DatatypeProperty rdf:about="https://globalwordnet.github.io/schemas/wn#audio">
     <rdfs:comment xml:lang="en">Links to an audio file for a pronunciation</rdfs:comment>
     <rdfs:domain rdf:resource="https://globalwordnet.github.io/schemas/wn#Pronunciation"/>
     <rdfs:label xml:lang="en">audio</rdfs:label>
   </owl:DatatypeProperty>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#augmentative">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">A concept used to refer to generally larger members of a class</rdfs:comment>
     <rdfs:label xml:lang="en">augmentative</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#has_augmentative"/>
@@ -244,14 +277,14 @@
     <rdfs:label xml:lang="en">be in state</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#state_of"/>
   </SynsetRelType>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#body_part">
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#body_part">
     <rdfs:comment xml:lang="en">A word which is typically a body part of a given word (e.g. "finger")</rdfs:comment>
     <rdfs:label xml:lang="en">body part</rdfs:label>
-  </SynsetRelType>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#by_means_of">
+  </SenseRelType>
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#by_means_of">
     <rdfs:comment xml:lang="en">A word which is typically the means by which something is done (e.g.,g "deceive" - "deception")</rdfs:comment>
     <rdfs:label xml:lang="en">by means of</rdfs:label>
-  </SynsetRelType>
+  </SenseRelType>
   <owl:DatatypeProperty rdf:about="https://globalwordnet.github.io/schemas/wn#category">
     <rdfs:comment xml:lang="en">The data category of a tag</rdfs:comment>
     <rdfs:domain rdf:resource="https://globalwordnet.github.io/schemas/wn#Tag"/>
@@ -360,15 +393,16 @@ results of Concept B.</rdfs:comment>
     <rdfs:comment xml:lang="en">A concept which is a derivationally related form of a given concept.</rdfs:comment>
     <rdfs:label xml:lang="en">derivation</rdfs:label>
   </SenseRelType>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#destination">
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#destination">
     <rdfs:comment xml:lang="en">The noun indicates the destination of a verb (e.g., "retire" - "retiree")</rdfs:comment>
     <rdfs:label xml:lang="en">destination</rdfs:label>
-  </SynsetRelType>
+  </SenseRelType>
   <PartOfSpeech rdf:about="https://globalwordnet.github.io/schemas/wn#determiner">
     <rdfs:comment xml:lang="en">A determiner, e.g. article or demonstrative</rdfs:comment>
     <rdfs:label xml:lang="en">determiner</rdfs:label>
   </PartOfSpeech>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#diminutive">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">A concept used to refer to generally smaller members of a class</rdfs:comment>
     <rdfs:label xml:lang="en">diminutive</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#has_diminutive"/>
@@ -403,10 +437,10 @@ results of Concept B.</rdfs:comment>
     <rdfs:label xml:lang="en">eq synonym</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#eq_synonym"/>
   </SynsetRelType>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#event">
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#event">
     <rdfs:comment xml:lang="en">An noun representing the event of a verb (e.g., "(a) meet" - "(to) meet")</rdfs:comment>
     <rdfs:label xml:lang="en">event</rdfs:label>
-  </SynsetRelType>
+  </SenseRelType>
   <owl:ObjectProperty rdf:about="https://globalwordnet.github.io/schemas/wn#example">
     <rdfs:comment xml:lang="en">An example usage of a sense or synset</rdfs:comment>
     <rdfs:domain>
@@ -441,16 +475,19 @@ results of Concept B.</rdfs:comment>
     <rdfs:range rdf:resource="https://globalwordnet.github.io/schemas/wn#Extends"/>
   </owl:ObjectProperty>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#feminine">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">A concept used to refer to female members of a class</rdfs:comment>
     <rdfs:label xml:lang="en">feminine form</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#has_feminine"/>
   </SynsetRelType>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#has_augmentative">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">A concept which has a special concept for generally larger members of its class</rdfs:comment>
     <rdfs:label xml:lang="en">has augmentative form</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#augmentative"/>
   </SynsetRelType>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#has_diminutive">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">A concept which has a special concept for generally smaller members of its class</rdfs:comment>
     <rdfs:label xml:lang="en">has diminutive form</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#diminutive"/>
@@ -470,11 +507,13 @@ results of Concept B.</rdfs:comment>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#domain_topic"/>
   </SynsetRelType>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#has_feminine">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">A concept which has a special concept for female members of its class</rdfs:comment>
     <rdfs:label xml:lang="en">has feminine form</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#feminine"/>
   </SynsetRelType>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#has_masculine">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">A concept which has a special concept for male members of its class</rdfs:comment>
     <rdfs:label xml:lang="en">has masculine form</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#masculine"/>
@@ -490,6 +529,7 @@ results of Concept B.</rdfs:comment>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#metonym"/>
   </SenseRelType>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#has_young">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">A concept which has a special concept for young members of its class</rdfs:comment>
     <rdfs:label xml:lang="en">has young form</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#young"/>
@@ -554,6 +594,10 @@ należącym do tej samej części mowy, co ono</rdfs:comment>
     <rdfs:label xml:lang="en">ILI definition</rdfs:label>
     <rdfs:range rdf:resource="https://globalwordnet.github.io/schemas/wn#ILIDefinition"/>
   </owl:ObjectProperty>
+  <AdjPosition rdf:about="https://globalwordnet.github.io/schemas/wn#immediately_postnominal">
+    <rdfs:comment xml:lang="en">Used immediately after the noun (ip)</rdfs:comment>
+    <rdfs:label xml:lang="en">immediately postnominal</rdfs:label>
+  </AdjPosition>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#in_manner">
     <rdfs:comment xml:lang="en">Y qualifies the manner in which an action or event expressed by X takes place</rdfs:comment>
     <rdfs:label xml:lang="en">in manner</rdfs:label>
@@ -578,6 +622,7 @@ należącym do tej samej części mowy, co ono</rdfs:comment>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#instance_hypernym"/>
   </SynsetRelType>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#instrument">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SynsetRelType"/>
     <rdfs:comment xml:lang="en">A concept which is the instrument necessary for the action or event expressed by a given concept.</rdfs:comment>
     <rdfs:comment xml:lang="en">An instrument for doing a task (e.g., "photocopier" - "photocopy")</rdfs:comment>
@@ -660,7 +705,28 @@ należącym do tej samej części mowy, co ono</rdfs:comment>
     <rdfs:comment xml:lang="en">Indicates the lexicographer file that this synset is derived from</rdfs:comment>
     <rdfs:label xml:lang="en">lexicographer file</rdfs:label>
   </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://globalwordnet.github.io/schemas/wn#lexicalized">
+    <rdfs:comment xml:lang="en">Whether the sense or synset is lexicalized in this language. Defaults to true</rdfs:comment>
+    <rdfs:domain>
+      <rdf:Description>
+        <owl:unionOf>
+          <rdf:Description>
+            <rdf:first rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalSense"/>
+            <rdf:rest>
+              <rdf:Description>
+                <rdf:first rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalConcept"/>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+              </rdf:Description>
+            </rdf:rest>
+          </rdf:Description>
+        </owl:unionOf>
+      </rdf:Description>
+    </rdfs:domain>
+    <rdfs:label xml:lang="en">lexicalized</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </owl:DatatypeProperty>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#location">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SynsetRelType"/>
     <rdfs:comment xml:lang="en">A concept which is the place where the event expressed by a given concept happens.</rdfs:comment>
     <rdfs:comment xml:lang="en">A verb derived from the action performed at a place (e.g., "(a) forge" - "(to) forge")</rdfs:comment>
@@ -673,14 +739,15 @@ należącym do tej samej części mowy, co ono</rdfs:comment>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#in_manner"/>
   </SynsetRelType>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#masculine">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">A concept used to refer to male members of a class</rdfs:comment>
     <rdfs:label xml:lang="en">masculine form</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#has_masculine"/>
   </SynsetRelType>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#material">
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#material">
     <rdfs:comment xml:lang="en">A word which is typically the material of a given word (e.g. "wood")</rdfs:comment>
     <rdfs:label xml:lang="en">material</rdfs:label>
-  </SynsetRelType>
+  </SenseRelType>
   <owl:ObjectProperty rdf:about="https://globalwordnet.github.io/schemas/wn#memberList">
     <rdfs:comment xml:lang="en">The list of words in a synset in order</rdfs:comment>
   </owl:ObjectProperty>
@@ -813,6 +880,10 @@ należącym do tej samej części mowy, co ono</rdfs:comment>
     <rdfs:comment xml:lang="en">A frozen phrase that does not fit another part of speech, e.g. a proverb (PoS z; the deprecated PoS t maps here too)</rdfs:comment>
     <rdfs:label xml:lang="en">phrase</rdfs:label>
   </PartOfSpeech>
+  <AdjPosition rdf:about="https://globalwordnet.github.io/schemas/wn#predicative">
+    <rdfs:comment xml:lang="en">Used in predicate position (p)</rdfs:comment>
+    <rdfs:label xml:lang="en">predicative</rdfs:label>
+  </AdjPosition>
   <PartOfSpeech rdf:about="https://globalwordnet.github.io/schemas/wn#pronoun">
     <rdfs:comment xml:lang="en">A pronoun</rdfs:comment>
     <rdfs:label xml:lang="en">pronoun</rdfs:label>
@@ -827,10 +898,10 @@ należącym do tej samej części mowy, co ono</rdfs:comment>
     <rdfs:comment xml:lang="en">A proper noun, i.e. a named entity</rdfs:comment>
     <rdfs:label xml:lang="en">proper noun</rdfs:label>
   </PartOfSpeech>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#property">
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#property">
     <rdfs:comment xml:lang="en">Cause something to have a particular property (e.g., "magnetize" - "magnetization")</rdfs:comment>
     <rdfs:label xml:lang="en">property</rdfs:label>
-  </SynsetRelType>
+  </SenseRelType>
   <PartOfSpeech rdf:about="https://globalwordnet.github.io/schemas/wn#punctuation">
     <rdfs:comment xml:lang="en">A punctuation mark</rdfs:comment>
     <rdfs:label xml:lang="en">punctuation</rdfs:label>
@@ -892,6 +963,7 @@ należącym do tej samej części mowy, co ono</rdfs:comment>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#restricted_by"/>
   </SynsetRelType>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#result">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SynsetRelType"/>
     <rdfs:comment xml:lang="en">A concept which comes into existence as a result of a given concept.</rdfs:comment>
     <rdfs:comment xml:lang="en">A word which is typically the result of a given word (e.g. "nitrify" - "nitrate")</rdfs:comment>
@@ -909,16 +981,16 @@ należącym do tej samej części mowy, co ono</rdfs:comment>
     <rdfs:label xml:lang="en">script</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </owl:DatatypeProperty>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#secondary_aspect_ip">
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#secondary_aspect_ip">
     <rdfs:comment xml:lang="en">A concept which is linked to another through a change in aspect (ip)</rdfs:comment>
     <rdfs:label xml:lang="en">secondary aspect (imperfect to perfect)</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#secondary_aspect_pi"/>
-  </SynsetRelType>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#secondary_aspect_pi">
+  </SenseRelType>
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#secondary_aspect_pi">
     <rdfs:comment xml:lang="en">A concept which is linked to another through a change in aspect (pi)</rdfs:comment>
     <rdfs:label xml:lang="en">secondary aspect (perfect to imperfect)</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#secondary_aspect_ip"/>
-  </SynsetRelType>
+  </SenseRelType>
   <owl:ObjectProperty rdf:about="https://globalwordnet.github.io/schemas/wn#senseSubcat">
     <rdfs:comment xml:lang="en">Indicates that a syntactic behaviour applies to a specific sense</rdfs:comment>
     <rdfs:domain rdf:resource="http://www.w3.org/ns/lemon/synsem#SyntacticBehaviour"/>
@@ -932,16 +1004,16 @@ należącym do tej samej części mowy, co ono</rdfs:comment>
     <rdfs:label xml:lang="en">similar</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#similar"/>
   </SynsetRelType>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#simple_aspect_ip">
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#simple_aspect_ip">
     <rdfs:comment xml:lang="en">A concept which is linked to another through a change from imperfective to perfective aspect</rdfs:comment>
     <rdfs:label xml:lang="en">simple aspect (imperfect to perfect)</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#simple_aspect_pi"/>
-  </SynsetRelType>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#simple_aspect_pi">
+  </SenseRelType>
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#simple_aspect_pi">
     <rdfs:comment xml:lang="en">A concept which is linked to another through a change from perfective to imperfective aspect</rdfs:comment>
     <rdfs:label xml:lang="en">simple aspect (perfect to imperfect)</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#simple_aspect_ip"/>
-  </SynsetRelType>
+  </SenseRelType>
   <owl:ObjectProperty rdf:about="https://globalwordnet.github.io/schemas/wn#sourceSense">
     <rdfs:comment xml:lang="en">The sense that was originally used to define the concept</rdfs:comment>
     <rdfs:domain rdf:resource="https://globalwordnet.github.io/schemas/wn#Definition"/>
@@ -953,10 +1025,10 @@ należącym do tej samej części mowy, co ono</rdfs:comment>
     <rdfs:label xml:lang="en">source direction</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#involved_source_direction"/>
   </SynsetRelType>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#state">
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#state">
     <rdfs:comment xml:lang="en">A state caused by the verb (e.g., "sensitize" - "sensitization")</rdfs:comment>
     <rdfs:label xml:lang="en">state</rdfs:label>
-  </SynsetRelType>
+  </SenseRelType>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#state_of">
     <rdfs:comment xml:lang="en">Y is qualified by X</rdfs:comment>
     <rdfs:label xml:lang="en">state of</rdfs:label>
@@ -991,31 +1063,32 @@ należącym do tej samej części mowy, co ono</rdfs:comment>
     <rdfs:label xml:lang="en">target direction</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#involved_target_direction"/>
   </SynsetRelType>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#undergoer">
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#undergoer">
     <rdfs:comment xml:lang="en">A word which is typically the undergoer of a given word (e.g. "honor" - "honoree")</rdfs:comment>
     <rdfs:label xml:lang="en">undergoer</rdfs:label>
-  </SynsetRelType>
+  </SenseRelType>
   <PartOfSpeech rdf:about="https://globalwordnet.github.io/schemas/wn#unknown_pos">
     <rdfs:label xml:lang="en">unknown pos</rdfs:label>
   </PartOfSpeech>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#uses">
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#uses">
     <rdfs:comment xml:lang="en">A verb that uses a noun (e.g., "(to) talc" - "talc")</rdfs:comment>
     <rdfs:label xml:lang="en">uses</rdfs:label>
-  </SynsetRelType>
+  </SenseRelType>
   <owl:DatatypeProperty rdf:about="https://globalwordnet.github.io/schemas/wn#variety">
     <rdfs:comment xml:lang="en">Indicates the variety of language the pronunciation represents</rdfs:comment>
     <rdfs:domain rdf:resource="https://globalwordnet.github.io/schemas/wn#Pronunciation"/>
     <rdfs:label xml:lang="en">variety</rdfs:label>
   </owl:DatatypeProperty>
-  <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#vehicle">
+  <SenseRelType rdf:about="https://globalwordnet.github.io/schemas/wn#vehicle">
     <rdfs:comment xml:lang="en">A verb indicating movement with a particular vehicle (e.g., "(to) ship" - "ship")</rdfs:comment>
     <rdfs:label xml:lang="en">vehicle</rdfs:label>
-  </SynsetRelType>
+  </SenseRelType>
   <PartOfSpeech rdf:about="https://globalwordnet.github.io/schemas/wn#verb">
     <rdfs:label xml:lang="en">verb</rdfs:label>
     <owl:sameAs rdf:resource="http://www.lexinfo.net/ontology/3.0/lexinfo#verb"/>
   </PartOfSpeech>
   <SynsetRelType rdf:about="https://globalwordnet.github.io/schemas/wn#young">
+    <rdf:type rdf:resource="https://globalwordnet.github.io/schemas/wn#SenseRelType"/>
     <rdfs:comment xml:lang="en">A concept used to refer to young members of a class</rdfs:comment>
     <rdfs:label xml:lang="en">young form</rdfs:label>
     <owl:inverseOf rdf:resource="https://globalwordnet.github.io/schemas/wn#has_young"/>
