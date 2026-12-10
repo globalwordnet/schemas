@@ -1041,6 +1041,13 @@ class="sourceCode json"><code class="sourceCode json"><span id="cb32-1"><a href=
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">{</span><span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Somebody ----s somebody&quot;</span><span class="fu">,</span> <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;transitive&quot;</span><span class="fu">}</span></span>
 <span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>     <span class="ot">]</span></span>
 <span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="er">}],</span></span></code></pre></div>
+<p>The XML attributes <code>script</code>, <code>note</code>,
+<code>lexicalized</code>, <code>adjposition</code> and
+<code>sourceSense</code> are properties with the same names in JSON, on
+the objects corresponding to the elements that carry them. Syntactic
+behaviours may be given under <code>synBehavior</code> on a lexicon or
+an entry, listing the senses they apply to in <code>senses</code>. A
+sense with more than one count gives <code>count</code> as a list.</p>
 <p>Synsets are listed under the <code>synset</code> property. A synset
 requires only an <code>@id</code>. It may take an <code>ili</code> which
 is a code from the CILI (starting with <code>iliid:i</code>), a
@@ -1285,7 +1292,7 @@ class="sourceCode sparql"><code class="sourceCode sparql"><span id="cb41-1"><a h
 <span id="cb41-29"><a href="#cb41-29" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-en-1-n-1&gt;</span> a ontolex:LexicalSense <span class="op">;</span></span>
 <span id="cb41-30"><a href="#cb41-30" aria-hidden="true" tabindex="-1"></a>  ontolex:reference <span class="st">&lt;#example-en-1-n&gt;</span> <span class="op">.</span></span>
 <span id="cb41-31"><a href="#cb41-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-32"><a href="#cb41-32" aria-hidden="true" tabindex="-1"></a><span class="op">[]</span> a ontolex:SenseRelation <span class="op">;</span></span>
+<span id="cb41-32"><a href="#cb41-32" aria-hidden="true" tabindex="-1"></a><span class="op">[]</span> a vartrans:SenseRelation <span class="op">;</span></span>
 <span id="cb41-33"><a href="#cb41-33" aria-hidden="true" tabindex="-1"></a>  vartrans:source <span class="st">&lt;#example-en-1-n-1&gt;</span> <span class="op">;</span></span>
 <span id="cb41-34"><a href="#cb41-34" aria-hidden="true" tabindex="-1"></a>  vartrans:category wn:derivation <span class="op">;</span></span>
 <span id="cb41-35"><a href="#cb41-35" aria-hidden="true" tabindex="-1"></a>  vartrans:target <span class="st">&lt;#example-en-10161911-n-1&gt;</span> <span class="op">;</span></span>
@@ -1354,7 +1361,7 @@ class="sourceCode sparql"><code class="sourceCode sparql"><span id="cb41-1"><a h
 <span id="cb41-98"><a href="#cb41-98" aria-hidden="true" tabindex="-1"></a>    <span class="op">]</span></span>
 <span id="cb41-99"><a href="#cb41-99" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
 <span id="cb41-100"><a href="#cb41-100" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:noun <span class="op">;</span></span>
-<span id="cb41-101"><a href="#cb41-101" aria-hidden="true" tabindex="-1"></a>  wn:sense <span class="st">&lt;#example-sv-2-n-1&gt;</span> <span class="op">.</span></span>
+<span id="cb41-101"><a href="#cb41-101" aria-hidden="true" tabindex="-1"></a>  ontolex:sense <span class="st">&lt;#example-sv-2-n-1&gt;</span> <span class="op">.</span></span>
 <span id="cb41-102"><a href="#cb41-102" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb41-103"><a href="#cb41-103" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-sv-2-n-1&gt;</span> a ontolex:LexicalSense <span class="op">;</span></span>
 <span id="cb41-104"><a href="#cb41-104" aria-hidden="true" tabindex="-1"></a>  ontolex:reference <span class="st">&lt;#example-en-1-n&gt;</span> <span class="op">;</span></span>

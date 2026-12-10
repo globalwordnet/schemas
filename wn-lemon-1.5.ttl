@@ -692,31 +692,31 @@
   rdfs:comment "A concept that means the same except for the style or connotation"@en ;
   owl:inverseOf :ir_synonym .
 
-:simple_aspect_ip a :SynsetRelType, :SenseRelType ;
+:simple_aspect_ip a :SenseRelType ;
   rdfs:label "simple aspect (imperfect to perfect)"@en ;
   rdfs:comment "A concept which is linked to another through a change from imperfective to perfective aspect"@en ;
   owl:inverseOf :simple_aspect_pi .
 
-:secondary_aspect_ip a :SynsetRelType, :SenseRelType ;
+:secondary_aspect_ip a :SenseRelType ;
   rdfs:label "secondary aspect (imperfect to perfect)"@en ;
   rdfs:comment "A concept which is linked to another through a change in aspect (ip)"@en ;
   owl:inverseOf :secondary_aspect_pi .
 
-:simple_aspect_pi a :SynsetRelType, :SenseRelType ;
+:simple_aspect_pi a :SenseRelType ;
   rdfs:label "simple aspect (perfect to imperfect)"@en ;
   rdfs:comment "A concept which is linked to another through a change from perfective to imperfective aspect"@en ;
   owl:inverseOf :simple_aspect_ip .
 
-:secondary_aspect_pi a :SynsetRelType, :SenseRelType ;
+:secondary_aspect_pi a :SenseRelType ;
   rdfs:label "secondary aspect (perfect to imperfect)"@en ;
   rdfs:comment "A concept which is linked to another through a change in aspect (pi)"@en ;
   owl:inverseOf :secondary_aspect_ip .
 
-:material a :SynsetRelType, :SenseRelType ;
+:material a :SenseRelType ;
   rdfs:label "material"@en ;
   rdfs:comment "A word which is typically the material of a given word (e.g. \"wood\")"@en .
 
-:event a :SynsetRelType, :SenseRelType ;
+:event a :SenseRelType ;
   rdfs:label "event"@en ;
   rdfs:comment "An noun representing the event of a verb (e.g., \"(a) meet\" - \"(to) meet\")"@en .
 
@@ -728,15 +728,15 @@
   rdfs:label "location"@en ;
   rdfs:comment "A verb derived from the action performed at a place (e.g., \"(a) forge\" - \"(to) forge\")"@en .
 
-:by_means_of a :SynsetRelType, :SenseRelType ;
+:by_means_of a :SenseRelType ;
   rdfs:label "by means of"@en ;
   rdfs:comment "A word which is typically the means by which something is done (e.g.,g \"deceive\" - \"deception\")"@en .
 
-:undergoer a :SynsetRelType, :SenseRelType ;
+:undergoer a :SenseRelType ;
   rdfs:label "undergoer"@en ;
   rdfs:comment "A word which is typically the undergoer of a given word (e.g. \"honor\" - \"honoree\")"@en .
 
-:property a :SynsetRelType, :SenseRelType ;
+:property a :SenseRelType ;
   rdfs:label "property"@en ;
   rdfs:comment "Cause something to have a particular property (e.g., \"magnetize\" - \"magnetization\")"@en .
 
@@ -744,23 +744,23 @@
   rdfs:label "result"@en ;
   rdfs:comment "A word which is typically the result of a given word (e.g. \"nitrify\" - \"nitrate\")"@en .
 
-:state a :SynsetRelType, :SenseRelType ;
+:state a :SenseRelType ;
   rdfs:label "state"@en ;
   rdfs:comment "A state caused by the verb (e.g., \"sensitize\" - \"sensitization\")"@en .
 
-:uses a :SynsetRelType, :SenseRelType ;
+:uses a :SenseRelType ;
   rdfs:label "uses"@en ;
   rdfs:comment "A verb that uses a noun (e.g., \"(to) talc\" - \"talc\")"@en .
 
-:destination a :SynsetRelType, :SenseRelType ;
+:destination a :SenseRelType ;
   rdfs:label "destination"@en ;
   rdfs:comment "The noun indicates the destination of a verb (e.g., \"retire\" - \"retiree\")"@en .
 
-:body_part a :SynsetRelType, :SenseRelType ;
+:body_part a :SenseRelType ;
   rdfs:label "body part"@en ;
   rdfs:comment "A word which is typically a body part of a given word (e.g. \"finger\")"@en .
 
-:vehicle a :SynsetRelType, :SenseRelType ;
+:vehicle a :SenseRelType ;
   rdfs:label "vehicle"@en ;
   rdfs:comment "A verb indicating movement with a particular vehicle (e.g., \"(to) ship\" - \"ship\")"@en .
 
@@ -854,3 +854,32 @@
   rdfs:range xsd:string ;
   rdfs:label "reference"@en ;
   rdfs:comment "The identifier of the lexicon referred to by an extends or requires statement"@en .
+
+:lexicalized a owl:DatatypeProperty ;
+  rdfs:domain [
+    owl:unionOf ( ontolex:LexicalSense ontolex:LexicalConcept ) ] ;
+  rdfs:range xsd:boolean ;
+  rdfs:label "lexicalized"@en ;
+  rdfs:comment "Whether the sense or synset is lexicalized in this language. Defaults to true"@en .
+
+:adjposition a owl:ObjectProperty ;
+  rdfs:domain ontolex:LexicalSense ;
+  rdfs:range :AdjPosition ;
+  rdfs:label "adjective position"@en ;
+  rdfs:comment "The syntactic position in which an adjective may occur"@en .
+
+:AdjPosition a owl:Class ;
+  rdfs:label "adjective position"@en ;
+  owl:oneOf ( :attributive :immediately_postnominal :predicative ) .
+
+:attributive a :AdjPosition ;
+  rdfs:label "attributive"@en ;
+  rdfs:comment "Used before the noun (a)"@en .
+
+:immediately_postnominal a :AdjPosition ;
+  rdfs:label "immediately postnominal"@en ;
+  rdfs:comment "Used immediately after the noun (ip)"@en .
+
+:predicative a :AdjPosition ;
+  rdfs:label "predicative"@en ;
+  rdfs:comment "Used in predicate position (p)"@en .

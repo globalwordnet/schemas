@@ -12,12 +12,11 @@
         "skos": "http://www.w3.org/2004/02/skos/core#",
         "synsem": "http://www.w3.org/ns/lemon/synsem#",
         "vartrans": "http://www.w3.org/ns/lemon/vartrans#",
-        "wn": "http://globalwordnet.github.io/schemas/wn#",
+        "wn": "https://globalwordnet.github.io/schemas/wn#",
         "wordnetlicense": "http://wordnet.princeton.edu/wordnet/license/",
         "xsd": "http://www.w3.org/2001/XMLSchema#",
 
         "gloss" : "rdf:value",
-        "iliDef": { "@id": "wn:iliDef", "@language": "en" },
         "example": { "@id": "wn:example", "@type": "@id" },
         "ili": { "@id": "wn:ili", "@type": "@id" },
         "partOfSpeech": {
@@ -38,7 +37,7 @@
         "writtenForm": "ontolex:writtenRep",
         "label": { "@id": "rdfs:label" },
         "synBehavior": { "@id": "synsem:synBehavior", "@type": "@id" },
-        "subcat": { "@id": "wn:senseSubcat", "@type": "@id" },
+        "subcat": { "@reverse": "wn:senseSubcat", "@type": "@id" },
         "license": { "@id": "cc:license", "@type": "@id" },
         "relations": { "@reverse": "vartrans:source", "@type": "@id" },
         "script": { "@id": "wn:script" },
@@ -61,6 +60,7 @@
         "url": { "@id": "schema:url", "@type": "@id" },
         "email": { "@id": "schema:email" },
         "version": { "@id": "owl:versionInfo" },
+        "adjposition": { "@id": "wn:adjposition", "@type": "@vocab", "@context": { "a": "wn:attributive", "ip": "wn:immediately_postnominal", "p": "wn:predicative" } },
         "lexicalized": { "@id": "wn:lexicalized", "@type": "xsd:boolean" },
 
 
@@ -148,8 +148,6 @@
         "meronym": { "@id": "wn:meronym", "@type": "@id" },
         "metaphor": { "@id": "wn:metaphor", "@type": "@id" },
         "metonym": { "@id": "wn:metonym", "@type": "@id" },
-        "near_antonym": { "@id": "wn:near_antonym", "@type": "@id" },
-        "near_synonym": { "@id": "wn:near_synonym", "@type": "@id" },
         "other": { "@id": "wn:other" },
         "participle": { "@id": "wn:participle", "@type": "@id" },
         "patient": { "@id": "wn:patient", "@type": "@id" },
@@ -198,7 +196,7 @@
         "status": { "@id": "wn:status" },
         "confidenceScore": { "@id": "wn:confidenceScore" },
         "seeAlso": { "@id": "rdfs:seeAlso", "@type": "@id" },
-        "senses": { "@id": "rdf:senses", "@type": "@id" },
+        "senses": { "@id": "wn:senseSubcat", "@type": "@id" },
 
         "entry" : {
             "@id": "lime:entry",

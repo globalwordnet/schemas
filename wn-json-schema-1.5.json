@@ -14,6 +14,7 @@
                              "email", "license", "version"],
                 "additionalProperties": false,
                 "properties": {
+                    "note": { "type": "string" },
                     "@context" : {
                         "type": "object",
                         "required": ["@language"],
@@ -80,12 +81,15 @@
                             "required": ["@id","lemma","partOfSpeech"],
                             "additionalProperties": false,
                             "properties": {
+                                "note": { "type": "string" },
+                                "rights": { "type": "string" },
                                 "@id": { "type": "string" },
                                 "lemma": {
                                    "type": "object",
                                    "required": ["writtenForm"],
                                    "additionalProperties": false,
                                    "properties": {
+                                      "script": { "type": "string" },
                                       "writtenForm": { "type": "string" },
                                       "reconstructed": { "type": "boolean" },
                                       "tag": {
@@ -127,6 +131,8 @@
                                        "required": ["writtenForm"],
                                        "additionalProperties": false,
                                        "properties": {
+                                          "script": { "type": "string" },
+                                          "@id": { "type": "string" },
                                           "writtenForm": { "type": "string" },
                                           "tag": { 
                                               "type": "array",
@@ -206,6 +212,10 @@
                                         "required":  ["@id", "synsetRef"],
                                         "additionalProperties": false,
                                         "properties": {
+                                            "note": { "type": "string" },
+                                            "rights": { "type": "string" },
+                                            "lexicalized": { "type": "boolean" },
+                                            "adjposition": { "enum": ["a", "ip", "p"] },
                                             "@id": { "type": "string" },
                                             "status": { "type": "string" }, 
                                             "confidenceScore": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
@@ -238,6 +248,8 @@
                                                     "required": ["relType","target"],
                                                     "additionalProperties": false,
                                                     "properties": {
+                                                        "note": { "type": "string" },
+                                                        "rights": { "type": "string" },
                                                         "relType": {
                                                             "enum": [
                                                                 "antonym",
@@ -300,6 +312,9 @@
                                                     "required": ["value"],
                                                     "additionalProperties": false,
                                                     "properties": {
+                                                        "note": { "type": "string" },
+                                                        "rights": { "type": "string" },
+                                                        "language": { "type": "string" },
                                                         "value": { "type": "string" },
                                                         "offsets": { "type": "string", "pattern": "^[0-9]+:[0-9]+(,[0-9]+:[0-9]+)*( [0-9]+:[0-9]+(,[0-9]+:[0-9]+)*)*$" },
                                                         "status": { "type": "string" }, 
@@ -321,28 +336,35 @@
                                                 }
                                             },
                                             "count": {
-                                                "type": "object",
-                                                "@type": "wn:Count",
-                                                "required": ["value"],
-                                                "additionalProperties": false,
-                                                "properties": {
-                                                    "value": { "type": "string" }, 
-                                                    "status": { "type": "string" }, 
-                                                    "confidenceScore": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
-                                                    "contributor": { "type": "string" },
-                                                    "coverage": { "type": "string" },
-                                                    "creator": { "type": "string" },
-                                                    "date": { "type": "string" },
-                                                    "description": { "type": "string" },
-                                                    "format": { "type": "string" },
-                                                    "identifier": { "type": "string" },
-                                                    "publisher": { "type": "string" },
-                                                    "relation": { "type": "string" },
-                                                    "source": { "type": "string" },
-                                                    "subject": { "type": "string" },
-                                                    "title": { "type": "string" },
-                                                    "type": { "type": "string" }
-                                                }
+                                                "anyOf": [
+                                                    {
+                                                    "type": "object",
+                                                    "@type": "wn:Count",
+                                                    "required": ["value"],
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "note": { "type": "string" },
+                                                        "rights": { "type": "string" },
+                                                        "value": { "type": "string" }, 
+                                                        "status": { "type": "string" }, 
+                                                        "confidenceScore": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+                                                        "contributor": { "type": "string" },
+                                                        "coverage": { "type": "string" },
+                                                        "creator": { "type": "string" },
+                                                        "date": { "type": "string" },
+                                                        "description": { "type": "string" },
+                                                        "format": { "type": "string" },
+                                                        "identifier": { "type": "string" },
+                                                        "publisher": { "type": "string" },
+                                                        "relation": { "type": "string" },
+                                                        "source": { "type": "string" },
+                                                        "subject": { "type": "string" },
+                                                        "title": { "type": "string" },
+                                                        "type": { "type": "string" }
+                                                    }
+                                                },
+                                                    { "type": "array", "items": {"type": "object", "@type": "wn:Count", "required": ["value"], "additionalProperties": false, "properties": {"note": {"type": "string"}, "rights": {"type": "string"}, "value": {"type": "string"}, "status": {"type": "string"}, "confidenceScore": {"type": "number", "minimum": 0.0, "maximum": 1.0}, "contributor": {"type": "string"}, "coverage": {"type": "string"}, "creator": {"type": "string"}, "date": {"type": "string"}, "description": {"type": "string"}, "format": {"type": "string"}, "identifier": {"type": "string"}, "publisher": {"type": "string"}, "relation": {"type": "string"}, "source": {"type": "string"}, "subject": {"type": "string"}, "title": {"type": "string"}, "type": {"type": "string"}}} }
+                                                ]
                                             },
                                             "synsetRef": { "type": "string" }
                                         }
@@ -358,6 +380,9 @@
                                                 "required": ["label"],
                                                 "additionalProperties": false,
                                                 "properties": {
+                                                    "note": { "type": "string" },
+                                                    "rights": { "type": "string" },
+                                                    "senses": { "type": "array", "items": { "type": "string" } },
                                                     "@id": { "type": "string" },
                                                     "label": { "type": "string" }, 
                                                     "status": { "type": "string" }, 
@@ -393,6 +418,7 @@
                             "required": ["@id"],
                             "additionalProperties": false,
                             "properties": {
+                                "lemma": { "type": "object", "additionalProperties": false, "properties": { "tag": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["category", "value"], "additionalProperties": false, "properties": {"category": {"type": "string"}, "value": {"type": "string"}}}}, "pronunciation": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["value"], "additionalProperties": false, "properties": {"value": {"type": "string"}, "variety": {"type": "string"}, "notation": {"type": "string"}, "phonemic": {"type": "boolean"}, "audio": {"type": "string"}}}} } },
                                 "@id": { "type": "string" },
                                 "form": {
                                     "type": "array",
@@ -401,6 +427,8 @@
                                        "type": "object",
                                        "additionalProperties": false,
                                        "properties": {
+                                          "script": { "type": "string" },
+                                          "@id": { "type": "string" },
                                           "writtenForm": { "type": "string" },
                                           "tag": {
                                               "type": "array",
@@ -439,9 +467,13 @@
                                     "minItems": 1,
                                     "items": {
                                         "type": "object",
-                                        "required":  ["@id", "synsetRef"],
+                                        "required":  ["@id"],
                                         "additionalProperties": false,
                                         "properties": {
+                                            "note": { "type": "string" },
+                                            "rights": { "type": "string" },
+                                            "lexicalized": { "type": "boolean" },
+                                            "adjposition": { "enum": ["a", "ip", "p"] },
                                             "@id": { "type": "string" },
                                             "status": { "type": "string" },
                                             "confidenceScore": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
@@ -474,6 +506,8 @@
                                                     "required": ["relType","target"],
                                                     "additionalProperties": false,
                                                     "properties": {
+                                                        "note": { "type": "string" },
+                                                        "rights": { "type": "string" },
                                                         "relType": {
                                                             "enum": [
                                                                 "antonym",
@@ -535,6 +569,9 @@
                                                     "required": ["value"],
                                                     "additionalProperties": false,
                                                     "properties": {
+                                                        "note": { "type": "string" },
+                                                        "rights": { "type": "string" },
+                                                        "language": { "type": "string" },
                                                         "value": { "type": "string" },
                                                         "offsets": { "type": "string", "pattern": "^[0-9]+:[0-9]+(,[0-9]+:[0-9]+)*( [0-9]+:[0-9]+(,[0-9]+:[0-9]+)*)*$" },
                                                         "status": { "type": "string" },
@@ -556,28 +593,35 @@
                                                 }
                                             },
                                             "count": {
-                                                "type": "object",
-                                                "@type": "wn:Count",
-                                                "required": ["value"],
-                                                "additionalProperties": false,
-                                                "properties": {
-                                                    "value": { "type": "string" },
-                                                    "status": { "type": "string" },
-                                                    "confidenceScore": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
-                                                    "contributor": { "type": "string" },
-                                                    "coverage": { "type": "string" },
-                                                    "creator": { "type": "string" },
-                                                    "date": { "type": "string" },
-                                                    "description": { "type": "string" },
-                                                    "format": { "type": "string" },
-                                                    "identifier": { "type": "string" },
-                                                    "publisher": { "type": "string" },
-                                                    "relation": { "type": "string" },
-                                                    "source": { "type": "string" },
-                                                    "subject": { "type": "string" },
-                                                    "title": { "type": "string" },
-                                                    "type": { "type": "string" }
-                                                }
+                                                "anyOf": [
+                                                    {
+                                                    "type": "object",
+                                                    "@type": "wn:Count",
+                                                    "required": ["value"],
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "note": { "type": "string" },
+                                                        "rights": { "type": "string" },
+                                                        "value": { "type": "string" },
+                                                        "status": { "type": "string" },
+                                                        "confidenceScore": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+                                                        "contributor": { "type": "string" },
+                                                        "coverage": { "type": "string" },
+                                                        "creator": { "type": "string" },
+                                                        "date": { "type": "string" },
+                                                        "description": { "type": "string" },
+                                                        "format": { "type": "string" },
+                                                        "identifier": { "type": "string" },
+                                                        "publisher": { "type": "string" },
+                                                        "relation": { "type": "string" },
+                                                        "source": { "type": "string" },
+                                                        "subject": { "type": "string" },
+                                                        "title": { "type": "string" },
+                                                        "type": { "type": "string" }
+                                                    }
+                                                },
+                                                    { "type": "array", "items": {"type": "object", "@type": "wn:Count", "required": ["value"], "additionalProperties": false, "properties": {"note": {"type": "string"}, "rights": {"type": "string"}, "value": {"type": "string"}, "status": {"type": "string"}, "confidenceScore": {"type": "number", "minimum": 0.0, "maximum": 1.0}, "contributor": {"type": "string"}, "coverage": {"type": "string"}, "creator": {"type": "string"}, "date": {"type": "string"}, "description": {"type": "string"}, "format": {"type": "string"}, "identifier": {"type": "string"}, "publisher": {"type": "string"}, "relation": {"type": "string"}, "source": {"type": "string"}, "subject": {"type": "string"}, "title": {"type": "string"}, "type": {"type": "string"}}} }
+                                                ]
                                             },
                                             "synsetRef": { "type": "string" }
                                         }
@@ -593,6 +637,9 @@
                                                 "required": ["label"],
                                                 "additionalProperties": false,
                                                 "properties": {
+                                                    "note": { "type": "string" },
+                                                    "rights": { "type": "string" },
+                                                    "senses": { "type": "array", "items": { "type": "string" } },
                                                     "@id": { "type": "string" },
                                                     "label": { "type": "string" },
                                                     "status": { "type": "string" },
@@ -620,6 +667,7 @@
                             }
                         }
                     },
+                    "synBehavior": {"type": "array", "minItems": 1, "items": {"anyOf": [{"type": "object", "required": ["label"], "additionalProperties": false, "properties": {"@id": {"type": "string"}, "label": {"type": "string"}, "status": {"type": "string"}, "confidenceScore": {"type": "number", "minimum": 0.0, "maximum": 1.0}, "contributor": {"type": "string"}, "coverage": {"type": "string"}, "creator": {"type": "string"}, "date": {"type": "string"}, "description": {"type": "string"}, "format": {"type": "string"}, "identifier": {"type": "string"}, "publisher": {"type": "string"}, "relation": {"type": "string"}, "source": {"type": "string"}, "subject": {"type": "string"}, "title": {"type": "string"}, "type": {"type": "string"}, "note": {"type": "string"}, "rights": {"type": "string"}, "senses": {"type": "array", "items": {"type": "string"}}}}, {"type": "string"}]}},
                     "synset": {
                         "type": "array",
                         "minItems": 1,
@@ -628,6 +676,9 @@
                             "required": ["@id"],
                             "additionalProperties": false,
                             "properties": {
+                                "note": { "type": "string" },
+                                "rights": { "type": "string" },
+                                "lexicalized": { "type": "boolean" },
                                 "partOfSpeech": {
                                     "enum": [
                                         "noun",
@@ -652,7 +703,6 @@
                                 },
                                 "@id": { "type": "string" },
                                 "ili": { "type": "string" },
-                                "value": { "type": "string" }, 
                                 "status": { "type": "string" }, 
                                 "confidenceScore": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
                                 "contributor": { "type": "string" },
@@ -677,6 +727,9 @@
                                         "required": ["value"],
                                         "additionalProperties": false,
                                         "properties": {
+                                            "note": { "type": "string" },
+                                            "rights": { "type": "string" },
+                                            "language": { "type": "string" },
                                             "value": { "type": "string" },
                                             "offsets": { "type": "string", "pattern": "^[0-9]+:[0-9]+(,[0-9]+:[0-9]+)*( [0-9]+:[0-9]+(,[0-9]+:[0-9]+)*)*$" },
                                             "status": { "type": "string" }, 
@@ -705,6 +758,9 @@
                                         "required": ["gloss"],
                                         "additionalProperties": false,
                                         "properties": {
+                                            "note": { "type": "string" },
+                                            "rights": { "type": "string" },
+                                            "sourceSense": { "type": "string" },
                                             "gloss": { "type": "string" },
                                             "language": { "type": "string" },
                                             "status": { "type": "string" }, 
@@ -730,6 +786,8 @@
                                     "required": ["gloss"],
                                     "additionalProperties": false,
                                     "properties": {
+                                        "note": { "type": "string" },
+                                        "rights": { "type": "string" },
                                         "gloss": { "type": "string" },
                                         "status": { "type": "string" }, 
                                         "confidenceScore": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
@@ -761,6 +819,8 @@
                                         "required": ["relType","target"],
                                         "additionalProperties": false,
                                         "properties": {
+                                            "note": { "type": "string" },
+                                            "rights": { "type": "string" },
                                             "relType": {
                                                 "enum": [
                                                     "agent",
@@ -875,6 +935,9 @@
                                         "required": ["value"],
                                         "additionalProperties": false,
                                         "properties": {
+                                            "note": { "type": "string" },
+                                            "rights": { "type": "string" },
+                                            "language": { "type": "string" },
                                             "value": { "type": "string" },
                                             "offsets": { "type": "string", "pattern": "^[0-9]+:[0-9]+(,[0-9]+:[0-9]+)*( [0-9]+:[0-9]+(,[0-9]+:[0-9]+)*)*$" },
                                             "status": { "type": "string" },
@@ -903,6 +966,9 @@
                                         "required": ["gloss"],
                                         "additionalProperties": false,
                                         "properties": {
+                                            "note": { "type": "string" },
+                                            "rights": { "type": "string" },
+                                            "sourceSense": { "type": "string" },
                                             "gloss": { "type": "string" },
                                             "language": { "type": "string" },
                                             "status": { "type": "string" },
@@ -931,6 +997,8 @@
                                         "required": ["relType","target"],
                                         "additionalProperties": false,
                                         "properties": {
+                                            "note": { "type": "string" },
+                                            "rights": { "type": "string" },
                                             "relType": {
                                                 "enum": [
                                                     "agent",

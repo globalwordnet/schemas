@@ -705,6 +705,12 @@ The syntactic behavior is given here as follows:
 }],
 ```
  
+The XML attributes `script`, `note`, `lexicalized`, `adjposition` and
+`sourceSense` are properties with the same names in JSON, on the objects
+corresponding to the elements that carry them. Syntactic behaviours may be
+given under `synBehavior` on a lexicon or an entry, listing the senses they
+apply to in `senses`. A sense with more than one count gives `count` as a list.
+
 Synsets are listed under the `synset` property.
 A synset requires only an `@id`. It may take an `ili` which is a code from the 
 CILI (starting with `iliid:i`), a `definition`, an `iliDefinition` (which must 
@@ -952,7 +958,7 @@ A more extended example is given here:
 <#example-en-1-n-1> a ontolex:LexicalSense ;
   ontolex:reference <#example-en-1-n> .
 
-[] a ontolex:SenseRelation ;
+[] a vartrans:SenseRelation ;
   vartrans:source <#example-en-1-n-1> ;
   vartrans:category wn:derivation ;
   vartrans:target <#example-en-10161911-n-1> ;
@@ -1021,7 +1027,7 @@ A more extended example is given here:
     ]
   ] ;
   wn:partOfSpeech wn:noun ;
-  wn:sense <#example-sv-2-n-1> .
+  ontolex:sense <#example-sv-2-n-1> .
 
 <#example-sv-2-n-1> a ontolex:LexicalSense ;
   ontolex:reference <#example-en-1-n> ;
