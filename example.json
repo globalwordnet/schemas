@@ -1,5 +1,5 @@
 { 
-  "@context": "http://globalwordnet.github.io/schemas/wn-json-context-1.4.json",
+  "@context": "http://globalwordnet.github.io/schemas/wn-json-context-1.5.json",
   "@graph": [{
       "@context": { "@language": "en" },
       "@id": "example-en",
@@ -44,7 +44,7 @@
       }],
       "synset": [{
           "@id": "example-en-10161911-n",
-          "ili": "ili:i90287",
+          "ili": "iliid:i90287",
           "partOfSpeech": "noun",
           "definition": [{
               "gloss": "the father of your father or mother"
@@ -89,6 +89,7 @@
               "synsetRef": "example-en-1-n",
               "example": [{
                   "value": "Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför",
+                  "offsets": "32:38",
                   "source": "Europarl Corpus"
               }]
           }]

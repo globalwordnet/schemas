@@ -5,10 +5,10 @@ published and submitted to the ILI. These are as follows:
 
 * [Lexical Markup Framework compatible XML](#xml)
     * [Example](http://github.com/globalwordnet/schemas/blob/master/example.xml)
-    * [DTD](http://globalwordnet.github.io/schemas/WN-LMF-1.4.dtd)
+    * [DTD](http://globalwordnet.github.io/schemas/WN-LMF-1.5.dtd)
 * [JSON-LD using the lemon Vocabulary](#json)
     * [Example](http://github.com/globalwordnet/schemas/blob/master/example.json)
-    * [JSON-LD Context](http://globalwordnet.github.io/schemas/wn-json-context-1.4.json)
+    * [JSON-LD Context](http://globalwordnet.github.io/schemas/wn-json-context-1.5.json)
     * [Schema](http://github.com/globalwordnet/schemas/blob/master/wn-json-schema.json)
 * [OntoLex RDF](#rdf)
     * [Example](http://github.com/globalwordnet/schemas/blob/master/example.ttl)
@@ -19,14 +19,14 @@ A converter and validator are available at [http://server1.nlp.insight-centre.or
 XML
 ---
 
-The XML is specified by the following [DTD](WN-LMF-1.4.dtd). An example is 
+The XML is specified by the following [DTD](WN-LMF-1.5.dtd). An example is 
 given [here](https://github.com/globalwordnet/schemas/blob/master/example.xml):
 
 The first three lines must always be as follows:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE LexicalResource SYSTEM "http://globalwordnet.github.io/schemas/WN-LMF-1.4.dtd">
+<!DOCTYPE LexicalResource SYSTEM "http://globalwordnet.github.io/schemas/WN-LMF-1.5.dtd">
 <LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">
 ```
     
@@ -34,67 +34,78 @@ A file may contain multiple WordNets in different languages:
 
 The following information is required:
 
-* id: A short name for the resource
-* label: The full name for the resources
-* language: Please follow BCP-47, i.e., use a two-letter code if 
+* `id`: A short name for the resource
+* `label`: The full name for the resources
+* `language`: Please follow BCP-47, i.e., use a two-letter code if 
              available else a three-letter code
-* email: Please give a contact email address
-* license: The license of your resource (please provide URL)
-* version: A string identifying this version (preferably follow 
+* `email`: Please give a contact email address
+* `license`: The license of your resource (please provide URL)
+* `version`: A string identifying this version (preferably follow 
             major.minor format)
-* url: A URL for your project homepage
-* citation: The paper to cite for this resource
-* logo: A link to a Logo (Image URL) for this project
+* `url`: A URL for your project homepage
+* `citation`: The paper to cite for this resource
+* `logo`: A link to a Logo (Image URL) for this project
 
 Extra properties may be included from Dublin core and in addition
 
-* status: The status of the resource, e.g., "valid", "checked", "unchecked"
+* `status`: The status of the resource, e.g., "valid", "checked", "unchecked"
 * confidenceScore: A default numeric value between 0 and 1 giving the 
                     confidence in the correctness of elements in this resource.
 
 ```xml
-   <Lexicon id="example-en"
-            label="Example wordnet (English)"
-            language="en" 
-            email="john@mccr.ae"
-            license="https://creativecommons.org/publicdomain/zero/1.0/"
-            version="1.0"
-            citation="CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016)."
-            url="http://globalwordnet.github.io/schemas/"
-            dc:publisher="Global Wordnet Association">
+<Lexicon id="example-en"
+         label="Example wordnet (English)"
+         language="en"
+         email="john@mccr.ae"
+         license="https://creativecommons.org/publicdomain/zero/1.0/"
+         version="1.0"
+         citation="CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016)."
+         url="http://globalwordnet.github.io/schemas/"
+         dc:publisher="Global Wordnet Association">
 ```
                  
 Each word (lexical entry) must have a unique id:
 
 ```xml
-        <LexicalEntry id="w1">
+<LexicalEntry id="w1">
 ```
 
 The part of speech values are as follows:
 
-* n: Noun
-* v: Verb
-* a: Adjective
-* r: Adverb
-* s: Adjective Satellite
-* c: Conjunction
-* p: Adposition (Preposition, postposition, etc.)
-* x: Other (inc. particle, classifier, bound morphemes, determiners)
-* u: Unknown
+* `n`: Noun
+* `v`: Verb
+* `a`: Adjective
+* `r`: Adverb
+* `s`: Adjective Satellite
+* `t`: Phrase (deprecated, use `z`)
+* `z`: Frozen phrase that fits no other part of speech, e.g. a proverb (not for multiwords such as *hot dog* or *at once*, which are `n` or `r`)
+* `c`: Conjunction (coordinating)
+* `o`: Subordinating conjunction
+* `p`: Adposition (Preposition, postposition, etc.)
+* `d`: Determiner
+* `b`: Number (numeral)
+* `l`: Particle
+* `i`: Pronoun
+* `e`: Proper noun (named entity)
+* `h`: Auxiliary (helping verb)
+* `m`: Punctuation mark
+* `y`: Symbol
+* `x`: Other (inc. interjection, classifier, bound morpheme)
+* `u`: Unknown
 
 The following properties may also be specified on the entry:
 
-* status: A string giving the status of this entry, e.g., "valid", "checked", "unchecked"
-* note: A string giving a note about this entry
+* `status`: A string giving the status of this entry, e.g., "valid", "checked", "unchecked"
+* `note`: A string giving a note about this entry
 * confidenceScore: A numeric value between 0 and 1 giving the confidence in the correctness of this entry. If this is omitted it is assumed to be the value given on the lexicon, or 1.0 if the lexicon has no value. Confidence scores may also be stated on senses, synsets, definitions, examples, relations and counts. In all cases, if the value is omitted it is assumed to be the lexicon value not any parent element's value.
 
 ```xml
-            <Lemma writtenForm="grandfather" partOfSpeech="n"/>
-            <Sense id="example-en-10161911-n-1" synset="example-en-10161911-n"/>
-        </LexicalEntry>
-        <LexicalEntry id="w2">
-            <Lemma writtenForm="paternal grandfather" partOfSpeech="n"/>
-            <Sense id="example-en-1-n-1" synset="example-en-1-n">
+    <Lemma writtenForm="grandfather" partOfSpeech="n"/>
+    <Sense id="example-en-10161911-n-1" synset="example-en-10161911-n"/>
+</LexicalEntry>
+<LexicalEntry id="w2">
+    <Lemma writtenForm="paternal grandfather" partOfSpeech="n"/>
+    <Sense id="example-en-1-n-1" synset="example-en-1-n">
 ```
 
 The set of relations between senses is limited to the following
@@ -107,12 +118,13 @@ The set of relations between senses is limited to the following
 * `pertainym`: A relational adjective. Adjectives that are pertainyms are usually defined by such phrases as "of or pertaining to" and do not have antonyms. A pertainym can point to a noun or another pertainym
 * `derivation`: A word that is derived from some other word
 * `domain_topic`: Indicates the category of this word
-* `domain_member_topic`: Indicates a word involved in this category described by this word
+* `has_domain_topic`: Indicates a word involved in this category described by this word
 * `domain_region`: Indicates the region of this word
-* `domain_member_region`: Indicates a word involved in the region described by this word
+* `has_domain_region`: Indicates a word involved in the region described by this word
 * `exemplifies`: Indicates the usage of this word
 * `is_exemplified_by`: Indicates a word involved in the usage described by this word
 * `similar`: Similar, though not necessarily interchangeable
+* `collocation`: A lexical item that habitually co-occurs with this word within the semantic context of a synset (a relation on the syntagmatic axis)
 
 **Morphosemantic relations**
 
@@ -156,19 +168,19 @@ The set of relations between senses is limited to the following
 * `has_metonym`: A relation between two senses, where the first sense can be metonymically extended to the second sense
 
 ```xml
-                <SenseRelation relType="derivation" target="example-en-10161911-n-1"/>
-            </Sense>
-        </LexicalEntry>
-        <LexicalEntry id="w3">
-            <Lemma writtenForm="pay" partOfSpeech="v"/>
+        <SenseRelation relType="derivation" target="example-en-10161911-n-1"/>
+    </Sense>
+</LexicalEntry>
+<LexicalEntry id="w3">
+    <Lemma writtenForm="pay" partOfSpeech="v"/>
 ```
               
 Syntactic behaviour is given as in Princeton WordNet
 
 ```xml
-            <SyntacticBehaviour subcategorizationFrame="Somebody ----s" id="intransitive"/>
-            <SyntacticBehaviour subcategorizationFrame="Somebody ----s somebody" id="transitive"/>
-        </LexicalEntry>
+    <SyntacticBehaviour subcategorizationFrame="Somebody ----s" id="intransitive"/>
+    <SyntacticBehaviour subcategorizationFrame="Somebody ----s somebody" id="transitive"/>
+</LexicalEntry>
 ```
 
 Syntactic behaviour can also be given as part of the lexicon and referred to 
@@ -178,12 +190,13 @@ If a synset is already mapped to the ILI please give the ID here. __All synsets 
 have an ID that starts with ID of the lexicon followed by a dash, e.g., `example-en` + `-` + `local_synset_id`__.
 
 ```xml
-        <Synset id="example-en-10161911-n" ili="i90287" partOfSpeech="n"
-            members="example-en-10161911-n-1 example-en-1-n-1">
-            <Definition>
-                the father of your father or mother
-            </Definition>
+<Synset id="example-en-10161911-n" ili="i90287" partOfSpeech="n"
+    members="example-en-10161911-n-1 example-en-1-n-1">
+    <Definition>
+        the father of your father or mother
+    </Definition>
 ```
+
 
 The `members` property gives the list of senses in order.
 
@@ -236,6 +249,7 @@ The set of relations between synsets is limited to the following:
 * `co_result_agent`: a concept which takes an action resulting in a given concept.
 * `co_result_instrument`: a concept which is used as an instrument in an action resulting in a given concept.
 * `co_role`: a concept undergoes an action in which a given concept is involved.
+* `collocation`: a lexical item that habitually co-occurs with a given lexical item within the semantic context expressed by a synset (a relation on the syntagmatic axis).
 * `constitutive`: core semantic relations that define synsets
 * `derivation`: a concept which is a derivationally related form of a given concept.
 * `diminutive`: a concept used to refer to generally smaller members of a class
@@ -298,63 +312,73 @@ The set of relations between synsets is limited to the following:
 * `young`: a concept used to refer to young members of a class
 
 ```xml
-            <SynsetRelation relType="hypernym" target="example-en-10162692-n"/>
-        </Synset>
+    <SynsetRelation relType="hypernym" target="example-en-10162692-n"/>
+</Synset>
 ```
 
 If you wish to define a new concept call the concept "in" (ILI New). If there is
 no mapping to the ILI leave this field empty (it is required).
 
 ```xml
-        <Synset id="example-en-1-n" ili="in" partOfSpeech="n">
-            <Definition>A father's father; a paternal grandfather</Definition>
+<Synset id="example-en-1-n" ili="in" partOfSpeech="n">
+    <Definition>A father's father; a paternal grandfather</Definition>
 ```
 
 You can include metadata (such as source) at many points
 The ILI Definition must be at least 20 characters or five words
 
 ```xml
-            <ILIDefinition dc:source="https://en.wiktionary.org/wiki/farfar">
-                A father's father; a paternal grandfather
-            </ILIDefinition>
-        </Synset>
+    <ILIDefinition dc:source="https://en.wiktionary.org/wiki/farfar">
+        A father's father; a paternal grandfather
+    </ILIDefinition>
+</Synset>
 ```
 
 You must include all targets of relations
 
 ```xml
-        <Synset id="example-en-10162692-n" ili="i90292" partOfSpeech="n"/>
-    </Lexicon>
-    <Lexicon id="example-sv"
-             label="Example wordnet (Swedish)"
-             language="sv" 
-             email="john@mccr.ae"
-             license="https://creativecommons.org/publicdomain/zero/1.0/"
-             version="1.0"
-             citation="CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016)."
-             url="http://globalwordnet.github.io/schemas/"
-             dc:publisher="Global Wordnet Association">
+    <Synset id="example-en-10162692-n" ili="i90292" partOfSpeech="n"/>
+</Lexicon>
+<Lexicon id="example-sv"
+         label="Example wordnet (Swedish)"
+         language="sv"
+         email="john@mccr.ae"
+         license="https://creativecommons.org/publicdomain/zero/1.0/"
+         version="1.0"
+         citation="CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016)."
+         url="http://globalwordnet.github.io/schemas/"
+         dc:publisher="Global Wordnet Association">
 ```
 
 The list of lexical entries (words) in your wordnet
 
 ```xml
-        <LexicalEntry id="w4">
-            <Lemma writtenForm="farfar" partOfSpeech="n"/>
+<LexicalEntry id="w4">
+    <Lemma writtenForm="farfar" partOfSpeech="n"/>
 ```
 
 Synsets need not be language-specific but senses must be
 
 ```xml
             <Sense id="example-sv-2-n-1" synset="example-en-1-n">
-                <SenseExample dc:source="Europarl Corpus">
+                <Example dc:source="Europarl Corpus">
                     Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför
-                </SenseExample>
+                </Example>
             </Sense>
         </LexicalEntry>
     </Lexicon>
 </LexicalResource>
 ```
+
+***Reconstructed forms***
+
+For historical wordnets, a lemma can be marked as a reconstructed or unattested form by setting the `reconstructed` attribute on the `<Lemma>` element to `true`. It defaults to `false`.
+
+```xml
+<Lemma writtenForm="bríathar bríghe" partOfSpeech="n" reconstructed="true"/>
+```
+
+In JSON, the same is expressed as `"lemma": { "writtenForm": "bríathar bríghe", "reconstructed": true }`.
 
 ***Pronunciation***
 
@@ -370,14 +394,39 @@ An example of encoding is given below:
 
 ```xml
 <LexicalEntry id="ex-rabbit-n">
-    <Lemma writtenForm="rabbit" partOfSpeech="n"/>
-        <Pronunciation variety="en-GB-fonxsamp en-US-fonxsamp" 
-            audio ="https://path/rabbit.flac">'r\{bIt</Pronunciation>
-    <Pronunciation variety="en-AU-fonxsamp" notation="weak vowel merger" 
-            audio ="https://path/rabbit1.flac">'r\{b@t</Pronunciation>
+    <Lemma writtenForm="rabbit" partOfSpeech="n">
+        <Pronunciation variety="en-GB-fonxsamp en-US-fonxsamp"
+                    audio ="https://path/rabbit.flac">'r\{bIt</Pronunciation>
+        <Pronunciation variety="en-AU-fonxsamp" notation="weak vowel merger"
+                    audio ="https://path/rabbit1.flac">'r\{b@t</Pronunciation>
      </Lemma>
-</LexicalEntry>
+ </LexicalEntry>
 ```
+
+
+***Example offsets***
+
+An `<Example>` may have an `offsets` attribute marking where the lemma occurs in the text of the example. Each span is a `start:end` pair of zero-indexed character offsets. The end offset is exclusive, like a Python slice, and offsets count Unicode code points, not bytes or UTF-16 code units:
+
+```xml
+<Sense id="ex-do-justice-v-1" synset="do-justice-1-v">
+    <Example offsets="11:14,33:40">The diners did the food and wine justice</Example>
+</Sense>
+```
+
+Commas separate the parts of a single discontinuous occurrence, as above. Spaces separate multiple occurrences, if the lemma appears more than once in the same example:
+
+```xml
+<Example offsets="4:7 25:28">The dog chased the other dog</Example>
+```
+
+The two may be combined:
+
+```xml
+<Example offsets="3:6,11:18 25:28,33:40">We did him justice, they did her justice</Example>
+```
+
+The offsets index the text content of the `<Example>` element exactly, so the text must not be indented or wrapped inside the element. The attribute may also be used on examples of synsets, where it marks the lemma in the same way. In JSON and RDF it is given as the string-valued property `offsets`, with the same format.
 
 
 **Wordnet Extensions**
@@ -440,6 +489,35 @@ With the `<Requires>` element, it is possible to explicitly codify those depende
 This element signifies to an application processing the wordnet that the required wordnet should be loaded as well.
 The `<Requires>` element may also be used on a `<LexiconExtension>` for cases where the lexicon extends one wordnet but requires another.
 
+**Lexicographer files**
+
+The `lexfile` attribute of a `<Synset>` (`lexfile` in JSON) gives the name of the lexicographer file in which the synset is placed. It is an open string and its value is not validated, so a wordnet may use any name. It is, however, useful if different wordnets use the same names, so the commonly used names are listed here.
+
+The Princeton WordNet uses 45 names, which remain valid: `adj.all`, `adj.pert`, `adj.ppl`, `adv.all`, `noun.Tops`, `noun.act`, `noun.animal`, `noun.artifact`, `noun.attribute`, `noun.body`, `noun.cognition`, `noun.communication`, `noun.event`, `noun.feeling`, `noun.food`, `noun.group`, `noun.location`, `noun.motive`, `noun.object`, `noun.person`, `noun.phenomenon`, `noun.plant`, `noun.possession`, `noun.process`, `noun.quantity`, `noun.relation`, `noun.shape`, `noun.state`, `noun.substance`, `noun.time`, `verb.body`, `verb.change`, `verb.cognition`, `verb.communication`, `verb.competition`, `verb.consumption`, `verb.contact`, `verb.creation`, `verb.emotion`, `verb.motion`, `verb.perception`, `verb.possession`, `verb.social`, `verb.stative`, `verb.weather`.
+
+The following additional names are in use or proposed:
+
+| Name | Example | Covers |
+|---|---|---|
+| `name.animal` | *Canis familiaris* | scientific names |
+| `name.place` | *London* | place names |
+| `noun.pronoun` | *we* | nominal pronouns |
+| `adj.pronoun` | *our* | determinatives |
+| `adp.pronoun` | *thither* | adpositional pronouns |
+| `adv.pronoun` | *thus* | adverbial pronouns |
+| `noun.kin` | *aunt* | kinship terms |
+| `adv.contrast` | *however* | contrast |
+| `adv.degree` | *very* | degree, intensity |
+| `adv.domain` | *politically* | domain, scope |
+| `adv.focus` | *only* | focus |
+| `adv.frequency` | *frequently* | frequency |
+| `adv.manner` | *stupidly* | manner |
+| `adv.spatial` | *outside* | space, location |
+| `adv.speaker_oriented` | *unfortunately* | speaker's stance |
+| `adv.temporal` | *yesterday* | time, date |
+
+These are not an exhaustive or closed list; for example, further `name.*` files may be used for other kinds of named entities. The `adv.*` types follow the supersense typology for adverbs of [Lee et al. (2026)](https://aclanthology.org/2026.lrec-1.382/). The `*.pronoun` files follow [Seah and Bond (2014)](https://www.semanticscholar.org/paper/Annotation-of-Pronouns-in-a-Multilingual-Corpus-of-Seah-Bond/cc285202976fdb1b04c4f683303394715c8ba873) and split pronouns by whether they refer to an entity (`noun.pronoun`), modify a noun (`adj.pronoun`), relate an event to a place or time (`adp.pronoun`) or modify a verb in other ways (`adv.pronoun`). `noun.kin` splits kinship terms out of `noun.person`, following [Khishigsuren et al. (2022)](https://aclanthology.org/2022.lrec-1.299/).
+
 **Sense orders**
 
 Sense orders are typically captured by the order of the senses in the XML file.
@@ -449,7 +527,7 @@ uppercase and/or titlecase. The `index` property indicates the normalized form
 of the entry and the `n` property indicates the order of the senses. For example:
 
 ```xml
-<LexicalEntry id="w1" index="god">
+ <LexicalEntry id="w1" index="god">
     <Lemma writtenForm="god" partOfSpeech="n"/>
     <Sense id="example-en-09528550-n" synset="example-en-09528550-n" n="1"/>
     <Sense id="example-en-10152827-n" synset="example-en-10152827-n" n="3"/>
@@ -526,8 +604,8 @@ Collaborative Interlingual Index, but web services may of course return shorter
 fragments of the structure.
 
 ```json
-{ 
-  "@context": "http://globalwordnet.github.io/schemas/wn-json-context-1.4.json",
+{
+  "@context": "http://globalwordnet.github.io/schemas/wn-json-context-1.5.json",
   "@graph": [{
 ```
 
@@ -536,14 +614,14 @@ must be given twice). `@id` gives the identifier of this wordnet (should be
 unique in this document) and `@type` must be `lime:Lexicon`.
 
 ```json
-      "@context": { "@language": "en" },
-      "@id": "example-en",
-      "@type": "lime:Lexicon", 
-      "label": "Example wordnet (English)",
-      "language": "en",
-      "email": "john@mccr.ae",
-      "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "version": "1.0",
+"@context": { "@language": "en" },
+"@id": "example-en",
+"@type": "lime:Lexicon",
+"label": "Example wordnet (English)",
+"language": "en",
+"email": "john@mccr.ae",
+"rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+"version": "1.0",
 ```
 
 In addition the properties `citation`, `url`, `logo`, `status`, `confidenceScore` and any 
@@ -551,40 +629,41 @@ property from [Dublin Core Elements 1.1](http://dublincore.org/documents/2012/06
 May be used
 
 ```json
-      "citation": "CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).",
-      "url": "http://globalwordnet.github.io/schemas",
-      "publisher": "Global Wordnet Association",
+"citation": "CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).",
+"url": "http://globalwordnet.github.io/schemas",
+"publisher": "Global Wordnet Association",
 ```
 
 The entries are given as a list under the `entry` property it requires an `@id`
 `partOfSpeech` and `lemma` and may have `sense`, `synBehavior`, `status`, 
 `confidence` and Dublin Core properties. The lemma has only a single value 
 `writtenForm` and the `partOfSpeech` must be one of the following:
-[ `noun`, `verb`, `adjective`, `adverb`, `adjective_satellite`, `phrase`, `conjunction`, `adposition`, `other`, `unknown` ]. The `@id` must be unique in the
+[ `noun`, `verb`, `adjective`, `adverb`, `adjective_satellite`, `phrase`, `conjunction`, `adposition`, `determiner`, `number`, `particle`, `pronoun`, `proper_noun`, `punctuation`, `symbol`, `subordinating_conjunction`, `auxiliary`, `other`, `unknown` ]. `phrase` corresponds to both `z` and the deprecated `t` in XML. The `@id` must be unique in the
 document, it is not the same as the `@id` of the wordnet or any other entry.
 
 ```json
-      "entry": [{
-          "@id" : "w1",
-          "lemma": { "writtenForm": "father" }, 
-          "partOfSpeech": "noun",
+"entry": [{
+    "@id" : "w1",
+    "lemma": { "writtenForm": "father" },
+    "partOfSpeech": "noun",
 ```
 
 The Sense requires only an `@id` and a `synsetRef` and may take `status`, 
 `confidenceScore`, Dublin Core properties, an `example`.
 
+
 ```json
-          "sense": [{
-              "@id": "example-en-10161911-n-1",
-              "synsetRef": "example-en-10161911-n"
-          }]
-      }, {
-          "@id" : "w2",
-          "lemma": { "writtenForm": "paternal grandfather" }, 
-          "partOfSpeech": "noun",
-          "sense": [{
-              "@id": "example-en-1-n-1",
-              "synsetRef": "example-en-1-n",
+    "sense": [{
+        "@id": "example-en-10161911-n-1",
+        "synsetRef": "example-en-10161911-n"
+    }]
+}, {
+    "@id" : "w2",
+    "lemma": { "writtenForm": "paternal grandfather" },
+    "partOfSpeech": "noun",
+    "sense": [{
+        "@id": "example-en-1-n-1",
+        "synsetRef": "example-en-1-n",
 ```
 
 A sense may also have any number of `relations` which have a `relType` from the
@@ -596,48 +675,55 @@ list below and a `target` and may have Dublin Core properties
 * `pertainym`: A relational adjective. Adjectives that are pertainyms are usually defined by such phrases as "of or pertaining to" and do not have antonyms. A pertainym can point to a noun or another pertainym
 * `derivation`: A word that is derived from some other word
 * `domain_topic`: Indicates the category of this word
-* `domain_member_topic`: Indicates a word involved in this category described by this word
+* `has_domain_topic`: Indicates a word involved in this category described by this word
 * `domain_region`: Indicates the region of this word
-* `domain_member_region`: Indicates a word involved in the region described by this word
+* `has_domain_region`: Indicates a word involved in the region described by this word
 * `exemplifies`: Indicates the usage of this word
 * `is_exemplified_by`: Indicates a word involved in the usage described by this word
+* `collocation`: A lexical item that habitually co-occurs with this word within the semantic context of a synset
 
 ```json
-              "relations": [{
-                  "relType": "derivation",
-                  "target": "example-en-10161911-n-1",
-                  "creator": "John McCrae"
-              }]
-          }]
-      }, {
-          "@id": "w3",
-          "lemma": { "writtenForm": "pay" },
-          "partOfSpeech": "verb",
+        "relations": [{
+            "relType": "derivation",
+            "target": "example-en-10161911-n-1",
+            "creator": "John McCrae"
+        }]
+    }]
+}, {
+    "@id": "w3",
+    "lemma": { "writtenForm": "pay" },
+    "partOfSpeech": "verb",
 ```
 
 The syntactic behavior is given here as follows:
 
 ```json
-          "synBehavior": [
-             {"label": "Somebody ----s", "@id": "intransitive"}, 
-             {"label": "Somebody ----s somebody", "@id": "transitive"}
-           ]
-      }],
+    "synBehavior": [
+       {"label": "Somebody ----s", "@id": "intransitive"},
+       {"label": "Somebody ----s somebody", "@id": "transitive"}
+     ]
+}],
 ```
  
+The XML attributes `script`, `note`, `lexicalized`, `adjposition` and
+`sourceSense` are properties with the same names in JSON, on the objects
+corresponding to the elements that carry them. Syntactic behaviours may be
+given under `synBehavior` on a lexicon or an entry, listing the senses they
+apply to in `senses`. A sense with more than one count gives `count` as a list.
+
 Synsets are listed under the `synset` property.
 A synset requires only an `@id`. It may take an `ili` which is a code from the 
-CILI (starting with `ili:i`), a `definition`, an `iliDefinition` (which must 
+CILI (starting with `iliid:i`), a `definition`, an `iliDefinition` (which must 
 be given in English), `status`, `confidenceScore`, `relations` and Dublin Core properties.
 
 In contrast to the XML form the `ili` is optional. If there is no match omit this
 tag, if you wish to propose a new synset add only a `iliDefinition`.
 
 ```json
-      "synset": [{
-          "@id": "example-en-10161911-n",
-          "partOfSpeech": "noun",
-          "ili": "ili:i90287",
+"synset": [{
+    "@id": "example-en-10161911-n",
+    "partOfSpeech": "noun",
+    "ili": "iliid:i90287",
 ```
 
 Definitions must have a `gloss` and may be have a `language`, in addition, 
@@ -645,9 +731,9 @@ Definitions must have a `gloss` and may be have a `language`, in addition,
 `iliDefinition` is the same but may not have a language.
 
 ```json
-          "definition": [{
-            "gloss": "that which is perceived or known or inferred to have its own distinct existence (living or nonliving)"
-           }],
+"definition": [{
+  "gloss": "that which is perceived or known or inferred to have its own distinct existence (living or nonliving)"
+ }],
 ```
 
 Synset relations are given as for sense relations except the `target` must be the
@@ -669,53 +755,53 @@ Synset relations are given as for sense relations except the `target` must be th
 * `also`: See also, a reference of weak meaning
 * `attribute`: A noun for which adjectives express values. The noun weight is an attribute, for which the adjectives light and heavy express values.
 * `domain_topic`: Indicates the category of this word
-* `domain_member_topic`: Indicates a word involved in this category described by this word
+* `has_domain_topic`: Indicates a word involved in this category described by this word
 * `domain_region`: Indicates the region of this word
-* `domain_member_region`: Indicates a word involved in the region described by this word
+* `has_domain_region`: Indicates a word involved in the region described by this word
 * `exemplifies`: Indicates the usage of this word
 * `is_exemplified_by`: Indicates a word involved in the usage described by this word
 
 ```json
-          "relations": [{
-              "relType": "hypernym", "target": "example-en-10162692-n"
-          }],
+"relations": [{
+    "relType": "hypernym", "target": "example-en-10162692-n"
+}],
 ```
 
 Indicate the members and the order they occur in:
 
 ```json
-          "members": ["example-en-10161911-n-1", "example-en-1-n-1"]
-      }, {
-          "@id": "example-en-1-n",
-          "partOfSpeech": "noun",
-          "definition": [{
-              "gloss": "the father of your father or mother"
-          }],
-          "iliDefinition": {
-              "gloss": "the father of your father or mother",
-              "source": "https://en.wiktionary.org/wiki/farfar"
-          },
-          "relations": [
-            { "relType": "hypernym", "target": "example-en-10162692-n" }
-          ]
-      }]
-    }, {
-      "@context": { "@language": "sv" },
-      "@id": "example-sv",
-      "@type": "lime:Lexicon", 
-      "label": "Example wordnet (Swedish)",
-      "language": "sv",
-      "email": "john@mccr.ae",
-      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "version": "1.0",
-      "citation": "CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).",
-      "url": "http://globalwordnet.github.io/schemas",
-      "publisher": "Global Wordnet Association",
-      "entry": [{
-          "@id" : "w4",
-          "lemma": { "writtenForm": "farfar" }, 
-          "form": [{ "writtenForm": "farfäder", "tag": [{ "category": "penn", "value": "NNS" }] }],
-          "partOfSpeech": "noun",
+      "members": ["example-en-10161911-n-1", "example-en-1-n-1"]
+  }, {
+      "@id": "example-en-1-n",
+      "partOfSpeech": "noun",
+      "definition": [{
+          "gloss": "the father of your father or mother"
+      }],
+      "iliDefinition": {
+          "gloss": "the father of your father or mother",
+          "source": "https://en.wiktionary.org/wiki/farfar"
+      },
+      "relations": [
+        { "relType": "hypernym", "target": "example-en-10162692-n" }
+      ]
+  }]
+}, {
+  "@context": { "@language": "sv" },
+  "@id": "example-sv",
+  "@type": "lime:Lexicon",
+  "label": "Example wordnet (Swedish)",
+  "language": "sv",
+  "email": "john@mccr.ae",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "version": "1.0",
+  "citation": "CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).",
+  "url": "http://globalwordnet.github.io/schemas",
+  "publisher": "Global Wordnet Association",
+  "entry": [{
+      "@id" : "w4",
+      "lemma": { "writtenForm": "farfar" },
+      "form": [{ "writtenForm": "farfäder", "tag": [{ "category": "penn", "value": "NNS" }] }],
+      "partOfSpeech": "noun",
 ```
 
 Any examples should be given on the sense as follows:
@@ -737,6 +823,54 @@ Any examples should be given on the sense as follows:
 
 The JSON format can be validated by the [JSON Schema](http://json-schema.org)
 provided at https://github.com/globalwordnet/schemas/blob/master/wn-json-schema.json
+
+**Lexicon Extensions in JSON**
+
+A lexicon extension is represented as a graph node with `@type` set to
+`wn:LexiconExtension` instead of `lime:Lexicon`. It takes the same properties
+as a `lime:Lexicon` node, plus a required `extends` object, giving the `ref`
+(identifier) and `version` of the base lexicon that is being extended, and
+optionally its `url`:
+
+```json
+{
+  "@id": "ewn-cs-example",
+  "@type": "wn:LexiconExtension",
+  "label": "English WordNet Computer Science Terms (example)",
+  "language": "en",
+  "email": "goodmami@uw.edu",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "version": "1.0",
+  "extends": { "ref": "ewn", "version": "2020" },
+```
+
+As with the XML form, a lexicon extension may add new information to an entry,
+sense or synset that already exists in the base lexicon. This is done with the
+`externalEntry` and `externalSynset` properties, which take the same form as
+`entry` and `synset` but require only `@id` (their contents may not redeclare
+metadata such as `lemma` or `partOfSpeech`):
+
+```json
+  "externalEntry": [{
+      "@id": "ewn-process-n",
+      "sense": [{
+          "@id": "ewn-process-n-20000123",
+          "synsetRef": "ewn-20000123-n"
+      }]
+  }],
+  "externalSynset": [{ "@id": "ewn-06581154-n" }],
+  "synset": [{
+      "@id": "ewn-20000123-n",
+      "definition": [{ "gloss": "a running instance of a computer program" }],
+      "relations": [{ "relType": "hypernym", "target": "ewn-06581154-n" }]
+  }]
+}
+```
+
+Both `lime:Lexicon` and `wn:LexiconExtension` nodes may also declare `requires`,
+an array of the same `{ "ref", "version", "url" }` objects used by `extends`,
+to indicate other lexicons that an application should load in order to fully
+interpret this one.
 
 RDF
 ---
@@ -760,7 +894,7 @@ The standard namespaces are
 
 ```sparql
 @prefix dc: <http://purl.org/dc/terms/> .
-@prefix ili: <http://ili.globalwordnet.org/ili/> .
+@prefix iliid: <http://ili.globalwordnet.org/ili/> .
 @prefix lime: <http://www.w3.org/ns/lemon/lime#> .
 @prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -806,7 +940,7 @@ A more extended example is given here:
 
 <#w1> a ontolex:LexicalEntry ;
   ontolex:canonicalForm [
-    ontolex:writtenRep "grandfather"@en 
+    ontolex:writtenRep "grandfather"@en
   ] ;
   wn:partOfSpeech wn:noun ;
   ontolex:sense <#example-en-10161911-n-1> .
@@ -816,7 +950,7 @@ A more extended example is given here:
 
 <#w2> a ontolex:LexicalEntry ;
   ontolex:canonicalForm [
-    ontolex:writtenRep "paternal grandfather"@en 
+    ontolex:writtenRep "paternal grandfather"@en
   ] ;
   wn:partOfSpeech wn:noun ;
   ontolex:sense <#example-en-1-n-1> .
@@ -824,12 +958,12 @@ A more extended example is given here:
 <#example-en-1-n-1> a ontolex:LexicalSense ;
   ontolex:reference <#example-en-1-n> .
 
-[] a ontolex:SenseRelation ;
+[] a vartrans:SenseRelation ;
   vartrans:source <#example-en-1-n-1> ;
   vartrans:category wn:derivation ;
   vartrans:target <#example-en-10161911-n-1> ;
   dc:creator "John McCrae"@en .
-          
+
 <#w3> a ontolex:LexicalEntry ;
   ontolex:canonicalForm [
     ontolex:writtenRep "pay"@en
@@ -843,22 +977,22 @@ A more extended example is given here:
 <#example-en-10161911-n> a ontolex:LexicalConcept ;
   wn:partOfSpeech wn:noun ;
   skos:inScheme <#example-en> ;
-  wn:ili ili:i90287 ;
+  wn:ili iliid:i90287 ;
   wn:definition [
     rdf:value "the father of your father or mother"@en
   ] ;
   wn:memberList ( <#example-en-1016911-n-1> <#example-en-1-n-1> ) .
 
-[] 
+[]
   vartrans:source <#example-en-10161911-n> ;
-  vartrans:category wn:hypernym ; 
+  vartrans:category wn:hypernym ;
   vartrans:target <#example-en-10162692-n> .
-          
+
 <#example-en-1-n> a ontolex:LexicalConcept ;
   wn:partOfSpeech wn:noun ;
   skos:inScheme <#example-en> ;
   wn:definition [
-    rdf:value "the father of your father or mother"@en 
+    rdf:value "the father of your father or mother"@en
   ] ;
   wn:iliDefinition [
     rdf:value "the father of your father or mother"@en ;
@@ -883,17 +1017,17 @@ A more extended example is given here:
 
 <#w4> a ontolex:LexicalEntry ;
   ontolex:canonicalForm [
-    ontolex:writtenRep "farfar"@sv 
+    ontolex:writtenRep "farfar"@sv
   ] ;
   ontolex:otherForm [
     ontolex:writtenRep "farfäder"@sv ;
     wn:tag [
         wn:category "penn" ;
-        rdf:value "NNS" 
+        rdf:value "NNS"
     ]
   ] ;
   wn:partOfSpeech wn:noun ;
-  wn:sense <#example-sv-2-n-1> .
+  ontolex:sense <#example-sv-2-n-1> .
 
 <#example-sv-2-n-1> a ontolex:LexicalSense ;
   ontolex:reference <#example-en-1-n> ;
@@ -902,3 +1036,51 @@ A more extended example is given here:
     dc:source "Europarl Corpus"
   ] .
 ```
+
+**Lexicon Extensions in RDF**
+
+A lexicon extension is an instance of `wn:LexiconExtension`, a subclass of
+`lime:Lexicon`, and carries a `wn:extends` property pointing to a blank node
+that gives the `wn:ref` (identifier) and `owl:versionInfo` (version) of the
+base lexicon:
+
+```sparql
+<#ewn-cs-example> a wn:LexiconExtension ;
+  rdfs:label "English WordNet Computer Science Terms (example)"@en ;
+  dc:language "en" ;
+  schema:email "goodmami@uw.edu" ;
+  cc:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+  owl:versionInfo "1.0" ;
+  wn:extends [ wn:ref "ewn" ; owl:versionInfo "2020" ] ;
+  lime:entry <#ewn-process-n> ;
+  skos:member <#ewn-20000123-n> .
+```
+
+Unlike the XML and JSON forms, RDF does not need a separate class for
+"external" lexical entries, senses or synsets. Since resources are identified
+by URI rather than by position in a tree, a lexicon extension simply asserts
+further triples about the identifiers of the base lexicon's `ontolex:LexicalEntry`,
+`ontolex:LexicalSense` and `ontolex:LexicalConcept` resources, and these merge
+automatically with the base lexicon's own triples about the same URIs:
+
+```sparql
+<#ewn-process-n> a ontolex:LexicalEntry ;
+  ontolex:sense <#ewn-process-n-20000123> .
+
+<#ewn-process-n-20000123> a ontolex:LexicalSense ;
+  ontolex:reference <#ewn-20000123-n> .
+
+<#ewn-20000123-n> a ontolex:LexicalConcept ;
+  wn:definition [ rdf:value "a running instance of a computer program"@en ] ;
+  skos:inScheme <#ewn-cs-example> .
+
+[]
+  vartrans:source <#ewn-20000123-n> ;
+  vartrans:category wn:hypernym ;
+  vartrans:target <#ewn-06581154-n> .
+```
+
+A `wn:requires` property, with the same `wn:ref`/`owl:versionInfo` blank node
+shape as `wn:extends`, may be used on either a `lime:Lexicon` or a
+`wn:LexiconExtension` to indicate another lexicon that should be loaded to
+fully interpret this one.

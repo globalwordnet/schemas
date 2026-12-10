@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE LexicalResource SYSTEM "http://globalwordnet.github.io/schemas/WN-LMF-1.4.dtd">
+<!DOCTYPE LexicalResource SYSTEM "http://globalwordnet.github.io/schemas/WN-LMF-1.5.dtd">
 <LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">
     <!-- The first three lines must always be as above -->
 
@@ -37,10 +37,20 @@
                  a: Adjective
                  r: Adverb
                  s: Adjective Satellite
-                 z: Multiword expression (inc. phrase, idiom)
-                 c: Conjunction
+                 t: Phrase (deprecated, use z)
+                 z: Frozen phrase that fits no other part of speech, e.g. a proverb (not for multiwords such as hot dog or at once, which are n or r)
+                 c: Conjunction (coordinating)
+                 o: Subordinating conjunction
                  p: Adposition (Preposition, postposition, etc.)
-                 x: Other (inc. particle, classifier, bound morpheme, determiner)
+                 d: Determiner
+                 b: Number (numeral)
+                 l: Particle
+                 i: Pronoun
+                 e: Proper noun (named entity)
+                 h: Auxiliary (helping verb)
+                 m: Punctuation mark
+                 y: Symbol
+                 x: Other (inc. interjection, classifier, bound morpheme)
                  u: Unknown -->
             <Lemma writtenForm="grandfather" partOfSpeech="n"/>
             <Sense id="example-en-10161911-n-1" synset="example-en-10161911-n">
@@ -123,13 +133,13 @@
              dc:publisher="Global Wordnet Association">
         <!-- The list of lexical entries (words) in your wordnet -->
         <LexicalEntry id="w4">
-            <Lemma writtenForm="farfar" partOfSpeech="n"/>
+            <Lemma writtenForm="farfar" partOfSpeech="n" reconstructed="false"/>
             <Form  writtenForm="farfäder">
                 <Tag category="penn">NNS</Tag>
             </Form>
             <!-- Synsets need not be language-specific but senses must be -->
             <Sense id="example-sv-2-n-1" synset="example-en-1-n">
-                <Example dc:source="Europarl Corpus">Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför</Example>
+                <Example dc:source="Europarl Corpus" offsets="32:38">Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför</Example>
             </Sense>
         </LexicalEntry>
     </Lexicon>

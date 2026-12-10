@@ -104,14 +104,14 @@ follows:</p>
 <li><a
 href="http://github.com/globalwordnet/schemas/blob/master/example.xml">Example</a></li>
 <li><a
-href="http://globalwordnet.github.io/schemas/WN-LMF-1.4.dtd">DTD</a></li>
+href="http://globalwordnet.github.io/schemas/WN-LMF-1.5.dtd">DTD</a></li>
 </ul></li>
 <li><a href="#json">JSON-LD using the lemon Vocabulary</a>
 <ul>
 <li><a
 href="http://github.com/globalwordnet/schemas/blob/master/example.json">Example</a></li>
 <li><a
-href="http://globalwordnet.github.io/schemas/wn-json-context-1.4.json">JSON-LD
+href="http://globalwordnet.github.io/schemas/wn-json-context-1.5.json">JSON-LD
 Context</a></li>
 <li><a
 href="http://github.com/globalwordnet/schemas/blob/master/wn-json-schema.json">Schema</a></li>
@@ -127,66 +127,81 @@ validator are available at <a
 href="http://server1.nlp.insight-centre.org/gwn-converter/">http://server1.nlp.insight-centre.org/gwn-converter/</a></p>
 <h2 id="xml">XML</h2>
 <p>The XML is specified by the following <a
-href="WN-LMF-1.4.dtd">DTD</a>. An example is given <a
+href="WN-LMF-1.5.dtd">DTD</a>. An example is given <a
 href="https://github.com/globalwordnet/schemas/blob/master/example.xml">here</a>:</p>
 <p>The first three lines must always be as follows:</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode xml"><code class="sourceCode xml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;?xml</span> <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span> <span class="ot">encoding=</span><span class="st">&quot;UTF-8&quot;</span><span class="fu">?&gt;</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!DOCTYPE</span> <span class="dt">LexicalResource</span> SYSTEM &quot;http://globalwordnet.github.io/schemas/WN-LMF-1.4.dtd&quot;<span class="dt">&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!DOCTYPE</span> <span class="dt">LexicalResource</span> SYSTEM &quot;http://globalwordnet.github.io/schemas/WN-LMF-1.5.dtd&quot;<span class="dt">&gt;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalResource</span> <span class="ot">xmlns:dc=</span><span class="st">&quot;https://globalwordnet.github.io/schemas/dc/&quot;</span>&gt;</span></code></pre></div>
 <p>A file may contain multiple WordNets in different languages:</p>
 <p>The following information is required:</p>
 <ul>
-<li>id: A short name for the resource</li>
-<li>label: The full name for the resources</li>
-<li>language: Please follow BCP-47, i.e., use a two-letter code if
-available else a three-letter code</li>
-<li>email: Please give a contact email address</li>
-<li>license: The license of your resource (please provide URL)</li>
-<li>version: A string identifying this version (preferably follow
-major.minor format)</li>
-<li>url: A URL for your project homepage</li>
-<li>citation: The paper to cite for this resource</li>
-<li>logo: A link to a Logo (Image URL) for this project</li>
+<li><code>id</code>: A short name for the resource</li>
+<li><code>label</code>: The full name for the resources</li>
+<li><code>language</code>: Please follow BCP-47, i.e., use a two-letter
+code if available else a three-letter code</li>
+<li><code>email</code>: Please give a contact email address</li>
+<li><code>license</code>: The license of your resource (please provide
+URL)</li>
+<li><code>version</code>: A string identifying this version (preferably
+follow major.minor format)</li>
+<li><code>url</code>: A URL for your project homepage</li>
+<li><code>citation</code>: The paper to cite for this resource</li>
+<li><code>logo</code>: A link to a Logo (Image URL) for this
+project</li>
 </ul>
 <p>Extra properties may be included from Dublin core and in addition</p>
 <ul>
-<li>status: The status of the resource, e.g., “valid”, “checked”,
-“unchecked”</li>
+<li><code>status</code>: The status of the resource, e.g., “valid”,
+“checked”, “unchecked”</li>
 <li>confidenceScore: A default numeric value between 0 and 1 giving the
 confidence in the correctness of elements in this resource.</li>
 </ul>
 <div class="sourceCode" id="cb2"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>   &lt;<span class="kw">Lexicon</span> <span class="ot">id=</span><span class="st">&quot;example-en&quot;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>            <span class="ot">label=</span><span class="st">&quot;Example wordnet (English)&quot;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>            <span class="ot">language=</span><span class="st">&quot;en&quot;</span> </span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>            <span class="ot">email=</span><span class="st">&quot;john@mccr.ae&quot;</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            <span class="ot">license=</span><span class="st">&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>            <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>            <span class="ot">citation=</span><span class="st">&quot;CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).&quot;</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>            <span class="ot">url=</span><span class="st">&quot;http://globalwordnet.github.io/schemas/&quot;</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>            <span class="ot">dc:publisher=</span><span class="st">&quot;Global Wordnet Association&quot;</span>&gt;</span></code></pre></div>
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Lexicon</span> <span class="ot">id=</span><span class="st">&quot;example-en&quot;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>         <span class="ot">label=</span><span class="st">&quot;Example wordnet (English)&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>         <span class="ot">language=</span><span class="st">&quot;en&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>         <span class="ot">email=</span><span class="st">&quot;john@mccr.ae&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>         <span class="ot">license=</span><span class="st">&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>         <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>         <span class="ot">citation=</span><span class="st">&quot;CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).&quot;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>         <span class="ot">url=</span><span class="st">&quot;http://globalwordnet.github.io/schemas/&quot;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>         <span class="ot">dc:publisher=</span><span class="st">&quot;Global Wordnet Association&quot;</span>&gt;</span></code></pre></div>
 <p>Each word (lexical entry) must have a unique id:</p>
 <div class="sourceCode" id="cb3"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;w1&quot;</span>&gt;</span></code></pre></div>
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;w1&quot;</span>&gt;</span></code></pre></div>
 <p>The part of speech values are as follows:</p>
 <ul>
-<li>n: Noun</li>
-<li>v: Verb</li>
-<li>a: Adjective</li>
-<li>r: Adverb</li>
-<li>s: Adjective Satellite</li>
-<li>c: Conjunction</li>
-<li>p: Adposition (Preposition, postposition, etc.)</li>
-<li>x: Other (inc. particle, classifier, bound morphemes,
-determiners)</li>
-<li>u: Unknown</li>
+<li><code>n</code>: Noun</li>
+<li><code>v</code>: Verb</li>
+<li><code>a</code>: Adjective</li>
+<li><code>r</code>: Adverb</li>
+<li><code>s</code>: Adjective Satellite</li>
+<li><code>t</code>: Phrase (deprecated, use <code>z</code>)</li>
+<li><code>z</code>: Frozen phrase that fits no other part of speech,
+e.g. a proverb (not for multiwords such as <em>hot dog</em> or <em>at
+once</em>, which are <code>n</code> or <code>r</code>)</li>
+<li><code>c</code>: Conjunction (coordinating)</li>
+<li><code>o</code>: Subordinating conjunction</li>
+<li><code>p</code>: Adposition (Preposition, postposition, etc.)</li>
+<li><code>d</code>: Determiner</li>
+<li><code>b</code>: Number (numeral)</li>
+<li><code>l</code>: Particle</li>
+<li><code>i</code>: Pronoun</li>
+<li><code>e</code>: Proper noun (named entity)</li>
+<li><code>h</code>: Auxiliary (helping verb)</li>
+<li><code>m</code>: Punctuation mark</li>
+<li><code>y</code>: Symbol</li>
+<li><code>x</code>: Other (inc. interjection, classifier, bound
+morpheme)</li>
+<li><code>u</code>: Unknown</li>
 </ul>
 <p>The following properties may also be specified on the entry:</p>
 <ul>
-<li>status: A string giving the status of this entry, e.g., “valid”,
-“checked”, “unchecked”</li>
-<li>note: A string giving a note about this entry</li>
+<li><code>status</code>: A string giving the status of this entry, e.g.,
+“valid”, “checked”, “unchecked”</li>
+<li><code>note</code>: A string giving a note about this entry</li>
 <li>confidenceScore: A numeric value between 0 and 1 giving the
 confidence in the correctness of this entry. If this is omitted it is
 assumed to be the value given on the lexicon, or 1.0 if the lexicon has
@@ -196,12 +211,12 @@ is omitted it is assumed to be the lexicon value not any parent
 element’s value.</li>
 </ul>
 <div class="sourceCode" id="cb4"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;grandfather&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;example-en-10161911-n-1&quot;</span> <span class="ot">synset=</span><span class="st">&quot;example-en-10161911-n&quot;</span>/&gt;</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">LexicalEntry</span>&gt;</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;w2&quot;</span>&gt;</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;paternal grandfather&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;example-en-1-n-1&quot;</span> <span class="ot">synset=</span><span class="st">&quot;example-en-1-n&quot;</span>&gt;</span></code></pre></div>
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;grandfather&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;example-en-10161911-n-1&quot;</span> <span class="ot">synset=</span><span class="st">&quot;example-en-10161911-n&quot;</span>/&gt;</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LexicalEntry</span>&gt;</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;w2&quot;</span>&gt;</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;paternal grandfather&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;example-en-1-n-1&quot;</span> <span class="ot">synset=</span><span class="st">&quot;example-en-1-n&quot;</span>&gt;</span></code></pre></div>
 <p>The set of relations between senses is limited to the following</p>
 <p><strong>Princeton WordNet Relations</strong></p>
 <ul>
@@ -217,16 +232,19 @@ pertainym</li>
 <li><code>derivation</code>: A word that is derived from some other
 word</li>
 <li><code>domain_topic</code>: Indicates the category of this word</li>
-<li><code>domain_member_topic</code>: Indicates a word involved in this
+<li><code>has_domain_topic</code>: Indicates a word involved in this
 category described by this word</li>
 <li><code>domain_region</code>: Indicates the region of this word</li>
-<li><code>domain_member_region</code>: Indicates a word involved in the
+<li><code>has_domain_region</code>: Indicates a word involved in the
 region described by this word</li>
 <li><code>exemplifies</code>: Indicates the usage of this word</li>
 <li><code>is_exemplified_by</code>: Indicates a word involved in the
 usage described by this word</li>
 <li><code>similar</code>: Similar, though not necessarily
 interchangeable</li>
+<li><code>collocation</code>: A lexical item that habitually co-occurs
+with this word within the semantic context of a synset (a relation on
+the syntagmatic axis)</li>
 </ul>
 <p><strong>Morphosemantic relations</strong></p>
 <ul>
@@ -301,16 +319,16 @@ sense is a metonymic extension of the second sense</li>
 first sense can be metonymically extended to the second sense</li>
 </ul>
 <div class="sourceCode" id="cb5"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">SenseRelation</span> <span class="ot">relType=</span><span class="st">&quot;derivation&quot;</span> <span class="ot">target=</span><span class="st">&quot;example-en-10161911-n-1&quot;</span>/&gt;</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>            &lt;/<span class="kw">Sense</span>&gt;</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">LexicalEntry</span>&gt;</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;w3&quot;</span>&gt;</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;pay&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;v&quot;</span>/&gt;</span></code></pre></div>
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">SenseRelation</span> <span class="ot">relType=</span><span class="st">&quot;derivation&quot;</span> <span class="ot">target=</span><span class="st">&quot;example-en-10161911-n-1&quot;</span>/&gt;</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Sense</span>&gt;</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LexicalEntry</span>&gt;</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;w3&quot;</span>&gt;</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;pay&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;v&quot;</span>/&gt;</span></code></pre></div>
 <p>Syntactic behaviour is given as in Princeton WordNet</p>
 <div class="sourceCode" id="cb6"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">SyntacticBehaviour</span> <span class="ot">subcategorizationFrame=</span><span class="st">&quot;Somebody ----s&quot;</span> <span class="ot">id=</span><span class="st">&quot;intransitive&quot;</span>/&gt;</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">SyntacticBehaviour</span> <span class="ot">subcategorizationFrame=</span><span class="st">&quot;Somebody ----s somebody&quot;</span> <span class="ot">id=</span><span class="st">&quot;transitive&quot;</span>/&gt;</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">LexicalEntry</span>&gt;</span></code></pre></div>
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">SyntacticBehaviour</span> <span class="ot">subcategorizationFrame=</span><span class="st">&quot;Somebody ----s&quot;</span> <span class="ot">id=</span><span class="st">&quot;intransitive&quot;</span>/&gt;</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">SyntacticBehaviour</span> <span class="ot">subcategorizationFrame=</span><span class="st">&quot;Somebody ----s somebody&quot;</span> <span class="ot">id=</span><span class="st">&quot;transitive&quot;</span>/&gt;</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LexicalEntry</span>&gt;</span></code></pre></div>
 <p>Syntactic behaviour can also be given as part of the lexicon and
 referred to with the <code>subcat</code> property.</p>
 <p>If a synset is already mapped to the ILI please give the ID here.
@@ -318,11 +336,11 @@ referred to with the <code>subcat</code> property.</p>
 followed by a dash, e.g., <code>example-en</code> + <code>-</code> +
 <code>local_synset_id</code></strong>.</p>
 <div class="sourceCode" id="cb7"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">Synset</span> <span class="ot">id=</span><span class="st">&quot;example-en-10161911-n&quot;</span> <span class="ot">ili=</span><span class="st">&quot;i90287&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>            <span class="ot">members=</span><span class="st">&quot;example-en-10161911-n-1 example-en-1-n-1&quot;</span>&gt;</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Definition</span>&gt;</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>                the father of your father or mother</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>            &lt;/<span class="kw">Definition</span>&gt;</span></code></pre></div>
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Synset</span> <span class="ot">id=</span><span class="st">&quot;example-en-10161911-n&quot;</span> <span class="ot">ili=</span><span class="st">&quot;i90287&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="ot">members=</span><span class="st">&quot;example-en-10161911-n-1 example-en-1-n-1&quot;</span>&gt;</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Definition</span>&gt;</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        the father of your father or mother</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Definition</span>&gt;</span></code></pre></div>
 <p>The <code>members</code> property gives the list of senses in
 order.</p>
 <p>The set of relations between synsets is limited to the following:</p>
@@ -408,6 +426,9 @@ resulting in a given concept.</li>
 instrument in an action resulting in a given concept.</li>
 <li><code>co_role</code>: a concept undergoes an action in which a given
 concept is involved.</li>
+<li><code>collocation</code>: a lexical item that habitually co-occurs
+with a given lexical item within the semantic context expressed by a
+synset (a relation on the syntagmatic axis).</li>
 <li><code>constitutive</code>: core semantic relations that define
 synsets</li>
 <li><code>derivation</code>: a concept which is a derivationally related
@@ -520,48 +541,57 @@ the action or event expressed by a given concept leads to.</li>
 class</li>
 </ul>
 <div class="sourceCode" id="cb8"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">SynsetRelation</span> <span class="ot">relType=</span><span class="st">&quot;hypernym&quot;</span> <span class="ot">target=</span><span class="st">&quot;example-en-10162692-n&quot;</span>/&gt;</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">Synset</span>&gt;</span></code></pre></div>
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">SynsetRelation</span> <span class="ot">relType=</span><span class="st">&quot;hypernym&quot;</span> <span class="ot">target=</span><span class="st">&quot;example-en-10162692-n&quot;</span>/&gt;</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">Synset</span>&gt;</span></code></pre></div>
 <p>If you wish to define a new concept call the concept “in” (ILI New).
 If there is no mapping to the ILI leave this field empty (it is
 required).</p>
 <div class="sourceCode" id="cb9"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">Synset</span> <span class="ot">id=</span><span class="st">&quot;example-en-1-n&quot;</span> <span class="ot">ili=</span><span class="st">&quot;in&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>&gt;</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Definition</span>&gt;A father&#39;s father; a paternal grandfather&lt;/<span class="kw">Definition</span>&gt;</span></code></pre></div>
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Synset</span> <span class="ot">id=</span><span class="st">&quot;example-en-1-n&quot;</span> <span class="ot">ili=</span><span class="st">&quot;in&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>&gt;</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Definition</span>&gt;A father&#39;s father; a paternal grandfather&lt;/<span class="kw">Definition</span>&gt;</span></code></pre></div>
 <p>You can include metadata (such as source) at many points The ILI
 Definition must be at least 20 characters or five words</p>
 <div class="sourceCode" id="cb10"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">ILIDefinition</span> <span class="ot">dc:source=</span><span class="st">&quot;https://en.wiktionary.org/wiki/farfar&quot;</span>&gt;</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>                A father&#39;s father; a paternal grandfather</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>            &lt;/<span class="kw">ILIDefinition</span>&gt;</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">Synset</span>&gt;</span></code></pre></div>
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">ILIDefinition</span> <span class="ot">dc:source=</span><span class="st">&quot;https://en.wiktionary.org/wiki/farfar&quot;</span>&gt;</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>        A father&#39;s father; a paternal grandfather</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">ILIDefinition</span>&gt;</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">Synset</span>&gt;</span></code></pre></div>
 <p>You must include all targets of relations</p>
 <div class="sourceCode" id="cb11"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">Synset</span> <span class="ot">id=</span><span class="st">&quot;example-en-10162692-n&quot;</span> <span class="ot">ili=</span><span class="st">&quot;i90292&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Lexicon</span>&gt;</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lexicon</span> <span class="ot">id=</span><span class="st">&quot;example-sv&quot;</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>             <span class="ot">label=</span><span class="st">&quot;Example wordnet (Swedish)&quot;</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>             <span class="ot">language=</span><span class="st">&quot;sv&quot;</span> </span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>             <span class="ot">email=</span><span class="st">&quot;john@mccr.ae&quot;</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>             <span class="ot">license=</span><span class="st">&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>             <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>             <span class="ot">citation=</span><span class="st">&quot;CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).&quot;</span></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>             <span class="ot">url=</span><span class="st">&quot;http://globalwordnet.github.io/schemas/&quot;</span></span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>             <span class="ot">dc:publisher=</span><span class="st">&quot;Global Wordnet Association&quot;</span>&gt;</span></code></pre></div>
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Synset</span> <span class="ot">id=</span><span class="st">&quot;example-en-10162692-n&quot;</span> <span class="ot">ili=</span><span class="st">&quot;i90292&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">Lexicon</span>&gt;</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Lexicon</span> <span class="ot">id=</span><span class="st">&quot;example-sv&quot;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>         <span class="ot">label=</span><span class="st">&quot;Example wordnet (Swedish)&quot;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>         <span class="ot">language=</span><span class="st">&quot;sv&quot;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>         <span class="ot">email=</span><span class="st">&quot;john@mccr.ae&quot;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>         <span class="ot">license=</span><span class="st">&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>         <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>         <span class="ot">citation=</span><span class="st">&quot;CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).&quot;</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>         <span class="ot">url=</span><span class="st">&quot;http://globalwordnet.github.io/schemas/&quot;</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>         <span class="ot">dc:publisher=</span><span class="st">&quot;Global Wordnet Association&quot;</span>&gt;</span></code></pre></div>
 <p>The list of lexical entries (words) in your wordnet</p>
 <div class="sourceCode" id="cb12"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;w4&quot;</span>&gt;</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;farfar&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span></code></pre></div>
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;w4&quot;</span>&gt;</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;farfar&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span></code></pre></div>
 <p>Synsets need not be language-specific but senses must be</p>
 <div class="sourceCode" id="cb13"><pre
 class="sourceCode xml"><code class="sourceCode xml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;example-sv-2-n-1&quot;</span> <span class="ot">synset=</span><span class="st">&quot;example-en-1-n&quot;</span>&gt;</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">SenseExample</span> <span class="ot">dc:source=</span><span class="st">&quot;Europarl Corpus&quot;</span>&gt;</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">Example</span> <span class="ot">dc:source=</span><span class="st">&quot;Europarl Corpus&quot;</span>&gt;</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                    Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                &lt;/<span class="kw">SenseExample</span>&gt;</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                &lt;/<span class="kw">Example</span>&gt;</span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>            &lt;/<span class="kw">Sense</span>&gt;</span>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">LexicalEntry</span>&gt;</span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Lexicon</span>&gt;</span>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LexicalResource</span>&gt;</span></code></pre></div>
+<p><strong><em>Reconstructed forms</em></strong></p>
+<p>For historical wordnets, a lemma can be marked as a reconstructed or
+unattested form by setting the <code>reconstructed</code> attribute on
+the <code>&lt;Lemma&gt;</code> element to <code>true</code>. It defaults
+to <code>false</code>.</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;bríathar bríghe&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span> <span class="ot">reconstructed=</span><span class="st">&quot;true&quot;</span>/&gt;</span></code></pre></div>
+<p>In JSON, the same is expressed as
+<code>"lemma": { "writtenForm": "bríathar bríghe", "reconstructed": true }</code>.</p>
 <p><strong><em>Pronunciation</em></strong></p>
 <p>Since 2021, the schema has the ability to represent the pronunciation
 of lemmas.</p>
@@ -576,39 +606,63 @@ phonemic (‘true’) or phonetic (<code>false</code>), defaulting to
 ‘false’ * <code>audio</code>: gives the URL of an audio file of the
 pronuncation</p>
 <p>An example of encoding is given below:</p>
-<div class="sourceCode" id="cb14"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;ex-rabbit-n&quot;</span>&gt;</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;rabbit&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">Pronunciation</span> <span class="ot">variety=</span><span class="st">&quot;en-GB-fonxsamp en-US-fonxsamp&quot;</span> </span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>            <span class="ot">audio</span> <span class="ot">=</span><span class="st">&quot;https://path/rabbit.flac&quot;</span>&gt;&#39;r\{bIt&lt;/<span class="kw">Pronunciation</span>&gt;</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Pronunciation</span> <span class="ot">variety=</span><span class="st">&quot;en-AU-fonxsamp&quot;</span> <span class="ot">notation=</span><span class="st">&quot;weak vowel merger&quot;</span> </span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>            <span class="ot">audio</span> <span class="ot">=</span><span class="st">&quot;https://path/rabbit1.flac&quot;</span>&gt;&#39;r\{b@t&lt;/<span class="kw">Pronunciation</span>&gt;</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>     &lt;/<span class="kw">Lemma</span>&gt;</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LexicalEntry</span>&gt;</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;ex-rabbit-n&quot;</span>&gt;</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;rabbit&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>&gt;</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">Pronunciation</span> <span class="ot">variety=</span><span class="st">&quot;en-GB-fonxsamp en-US-fonxsamp&quot;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>                    <span class="ot">audio</span> <span class="ot">=</span><span class="st">&quot;https://path/rabbit.flac&quot;</span>&gt;&#39;r\{bIt&lt;/<span class="kw">Pronunciation</span>&gt;</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">Pronunciation</span> <span class="ot">variety=</span><span class="st">&quot;en-AU-fonxsamp&quot;</span> <span class="ot">notation=</span><span class="st">&quot;weak vowel merger&quot;</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>                    <span class="ot">audio</span> <span class="ot">=</span><span class="st">&quot;https://path/rabbit1.flac&quot;</span>&gt;&#39;r\{b@t&lt;/<span class="kw">Pronunciation</span>&gt;</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>     &lt;/<span class="kw">Lemma</span>&gt;</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a> &lt;/<span class="kw">LexicalEntry</span>&gt;</span></code></pre></div>
+<p><strong><em>Example offsets</em></strong></p>
+<p>An <code>&lt;Example&gt;</code> may have an <code>offsets</code>
+attribute marking where the lemma occurs in the text of the example.
+Each span is a <code>start:end</code> pair of zero-indexed character
+offsets. The end offset is exclusive, like a Python slice, and offsets
+count Unicode code points, not bytes or UTF-16 code units:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;ex-do-justice-v-1&quot;</span> <span class="ot">synset=</span><span class="st">&quot;do-justice-1-v&quot;</span>&gt;</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Example</span> <span class="ot">offsets=</span><span class="st">&quot;11:14,33:40&quot;</span>&gt;The diners did the food and wine justice&lt;/<span class="kw">Example</span>&gt;</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">Sense</span>&gt;</span></code></pre></div>
+<p>Commas separate the parts of a single discontinuous occurrence, as
+above. Spaces separate multiple occurrences, if the lemma appears more
+than once in the same example:</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Example</span> <span class="ot">offsets=</span><span class="st">&quot;4:7 25:28&quot;</span>&gt;The dog chased the other dog&lt;/<span class="kw">Example</span>&gt;</span></code></pre></div>
+<p>The two may be combined:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Example</span> <span class="ot">offsets=</span><span class="st">&quot;3:6,11:18 25:28,33:40&quot;</span>&gt;We did him justice, they did her justice&lt;/<span class="kw">Example</span>&gt;</span></code></pre></div>
+<p>The offsets index the text content of the
+<code>&lt;Example&gt;</code> element exactly, so the text must not be
+indented or wrapped inside the element. The attribute may also be used
+on examples of synsets, where it marks the lemma in the same way. In
+JSON and RDF it is given as the string-valued property
+<code>offsets</code>, with the same format.</p>
 <p><strong>Wordnet Extensions</strong></p>
 <p>A file may contain a lexicon extension which serves to augment an
 existing lexicon with new lexical entries, synsets, senses, relations,
 etc. They are defined much like regular lexicons, but the
 <code>&lt;Extends&gt;</code> element specifies the ID and version of the
 base lexicon:</p>
-<div class="sourceCode" id="cb15"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexiconExtension</span> <span class="ot">id=</span><span class="st">&quot;ewn-cs-example&quot;</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                  <span class="ot">label=</span><span class="st">&quot;English WordNet Computer Science Terms (example)&quot;</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>                  <span class="ot">language=</span><span class="st">&quot;en&quot;</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>                  <span class="ot">email=</span><span class="st">&quot;goodmami@uw.edu&quot;</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>                  <span class="ot">license=</span><span class="st">&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>                  <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span>&gt;</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Extends</span> <span class="ot">ref=</span><span class="st">&quot;ewn&quot;</span> <span class="ot">version=</span><span class="st">&quot;2020&quot;</span> /&gt;</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexiconExtension</span> <span class="ot">id=</span><span class="st">&quot;ewn-cs-example&quot;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>                  <span class="ot">label=</span><span class="st">&quot;English WordNet Computer Science Terms (example)&quot;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>                  <span class="ot">language=</span><span class="st">&quot;en&quot;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>                  <span class="ot">email=</span><span class="st">&quot;goodmami@uw.edu&quot;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>                  <span class="ot">license=</span><span class="st">&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>                  <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span>&gt;</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Extends</span> <span class="ot">ref=</span><span class="st">&quot;ewn&quot;</span> <span class="ot">version=</span><span class="st">&quot;2020&quot;</span> /&gt;</span></code></pre></div>
 <p>The contents of the lexicon extension are the same as a regular
 lexicon with the addition of elements for external lexical entries,
 synsets, and senses. There are two uses of external elements. First,
 they allow one to add additional information to the corresponding
 element in the base lexicon, such as adding a new sense to an existing
 lexical entry:</p>
-<div class="sourceCode" id="cb16"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">ExternalLexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;ewn-process-n&quot;</span>&gt;</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;ewn-process-n-20000123&quot;</span> <span class="ot">synset=</span><span class="st">&quot;ewn-20000123-n&quot;</span> /&gt;</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">ExternalLexicalEntry</span>&gt;</span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">ExternalLexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;ewn-process-n&quot;</span>&gt;</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;ewn-process-n-20000123&quot;</span> <span class="ot">synset=</span><span class="st">&quot;ewn-20000123-n&quot;</span> /&gt;</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">ExternalLexicalEntry</span>&gt;</span></code></pre></div>
 <p>In the above example, the <code>ewn-process-n</code> ID is not used
 to create a new lexical entry, but rather it must already exist in the
 base lexicon. The external lexical entry (as well as other external
@@ -617,12 +671,12 @@ specify metadata or elements required on lexical entries, such as for
 the lemma.</p>
 <p>Second, they introduce an ID which may be referenced by new
 structures, such as the target of synset relation:</p>
-<div class="sourceCode" id="cb17"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">ExternalSynset</span> <span class="ot">id=</span><span class="st">&quot;ewn-06581154-n&quot;</span> /&gt;</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Synset</span> <span class="ot">id=</span><span class="st">&quot;ewn-20000123-n&quot;</span> <span class="ot">ili=</span><span class="st">&quot;&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>&gt;</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Definition</span>&gt;a running instance of a computer program&lt;/<span class="kw">Definition</span>&gt;</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">SynsetRelation</span> <span class="ot">relType=</span><span class="st">&quot;hypernym&quot;</span> <span class="ot">target=</span><span class="st">&quot;ewn-06581154-n&quot;</span> /&gt;</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">Synset</span>&gt;</span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">ExternalSynset</span> <span class="ot">id=</span><span class="st">&quot;ewn-06581154-n&quot;</span> /&gt;</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Synset</span> <span class="ot">id=</span><span class="st">&quot;ewn-20000123-n&quot;</span> <span class="ot">ili=</span><span class="st">&quot;&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>&gt;</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Definition</span>&gt;a running instance of a computer program&lt;/<span class="kw">Definition</span>&gt;</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">SynsetRelation</span> <span class="ot">relType=</span><span class="st">&quot;hypernym&quot;</span> <span class="ot">target=</span><span class="st">&quot;ewn-06581154-n&quot;</span> /&gt;</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">Synset</span>&gt;</span></code></pre></div>
 <p>Due to the way external IDs are used, a lexicon extension may not
 exist in the same file as the base lexicon.</p>
 <p><strong>Wordnet Dependencies</strong></p>
@@ -631,21 +685,157 @@ href="https://compling.upol.cz/omw/omw">Open Multilingual Wordnet</a>
 which depend upon the Princeton WordNet for synset structure. With the
 <code>&lt;Requires&gt;</code> element, it is possible to explicitly
 codify those dependencies:</p>
-<div class="sourceCode" id="cb18"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Lexicon</span> <span class="ot">id=</span><span class="st">&quot;omw-es&quot;</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>         <span class="ot">label=</span><span class="st">&quot;Multilingual Central Repository (Spanish)&quot;</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>         <span class="ot">language=</span><span class="st">&quot;es&quot;</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>         <span class="ot">email=</span><span class="st">&quot;bond@ieee.org&quot;</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>         <span class="ot">license=</span><span class="st">&quot;https://creativecommons.org/licenses/by/3.0/&quot;</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>         <span class="ot">version=</span><span class="st">&quot;2.0&quot;</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>         <span class="ot">url=</span><span class="st">&quot;https://adimen.si.ehu.es/web/MCR/&quot;</span></span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>         <span class="ot">citation=</span><span class="st">&quot;Aitor Gonzalez-Agirre, Egoitz Laparra and German Rigau. 2012. `Multilingual Central Repository version 3.0: upgrading a very large lexical knowledge base </span><span class="dv">&amp;lt;</span><span class="st">http://adimen.si.ehu.es/web/sites/all/modules/pubdlcnt/pubdlcnt.php?file=http://adimen.si.ehu.es/~rigau/publications/gwc12-glr.pdf</span><span class="dv">&amp;amp;</span><span class="st">nid=18</span><span class="dv">&amp;gt;</span><span class="st">`_. In *Proceedings of the 6th Global WordNet Conference (GWC 2012)*. Matsue, Japan.&quot;</span>&gt;</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">Requires</span> <span class="ot">ref=</span><span class="st">&quot;omw-en&quot;</span> <span class="ot">version=</span><span class="st">&quot;2.0&quot;</span> /&gt;</span></code></pre></div>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Lexicon</span> <span class="ot">id=</span><span class="st">&quot;omw-es&quot;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>         <span class="ot">label=</span><span class="st">&quot;Multilingual Central Repository (Spanish)&quot;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>         <span class="ot">language=</span><span class="st">&quot;es&quot;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>         <span class="ot">email=</span><span class="st">&quot;bond@ieee.org&quot;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>         <span class="ot">license=</span><span class="st">&quot;https://creativecommons.org/licenses/by/3.0/&quot;</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>         <span class="ot">version=</span><span class="st">&quot;2.0&quot;</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>         <span class="ot">url=</span><span class="st">&quot;https://adimen.si.ehu.es/web/MCR/&quot;</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>         <span class="ot">citation=</span><span class="st">&quot;Aitor Gonzalez-Agirre, Egoitz Laparra and German Rigau. 2012. `Multilingual Central Repository version 3.0: upgrading a very large lexical knowledge base </span><span class="dv">&amp;lt;</span><span class="st">http://adimen.si.ehu.es/web/sites/all/modules/pubdlcnt/pubdlcnt.php?file=http://adimen.si.ehu.es/~rigau/publications/gwc12-glr.pdf</span><span class="dv">&amp;amp;</span><span class="st">nid=18</span><span class="dv">&amp;gt;</span><span class="st">`_. In *Proceedings of the 6th Global WordNet Conference (GWC 2012)*. Matsue, Japan.&quot;</span>&gt;</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">Requires</span> <span class="ot">ref=</span><span class="st">&quot;omw-en&quot;</span> <span class="ot">version=</span><span class="st">&quot;2.0&quot;</span> /&gt;</span></code></pre></div>
 <p>This element signifies to an application processing the wordnet that
 the required wordnet should be loaded as well. The
 <code>&lt;Requires&gt;</code> element may also be used on a
 <code>&lt;LexiconExtension&gt;</code> for cases where the lexicon
 extends one wordnet but requires another.</p>
+<p><strong>Lexicographer files</strong></p>
+<p>The <code>lexfile</code> attribute of a <code>&lt;Synset&gt;</code>
+(<code>lexfile</code> in JSON) gives the name of the lexicographer file
+in which the synset is placed. It is an open string and its value is not
+validated, so a wordnet may use any name. It is, however, useful if
+different wordnets use the same names, so the commonly used names are
+listed here.</p>
+<p>The Princeton WordNet uses 45 names, which remain valid:
+<code>adj.all</code>, <code>adj.pert</code>, <code>adj.ppl</code>,
+<code>adv.all</code>, <code>noun.Tops</code>, <code>noun.act</code>,
+<code>noun.animal</code>, <code>noun.artifact</code>,
+<code>noun.attribute</code>, <code>noun.body</code>,
+<code>noun.cognition</code>, <code>noun.communication</code>,
+<code>noun.event</code>, <code>noun.feeling</code>,
+<code>noun.food</code>, <code>noun.group</code>,
+<code>noun.location</code>, <code>noun.motive</code>,
+<code>noun.object</code>, <code>noun.person</code>,
+<code>noun.phenomenon</code>, <code>noun.plant</code>,
+<code>noun.possession</code>, <code>noun.process</code>,
+<code>noun.quantity</code>, <code>noun.relation</code>,
+<code>noun.shape</code>, <code>noun.state</code>,
+<code>noun.substance</code>, <code>noun.time</code>,
+<code>verb.body</code>, <code>verb.change</code>,
+<code>verb.cognition</code>, <code>verb.communication</code>,
+<code>verb.competition</code>, <code>verb.consumption</code>,
+<code>verb.contact</code>, <code>verb.creation</code>,
+<code>verb.emotion</code>, <code>verb.motion</code>,
+<code>verb.perception</code>, <code>verb.possession</code>,
+<code>verb.social</code>, <code>verb.stative</code>,
+<code>verb.weather</code>.</p>
+<p>The following additional names are in use or proposed:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Example</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name.animal</code></td>
+<td><em>Canis familiaris</em></td>
+<td>scientific names</td>
+</tr>
+<tr>
+<td><code>name.place</code></td>
+<td><em>London</em></td>
+<td>place names</td>
+</tr>
+<tr>
+<td><code>noun.pronoun</code></td>
+<td><em>we</em></td>
+<td>nominal pronouns</td>
+</tr>
+<tr>
+<td><code>adj.pronoun</code></td>
+<td><em>our</em></td>
+<td>determinatives</td>
+</tr>
+<tr>
+<td><code>adp.pronoun</code></td>
+<td><em>thither</em></td>
+<td>adpositional pronouns</td>
+</tr>
+<tr>
+<td><code>adv.pronoun</code></td>
+<td><em>thus</em></td>
+<td>adverbial pronouns</td>
+</tr>
+<tr>
+<td><code>noun.kin</code></td>
+<td><em>aunt</em></td>
+<td>kinship terms</td>
+</tr>
+<tr>
+<td><code>adv.contrast</code></td>
+<td><em>however</em></td>
+<td>contrast</td>
+</tr>
+<tr>
+<td><code>adv.degree</code></td>
+<td><em>very</em></td>
+<td>degree, intensity</td>
+</tr>
+<tr>
+<td><code>adv.domain</code></td>
+<td><em>politically</em></td>
+<td>domain, scope</td>
+</tr>
+<tr>
+<td><code>adv.focus</code></td>
+<td><em>only</em></td>
+<td>focus</td>
+</tr>
+<tr>
+<td><code>adv.frequency</code></td>
+<td><em>frequently</em></td>
+<td>frequency</td>
+</tr>
+<tr>
+<td><code>adv.manner</code></td>
+<td><em>stupidly</em></td>
+<td>manner</td>
+</tr>
+<tr>
+<td><code>adv.spatial</code></td>
+<td><em>outside</em></td>
+<td>space, location</td>
+</tr>
+<tr>
+<td><code>adv.speaker_oriented</code></td>
+<td><em>unfortunately</em></td>
+<td>speaker’s stance</td>
+</tr>
+<tr>
+<td><code>adv.temporal</code></td>
+<td><em>yesterday</em></td>
+<td>time, date</td>
+</tr>
+</tbody>
+</table>
+<p>These are not an exhaustive or closed list; for example, further
+<code>name.*</code> files may be used for other kinds of named entities.
+The <code>adv.*</code> types follow the supersense typology for adverbs
+of <a href="https://aclanthology.org/2026.lrec-1.382/">Lee et
+al. (2026)</a>. The <code>*.pronoun</code> files follow <a
+href="https://www.semanticscholar.org/paper/Annotation-of-Pronouns-in-a-Multilingual-Corpus-of-Seah-Bond/cc285202976fdb1b04c4f683303394715c8ba873">Seah
+and Bond (2014)</a> and split pronouns by whether they refer to an
+entity (<code>noun.pronoun</code>), modify a noun
+(<code>adj.pronoun</code>), relate an event to a place or time
+(<code>adp.pronoun</code>) or modify a verb in other ways
+(<code>adv.pronoun</code>). <code>noun.kin</code> splits kinship terms
+out of <code>noun.person</code>, following <a
+href="https://aclanthology.org/2022.lrec-1.299/">Khishigsuren et
+al. (2022)</a>.</p>
 <p><strong>Sense orders</strong></p>
 <p>Sense orders are typically captured by the order of the senses in the
 XML file. In some cases, wordnets may wish to specify the order of
@@ -654,16 +844,16 @@ there are entries in lowercase, uppercase and/or titlecase. The
 <code>index</code> property indicates the normalized form of the entry
 and the <code>n</code> property indicates the order of the senses. For
 example:</p>
-<div class="sourceCode" id="cb19"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;w1&quot;</span> <span class="ot">index=</span><span class="st">&quot;god&quot;</span>&gt;</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;god&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;example-en-09528550-n&quot;</span> <span class="ot">synset=</span><span class="st">&quot;example-en-09528550-n&quot;</span> <span class="ot">n=</span><span class="st">&quot;1&quot;</span>/&gt;</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;example-en-10152827-n&quot;</span> <span class="ot">synset=</span><span class="st">&quot;example-en-10152827-n&quot;</span> <span class="ot">n=</span><span class="st">&quot;3&quot;</span>/&gt;</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LexicalEntry</span>&gt;</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;w2&quot;</span> <span class="ot">index=</span><span class="st">&quot;god&quot;</span>&gt;</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;God&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;example-en-09559169-n&quot;</span> <span class="ot">synset=</span><span class="st">&quot;example-en-09559169-n&quot;</span> <span class="ot">n=</span><span class="st">&quot;2&quot;</span>/&gt;</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LexicalEntry</span>&gt;</span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a> &lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;w1&quot;</span> <span class="ot">index=</span><span class="st">&quot;god&quot;</span>&gt;</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;god&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;example-en-09528550-n&quot;</span> <span class="ot">synset=</span><span class="st">&quot;example-en-09528550-n&quot;</span> <span class="ot">n=</span><span class="st">&quot;1&quot;</span>/&gt;</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;example-en-10152827-n&quot;</span> <span class="ot">synset=</span><span class="st">&quot;example-en-10152827-n&quot;</span> <span class="ot">n=</span><span class="st">&quot;3&quot;</span>/&gt;</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LexicalEntry</span>&gt;</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;w2&quot;</span> <span class="ot">index=</span><span class="st">&quot;god&quot;</span>&gt;</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;God&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>/&gt;</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Sense</span> <span class="ot">id=</span><span class="st">&quot;example-en-09559169-n&quot;</span> <span class="ot">synset=</span><span class="st">&quot;example-en-09559169-n&quot;</span> <span class="ot">n=</span><span class="st">&quot;2&quot;</span>/&gt;</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LexicalEntry</span>&gt;</span></code></pre></div>
 <p>The following rules should be followed:</p>
 <ol type="1">
 <li>There SHOULD be a unique <code>n</code> value for each sense sharing
@@ -704,30 +894,30 @@ order of <code>&lt;Sense&gt;</code> elements in the XML, starting with
 definitions in a wordnet are typically given on the synset level. You
 may indicate that definition belongs to a particular sense with the
 <code>sourceSense</code> attribute.</p>
-<div class="sourceCode" id="cb20"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Synset</span> <span class="ot">id=</span><span class="st">&quot;synset1&quot;</span>&gt;</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Definition</span> <span class="ot">sourceSense=</span><span class="st">&quot;sense1&quot;</span>&gt;</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>        the father of your father or mother</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Definition</span>&gt;</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Definition</span> <span class="ot">sourceSense=</span><span class="st">&quot;sense2&quot;</span>&gt;</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>        A father&#39;s father; a paternal grandfather</span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Definition</span>&gt;</span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">Synset</span>&gt;</span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Synset</span> <span class="ot">id=</span><span class="st">&quot;synset1&quot;</span>&gt;</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Definition</span> <span class="ot">sourceSense=</span><span class="st">&quot;sense1&quot;</span>&gt;</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>        the father of your father or mother</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Definition</span>&gt;</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Definition</span> <span class="ot">sourceSense=</span><span class="st">&quot;sense2&quot;</span>&gt;</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>        A father&#39;s father; a paternal grandfather</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Definition</span>&gt;</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">Synset</span>&gt;</span></code></pre></div>
 <p><strong>Grammatical Properties</strong></p>
 <p>Grammatical properties such as gender, number, case, and tense can be
 represented with the <code>&lt;Tag&gt;</code> element.</p>
 <p>The <code>&lt;Tag&gt;</code> element has a <code>category</code>
 attribute which indicates the type of grammatical property, and the
 value is the text of the tag</p>
-<div class="sourceCode" id="cb21"><pre
-class="sourceCode xml"><code class="sourceCode xml"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;ex-gato-n&quot;</span>&gt;</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;gato&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>&gt;</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>      &lt;<span class="kw">Tag</span> <span class="ot">category=</span><span class="st">&quot;gender&quot;</span>&gt;masculine&lt;/<span class="kw">Tag</span>&gt;</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Lemma</span>&gt;</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Form</span> <span class="ot">writtenForm=</span><span class="st">&quot;gatos&quot;</span>&gt;</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">Tag</span> <span class="ot">category=</span><span class="st">&quot;number&quot;</span>&gt;plural&lt;/<span class="kw">Tag</span>&gt;</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Form</span>&gt;</span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LexicalEntry</span>&gt;</span></code></pre></div>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LexicalEntry</span> <span class="ot">id=</span><span class="st">&quot;ex-gato-n&quot;</span>&gt;</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Lemma</span> <span class="ot">writtenForm=</span><span class="st">&quot;gato&quot;</span> <span class="ot">partOfSpeech=</span><span class="st">&quot;n&quot;</span>&gt;</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>      &lt;<span class="kw">Tag</span> <span class="ot">category=</span><span class="st">&quot;gender&quot;</span>&gt;masculine&lt;/<span class="kw">Tag</span>&gt;</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Lemma</span>&gt;</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Form</span> <span class="ot">writtenForm=</span><span class="st">&quot;gatos&quot;</span>&gt;</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">Tag</span> <span class="ot">category=</span><span class="st">&quot;number&quot;</span>&gt;plural&lt;/<span class="kw">Tag</span>&gt;</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">Form</span>&gt;</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LexicalEntry</span>&gt;</span></code></pre></div>
 <p>A universal tagging scheme is not prescribed and wordnet project
 owners are free to choose a scheme that works for their data.</p>
 <h2 id="json">JSON</h2>
@@ -741,32 +931,32 @@ referring to the JSON-LD context and <code>@graph</code> giving the
 lexicon format. This structure is required for submission to the
 Collaborative Interlingual Index, but web services may of course return
 shorter fragments of the structure.</p>
-<div class="sourceCode" id="cb22"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span> </span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;@context&quot;</span><span class="fu">:</span> <span class="st">&quot;http://globalwordnet.github.io/schemas/wn-json-context-1.4.json&quot;</span><span class="fu">,</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;@graph&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span></code></pre></div>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;@context&quot;</span><span class="fu">:</span> <span class="st">&quot;http://globalwordnet.github.io/schemas/wn-json-context-1.5.json&quot;</span><span class="fu">,</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;@graph&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span></code></pre></div>
 <p>The following are required properties of every WordNet (note the
 language must be given twice). <code>@id</code> gives the identifier of
 this wordnet (should be unique in this document) and <code>@type</code>
 must be <code>lime:Lexicon</code>.</p>
-<div class="sourceCode" id="cb23"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;@context&quot;</span><span class="er">:</span> <span class="fu">{</span> <span class="dt">&quot;@language&quot;</span><span class="fu">:</span> <span class="st">&quot;en&quot;</span> <span class="fu">}</span><span class="er">,</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;@id&quot;</span><span class="er">:</span> <span class="st">&quot;example-en&quot;</span><span class="er">,</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;@type&quot;</span><span class="er">:</span> <span class="st">&quot;lime:Lexicon&quot;</span><span class="er">,</span> </span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;label&quot;</span><span class="er">:</span> <span class="st">&quot;Example wordnet (English)&quot;</span><span class="er">,</span></span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;language&quot;</span><span class="er">:</span> <span class="st">&quot;en&quot;</span><span class="er">,</span></span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;email&quot;</span><span class="er">:</span> <span class="st">&quot;john@mccr.ae&quot;</span><span class="er">,</span></span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;rights&quot;</span><span class="er">:</span> <span class="st">&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;</span><span class="er">,</span></span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;version&quot;</span><span class="er">:</span> <span class="st">&quot;1.0&quot;</span><span class="er">,</span></span></code></pre></div>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;@context&quot;</span><span class="er">:</span> <span class="fu">{</span> <span class="dt">&quot;@language&quot;</span><span class="fu">:</span> <span class="st">&quot;en&quot;</span> <span class="fu">}</span><span class="er">,</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;@id&quot;</span><span class="er">:</span> <span class="st">&quot;example-en&quot;</span><span class="er">,</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;@type&quot;</span><span class="er">:</span> <span class="st">&quot;lime:Lexicon&quot;</span><span class="er">,</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;label&quot;</span><span class="er">:</span> <span class="st">&quot;Example wordnet (English)&quot;</span><span class="er">,</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;language&quot;</span><span class="er">:</span> <span class="st">&quot;en&quot;</span><span class="er">,</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;email&quot;</span><span class="er">:</span> <span class="st">&quot;john@mccr.ae&quot;</span><span class="er">,</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;rights&quot;</span><span class="er">:</span> <span class="st">&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;</span><span class="er">,</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;version&quot;</span><span class="er">:</span> <span class="st">&quot;1.0&quot;</span><span class="er">,</span></span></code></pre></div>
 <p>In addition the properties <code>citation</code>, <code>url</code>,
 <code>logo</code>, <code>status</code>, <code>confidenceScore</code> and
 any property from <a
 href="http://dublincore.org/documents/2012/06/14/dcmi-terms/?v=elements">Dublin
 Core Elements 1.1</a> May be used</p>
-<div class="sourceCode" id="cb24"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;citation&quot;</span><span class="er">:</span> <span class="st">&quot;CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).&quot;</span><span class="er">,</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;url&quot;</span><span class="er">:</span> <span class="st">&quot;http://globalwordnet.github.io/schemas&quot;</span><span class="er">,</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;publisher&quot;</span><span class="er">:</span> <span class="st">&quot;Global Wordnet Association&quot;</span><span class="er">,</span></span></code></pre></div>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;citation&quot;</span><span class="er">:</span> <span class="st">&quot;CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).&quot;</span><span class="er">,</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;url&quot;</span><span class="er">:</span> <span class="st">&quot;http://globalwordnet.github.io/schemas&quot;</span><span class="er">,</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;publisher&quot;</span><span class="er">:</span> <span class="st">&quot;Global Wordnet Association&quot;</span><span class="er">,</span></span></code></pre></div>
 <p>The entries are given as a list under the <code>entry</code> property
 it requires an <code>@id</code> <code>partOfSpeech</code> and
 <code>lemma</code> and may have <code>sense</code>,
@@ -776,31 +966,36 @@ and Dublin Core properties. The lemma has only a single value
 of the following: [ <code>noun</code>, <code>verb</code>,
 <code>adjective</code>, <code>adverb</code>,
 <code>adjective_satellite</code>, <code>phrase</code>,
-<code>conjunction</code>, <code>adposition</code>, <code>other</code>,
-<code>unknown</code> ]. The <code>@id</code> must be unique in the
-document, it is not the same as the <code>@id</code> of the wordnet or
-any other entry.</p>
-<div class="sourceCode" id="cb25"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;entry&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;@id&quot;</span> <span class="fu">:</span> <span class="st">&quot;w1&quot;</span><span class="fu">,</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;lemma&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;writtenForm&quot;</span><span class="fu">:</span> <span class="st">&quot;father&quot;</span> <span class="fu">},</span> </span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;noun&quot;</span><span class="fu">,</span></span></code></pre></div>
+<code>conjunction</code>, <code>adposition</code>,
+<code>determiner</code>, <code>number</code>, <code>particle</code>,
+<code>pronoun</code>, <code>proper_noun</code>,
+<code>punctuation</code>, <code>symbol</code>,
+<code>subordinating_conjunction</code>, <code>auxiliary</code>,
+<code>other</code>, <code>unknown</code> ]. <code>phrase</code>
+corresponds to both <code>z</code> and the deprecated <code>t</code> in
+XML. The <code>@id</code> must be unique in the document, it is not the
+same as the <code>@id</code> of the wordnet or any other entry.</p>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;entry&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;@id&quot;</span> <span class="fu">:</span> <span class="st">&quot;w1&quot;</span><span class="fu">,</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;lemma&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;writtenForm&quot;</span><span class="fu">:</span> <span class="st">&quot;father&quot;</span> <span class="fu">},</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;noun&quot;</span><span class="fu">,</span></span></code></pre></div>
 <p>The Sense requires only an <code>@id</code> and a
 <code>synsetRef</code> and may take <code>status</code>,
 <code>confidenceScore</code>, Dublin Core properties, an
 <code>example</code>.</p>
-<div class="sourceCode" id="cb26"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;sense&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10161911-n-1&quot;</span><span class="fu">,</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;synsetRef&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10161911-n&quot;</span></span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>          <span class="fu">}</span><span class="ot">]</span></span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>      <span class="er">},</span> <span class="fu">{</span></span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;@id&quot;</span> <span class="fu">:</span> <span class="st">&quot;w2&quot;</span><span class="fu">,</span></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;lemma&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;writtenForm&quot;</span><span class="fu">:</span> <span class="st">&quot;paternal grandfather&quot;</span> <span class="fu">},</span> </span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;noun&quot;</span><span class="fu">,</span></span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;sense&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-1-n-1&quot;</span><span class="fu">,</span></span>
-<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;synsetRef&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-1-n&quot;</span><span class="fu">,</span></span></code></pre></div>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;sense&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10161911-n-1&quot;</span><span class="fu">,</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;synsetRef&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10161911-n&quot;</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="er">},</span> <span class="fu">{</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;@id&quot;</span> <span class="fu">:</span> <span class="st">&quot;w2&quot;</span><span class="fu">,</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;lemma&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;writtenForm&quot;</span><span class="fu">:</span> <span class="st">&quot;paternal grandfather&quot;</span> <span class="fu">},</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;noun&quot;</span><span class="fu">,</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;sense&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-1-n-1&quot;</span><span class="fu">,</span></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;synsetRef&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-1-n&quot;</span><span class="fu">,</span></span></code></pre></div>
 <p>A sense may also have any number of <code>relations</code> which have
 a <code>relType</code> from the list below and a <code>target</code> and
 may have Dublin Core properties</p>
@@ -817,55 +1012,64 @@ pertainym</li>
 <li><code>derivation</code>: A word that is derived from some other
 word</li>
 <li><code>domain_topic</code>: Indicates the category of this word</li>
-<li><code>domain_member_topic</code>: Indicates a word involved in this
+<li><code>has_domain_topic</code>: Indicates a word involved in this
 category described by this word</li>
 <li><code>domain_region</code>: Indicates the region of this word</li>
-<li><code>domain_member_region</code>: Indicates a word involved in the
+<li><code>has_domain_region</code>: Indicates a word involved in the
 region described by this word</li>
 <li><code>exemplifies</code>: Indicates the usage of this word</li>
 <li><code>is_exemplified_by</code>: Indicates a word involved in the
 usage described by this word</li>
+<li><code>collocation</code>: A lexical item that habitually co-occurs
+with this word within the semantic context of a synset</li>
 </ul>
-<div class="sourceCode" id="cb27"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;relations&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>                  <span class="dt">&quot;relType&quot;</span><span class="fu">:</span> <span class="st">&quot;derivation&quot;</span><span class="fu">,</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>                  <span class="dt">&quot;target&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10161911-n-1&quot;</span><span class="fu">,</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>                  <span class="dt">&quot;creator&quot;</span><span class="fu">:</span> <span class="st">&quot;John McCrae&quot;</span></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>              <span class="fu">}</span><span class="ot">]</span></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>          <span class="er">}]</span></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>      <span class="er">},</span> <span class="fu">{</span></span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;w3&quot;</span><span class="fu">,</span></span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;lemma&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;writtenForm&quot;</span><span class="fu">:</span> <span class="st">&quot;pay&quot;</span> <span class="fu">},</span></span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;verb&quot;</span><span class="fu">,</span></span></code></pre></div>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;relations&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;relType&quot;</span><span class="fu">:</span> <span class="st">&quot;derivation&quot;</span><span class="fu">,</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;target&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10161911-n-1&quot;</span><span class="fu">,</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;creator&quot;</span><span class="fu">:</span> <span class="st">&quot;John McCrae&quot;</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    <span class="er">}]</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="er">},</span> <span class="fu">{</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;w3&quot;</span><span class="fu">,</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;lemma&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;writtenForm&quot;</span><span class="fu">:</span> <span class="st">&quot;pay&quot;</span> <span class="fu">},</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;verb&quot;</span><span class="fu">,</span></span></code></pre></div>
 <p>The syntactic behavior is given here as follows:</p>
-<div class="sourceCode" id="cb28"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;synBehavior&quot;</span><span class="er">:</span> <span class="ot">[</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>             <span class="fu">{</span><span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Somebody ----s&quot;</span><span class="fu">,</span> <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;intransitive&quot;</span><span class="fu">}</span><span class="ot">,</span> </span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>             <span class="fu">{</span><span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Somebody ----s somebody&quot;</span><span class="fu">,</span> <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;transitive&quot;</span><span class="fu">}</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>           <span class="ot">]</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>      <span class="er">}],</span></span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;synBehavior&quot;</span><span class="er">:</span> <span class="ot">[</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">{</span><span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Somebody ----s&quot;</span><span class="fu">,</span> <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;intransitive&quot;</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">{</span><span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Somebody ----s somebody&quot;</span><span class="fu">,</span> <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;transitive&quot;</span><span class="fu">}</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>     <span class="ot">]</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="er">}],</span></span></code></pre></div>
+<p>The XML attributes <code>script</code>, <code>note</code>,
+<code>lexicalized</code>, <code>adjposition</code> and
+<code>sourceSense</code> are properties with the same names in JSON, on
+the objects corresponding to the elements that carry them. Syntactic
+behaviours may be given under <code>synBehavior</code> on a lexicon or
+an entry, listing the senses they apply to in <code>senses</code>. A
+sense with more than one count gives <code>count</code> as a list.</p>
 <p>Synsets are listed under the <code>synset</code> property. A synset
 requires only an <code>@id</code>. It may take an <code>ili</code> which
-is a code from the CILI (starting with <code>ili:i</code>), a
+is a code from the CILI (starting with <code>iliid:i</code>), a
 <code>definition</code>, an <code>iliDefinition</code> (which must be
 given in English), <code>status</code>, <code>confidenceScore</code>,
 <code>relations</code> and Dublin Core properties.</p>
 <p>In contrast to the XML form the <code>ili</code> is optional. If
 there is no match omit this tag, if you wish to propose a new synset add
 only a <code>iliDefinition</code>.</p>
-<div class="sourceCode" id="cb29"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;synset&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10161911-n&quot;</span><span class="fu">,</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;noun&quot;</span><span class="fu">,</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ili&quot;</span><span class="fu">:</span> <span class="st">&quot;ili:i90287&quot;</span><span class="fu">,</span></span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;synset&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10161911-n&quot;</span><span class="fu">,</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;noun&quot;</span><span class="fu">,</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;ili&quot;</span><span class="fu">:</span> <span class="st">&quot;iliid:i90287&quot;</span><span class="fu">,</span></span></code></pre></div>
 <p>Definitions must have a <code>gloss</code> and may be have a
 <code>language</code>, in addition, <code>status</code>,
 <code>confidenceScore</code> and Dublin Core properties may be added. An
 <code>iliDefinition</code> is the same but may not have a language.</p>
-<div class="sourceCode" id="cb30"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;definition&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;gloss&quot;</span><span class="fu">:</span> <span class="st">&quot;that which is perceived or known or inferred to have its own distinct existence (living or nonliving)&quot;</span></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>           <span class="fu">}</span><span class="ot">]</span><span class="er">,</span></span></code></pre></div>
+<div class="sourceCode" id="cb34"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;definition&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;gloss&quot;</span><span class="fu">:</span> <span class="st">&quot;that which is perceived or known or inferred to have its own distinct existence (living or nonliving)&quot;</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a> <span class="fu">}</span><span class="ot">]</span><span class="er">,</span></span></code></pre></div>
 <p>Synset relations are given as for sense relations except the
 <code>target</code> must be the <code>@id</code> of another synset not a
 sense. The following properties can be used:</p>
@@ -896,69 +1100,114 @@ interchangeable</li>
 The noun weight is an attribute, for which the adjectives light and
 heavy express values.</li>
 <li><code>domain_topic</code>: Indicates the category of this word</li>
-<li><code>domain_member_topic</code>: Indicates a word involved in this
+<li><code>has_domain_topic</code>: Indicates a word involved in this
 category described by this word</li>
 <li><code>domain_region</code>: Indicates the region of this word</li>
-<li><code>domain_member_region</code>: Indicates a word involved in the
+<li><code>has_domain_region</code>: Indicates a word involved in the
 region described by this word</li>
 <li><code>exemplifies</code>: Indicates the usage of this word</li>
 <li><code>is_exemplified_by</code>: Indicates a word involved in the
 usage described by this word</li>
 </ul>
-<div class="sourceCode" id="cb31"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;relations&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;relType&quot;</span><span class="fu">:</span> <span class="st">&quot;hypernym&quot;</span><span class="fu">,</span> <span class="dt">&quot;target&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10162692-n&quot;</span></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>          <span class="fu">}</span><span class="ot">]</span><span class="er">,</span></span></code></pre></div>
+<div class="sourceCode" id="cb35"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;relations&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;relType&quot;</span><span class="fu">:</span> <span class="st">&quot;hypernym&quot;</span><span class="fu">,</span> <span class="dt">&quot;target&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10162692-n&quot;</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span><span class="ot">]</span><span class="er">,</span></span></code></pre></div>
 <p>Indicate the members and the order they occur in:</p>
-<div class="sourceCode" id="cb32"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;members&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="st">&quot;example-en-10161911-n-1&quot;</span><span class="ot">,</span> <span class="st">&quot;example-en-1-n-1&quot;</span><span class="ot">]</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>      <span class="er">},</span> <span class="fu">{</span></span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-1-n&quot;</span><span class="fu">,</span></span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;noun&quot;</span><span class="fu">,</span></span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;definition&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;gloss&quot;</span><span class="fu">:</span> <span class="st">&quot;the father of your father or mother&quot;</span></span>
-<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>          <span class="fu">}</span><span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;iliDefinition&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;gloss&quot;</span><span class="fu">:</span> <span class="st">&quot;the father of your father or mother&quot;</span><span class="fu">,</span></span>
-<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;source&quot;</span><span class="fu">:</span> <span class="st">&quot;https://en.wiktionary.org/wiki/farfar&quot;</span></span>
-<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>          <span class="fu">},</span></span>
-<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;relations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span> <span class="dt">&quot;relType&quot;</span><span class="fu">:</span> <span class="st">&quot;hypernym&quot;</span><span class="fu">,</span> <span class="dt">&quot;target&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10162692-n&quot;</span> <span class="fu">}</span></span>
-<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>          <span class="ot">]</span></span>
-<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span><span class="er">]</span></span>
-<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>    <span class="er">},</span> <span class="fu">{</span></span>
-<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;@context&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;@language&quot;</span><span class="fu">:</span> <span class="st">&quot;sv&quot;</span> <span class="fu">},</span></span>
-<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-sv&quot;</span><span class="fu">,</span></span>
-<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;@type&quot;</span><span class="fu">:</span> <span class="st">&quot;lime:Lexicon&quot;</span><span class="fu">,</span> </span>
-<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Example wordnet (Swedish)&quot;</span><span class="fu">,</span></span>
-<span id="cb32-21"><a href="#cb32-21" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;language&quot;</span><span class="fu">:</span> <span class="st">&quot;sv&quot;</span><span class="fu">,</span></span>
-<span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;john@mccr.ae&quot;</span><span class="fu">,</span></span>
-<span id="cb32-23"><a href="#cb32-23" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;license&quot;</span><span class="fu">:</span> <span class="st">&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;</span><span class="fu">,</span></span>
-<span id="cb32-24"><a href="#cb32-24" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;version&quot;</span><span class="fu">:</span> <span class="st">&quot;1.0&quot;</span><span class="fu">,</span></span>
-<span id="cb32-25"><a href="#cb32-25" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;citation&quot;</span><span class="fu">:</span> <span class="st">&quot;CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).&quot;</span><span class="fu">,</span></span>
-<span id="cb32-26"><a href="#cb32-26" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;http://globalwordnet.github.io/schemas&quot;</span><span class="fu">,</span></span>
-<span id="cb32-27"><a href="#cb32-27" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;publisher&quot;</span><span class="fu">:</span> <span class="st">&quot;Global Wordnet Association&quot;</span><span class="fu">,</span></span>
-<span id="cb32-28"><a href="#cb32-28" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;entry&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span>
-<span id="cb32-29"><a href="#cb32-29" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;@id&quot;</span> <span class="fu">:</span> <span class="st">&quot;w4&quot;</span><span class="fu">,</span></span>
-<span id="cb32-30"><a href="#cb32-30" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;lemma&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;writtenForm&quot;</span><span class="fu">:</span> <span class="st">&quot;farfar&quot;</span> <span class="fu">},</span> </span>
-<span id="cb32-31"><a href="#cb32-31" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;form&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;writtenForm&quot;</span><span class="fu">:</span> <span class="st">&quot;farfäder&quot;</span><span class="fu">,</span> <span class="dt">&quot;tag&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;category&quot;</span><span class="fu">:</span> <span class="st">&quot;penn&quot;</span><span class="fu">,</span> <span class="dt">&quot;value&quot;</span><span class="fu">:</span> <span class="st">&quot;NNS&quot;</span> <span class="fu">}</span><span class="ot">]</span> <span class="fu">}</span><span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb32-32"><a href="#cb32-32" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;noun&quot;</span><span class="fu">,</span></span></code></pre></div>
+<div class="sourceCode" id="cb36"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;members&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="st">&quot;example-en-10161911-n-1&quot;</span><span class="ot">,</span> <span class="st">&quot;example-en-1-n-1&quot;</span><span class="ot">]</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="er">},</span> <span class="fu">{</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-1-n&quot;</span><span class="fu">,</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;noun&quot;</span><span class="fu">,</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;definition&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;gloss&quot;</span><span class="fu">:</span> <span class="st">&quot;the father of your father or mother&quot;</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;iliDefinition&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;gloss&quot;</span><span class="fu">:</span> <span class="st">&quot;the father of your father or mother&quot;</span><span class="fu">,</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;source&quot;</span><span class="fu">:</span> <span class="st">&quot;https://en.wiktionary.org/wiki/farfar&quot;</span></span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>      <span class="fu">},</span></span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;relations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span> <span class="dt">&quot;relType&quot;</span><span class="fu">:</span> <span class="st">&quot;hypernym&quot;</span><span class="fu">,</span> <span class="dt">&quot;target&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10162692-n&quot;</span> <span class="fu">}</span></span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span></span>
+<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span><span class="er">]</span></span>
+<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a><span class="er">},</span> <span class="fu">{</span></span>
+<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;@context&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;@language&quot;</span><span class="fu">:</span> <span class="st">&quot;sv&quot;</span> <span class="fu">},</span></span>
+<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-sv&quot;</span><span class="fu">,</span></span>
+<span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;@type&quot;</span><span class="fu">:</span> <span class="st">&quot;lime:Lexicon&quot;</span><span class="fu">,</span></span>
+<span id="cb36-20"><a href="#cb36-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Example wordnet (Swedish)&quot;</span><span class="fu">,</span></span>
+<span id="cb36-21"><a href="#cb36-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;language&quot;</span><span class="fu">:</span> <span class="st">&quot;sv&quot;</span><span class="fu">,</span></span>
+<span id="cb36-22"><a href="#cb36-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;john@mccr.ae&quot;</span><span class="fu">,</span></span>
+<span id="cb36-23"><a href="#cb36-23" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;license&quot;</span><span class="fu">:</span> <span class="st">&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;</span><span class="fu">,</span></span>
+<span id="cb36-24"><a href="#cb36-24" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;version&quot;</span><span class="fu">:</span> <span class="st">&quot;1.0&quot;</span><span class="fu">,</span></span>
+<span id="cb36-25"><a href="#cb36-25" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;citation&quot;</span><span class="fu">:</span> <span class="st">&quot;CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).&quot;</span><span class="fu">,</span></span>
+<span id="cb36-26"><a href="#cb36-26" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;http://globalwordnet.github.io/schemas&quot;</span><span class="fu">,</span></span>
+<span id="cb36-27"><a href="#cb36-27" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;publisher&quot;</span><span class="fu">:</span> <span class="st">&quot;Global Wordnet Association&quot;</span><span class="fu">,</span></span>
+<span id="cb36-28"><a href="#cb36-28" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;entry&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb36-29"><a href="#cb36-29" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;@id&quot;</span> <span class="fu">:</span> <span class="st">&quot;w4&quot;</span><span class="fu">,</span></span>
+<span id="cb36-30"><a href="#cb36-30" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;lemma&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;writtenForm&quot;</span><span class="fu">:</span> <span class="st">&quot;farfar&quot;</span> <span class="fu">},</span></span>
+<span id="cb36-31"><a href="#cb36-31" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;form&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;writtenForm&quot;</span><span class="fu">:</span> <span class="st">&quot;farfäder&quot;</span><span class="fu">,</span> <span class="dt">&quot;tag&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;category&quot;</span><span class="fu">:</span> <span class="st">&quot;penn&quot;</span><span class="fu">,</span> <span class="dt">&quot;value&quot;</span><span class="fu">:</span> <span class="st">&quot;NNS&quot;</span> <span class="fu">}</span><span class="ot">]</span> <span class="fu">}</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb36-32"><a href="#cb36-32" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;noun&quot;</span><span class="fu">,</span></span></code></pre></div>
 <p>Any examples should be given on the sense as follows:</p>
-<div class="sourceCode" id="cb33"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;sense&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-sv-2-n-1&quot;</span><span class="fu">,</span></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;synsetRef&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-1-n&quot;</span><span class="fu">,</span></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;example&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>                  <span class="dt">&quot;value&quot;</span><span class="fu">:</span> <span class="st">&quot;Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför&quot;</span><span class="fu">,</span></span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>                  <span class="dt">&quot;source&quot;</span><span class="fu">:</span> <span class="st">&quot;Europarl Corpus&quot;</span></span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>              <span class="fu">}</span><span class="ot">]</span></span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>          <span class="fu">}</span><span class="ot">]</span></span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>      <span class="er">}]</span></span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>  <span class="er">}]</span></span>
-<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb37"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;sense&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-sv-2-n-1&quot;</span><span class="fu">,</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;synsetRef&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-1-n&quot;</span><span class="fu">,</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;example&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>                  <span class="dt">&quot;value&quot;</span><span class="fu">:</span> <span class="st">&quot;Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför&quot;</span><span class="fu">,</span></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>                  <span class="dt">&quot;source&quot;</span><span class="fu">:</span> <span class="st">&quot;Europarl Corpus&quot;</span></span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>              <span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>          <span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>      <span class="er">}]</span></span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>  <span class="er">}]</span></span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span></code></pre></div>
 <p>The JSON format can be validated by the <a
 href="http://json-schema.org">JSON Schema</a> provided at
 https://github.com/globalwordnet/schemas/blob/master/wn-json-schema.json</p>
+<p><strong>Lexicon Extensions in JSON</strong></p>
+<p>A lexicon extension is represented as a graph node with
+<code>@type</code> set to <code>wn:LexiconExtension</code> instead of
+<code>lime:Lexicon</code>. It takes the same properties as a
+<code>lime:Lexicon</code> node, plus a required <code>extends</code>
+object, giving the <code>ref</code> (identifier) and
+<code>version</code> of the base lexicon that is being extended, and
+optionally its <code>url</code>:</p>
+<div class="sourceCode" id="cb38"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;ewn-cs-example&quot;</span><span class="fu">,</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;@type&quot;</span><span class="fu">:</span> <span class="st">&quot;wn:LexiconExtension&quot;</span><span class="fu">,</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;English WordNet Computer Science Terms (example)&quot;</span><span class="fu">,</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;language&quot;</span><span class="fu">:</span> <span class="st">&quot;en&quot;</span><span class="fu">,</span></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;goodmami@uw.edu&quot;</span><span class="fu">,</span></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;license&quot;</span><span class="fu">:</span> <span class="st">&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;</span><span class="fu">,</span></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;version&quot;</span><span class="fu">:</span> <span class="st">&quot;1.0&quot;</span><span class="fu">,</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;extends&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;ref&quot;</span><span class="fu">:</span> <span class="st">&quot;ewn&quot;</span><span class="fu">,</span> <span class="dt">&quot;version&quot;</span><span class="fu">:</span> <span class="st">&quot;2020&quot;</span> <span class="fu">},</span></span></code></pre></div>
+<p>As with the XML form, a lexicon extension may add new information to
+an entry, sense or synset that already exists in the base lexicon. This
+is done with the <code>externalEntry</code> and
+<code>externalSynset</code> properties, which take the same form as
+<code>entry</code> and <code>synset</code> but require only
+<code>@id</code> (their contents may not redeclare metadata such as
+<code>lemma</code> or <code>partOfSpeech</code>):</p>
+<div class="sourceCode" id="cb39"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;externalEntry&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;ewn-process-n&quot;</span><span class="fu">,</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;sense&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;ewn-process-n-20000123&quot;</span><span class="fu">,</span></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;synsetRef&quot;</span><span class="fu">:</span> <span class="st">&quot;ewn-20000123-n&quot;</span></span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span><span class="ot">]</span><span class="er">,</span></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;externalSynset&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;ewn-06581154-n&quot;</span> <span class="fu">}</span><span class="ot">]</span><span class="er">,</span></span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;synset&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;ewn-20000123-n&quot;</span><span class="fu">,</span></span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;definition&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;gloss&quot;</span><span class="fu">:</span> <span class="st">&quot;a running instance of a computer program&quot;</span> <span class="fu">}</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;relations&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;relType&quot;</span><span class="fu">:</span> <span class="st">&quot;hypernym&quot;</span><span class="fu">,</span> <span class="dt">&quot;target&quot;</span><span class="fu">:</span> <span class="st">&quot;ewn-06581154-n&quot;</span> <span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span></code></pre></div>
+<p>Both <code>lime:Lexicon</code> and <code>wn:LexiconExtension</code>
+nodes may also declare <code>requires</code>, an array of the same
+<code>{ "ref", "version", "url" }</code> objects used by
+<code>extends</code>, to indicate other lexicons that an application
+should load in order to fully interpret this one.</p>
 <h2 id="rdf">RDF</h2>
 <p>We acknowledge the existence of two vocabularies to wordnet encoding.
 The wn-simple.ttl is based on the <a
@@ -974,18 +1223,18 @@ built on those of the JSON-LD model. We include a separate tutorial here
 for the benefit of those who wish to create their resource natively in
 RDF.</p>
 <p>The standard namespaces are</p>
-<div class="sourceCode" id="cb34"><pre
-class="sourceCode sparql"><code class="sourceCode sparql"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>@prefix dc: <span class="st">&lt;http://purl.org/dc/terms/&gt;</span> <span class="op">.</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>@prefix ili: <span class="st">&lt;http://ili.globalwordnet.org/ili/&gt;</span> <span class="op">.</span></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>@prefix lime: <span class="st">&lt;http://www.w3.org/ns/lemon/lime#&gt;</span> <span class="op">.</span></span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>@prefix ontolex: <span class="st">&lt;http://www.w3.org/ns/lemon/ontolex#&gt;</span> <span class="op">.</span></span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>@prefix owl: <span class="st">&lt;http://www.w3.org/2002/07/owl#&gt;</span> <span class="op">.</span></span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>@prefix rdfs: <span class="st">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span> <span class="op">.</span></span>
-<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>@prefix schema: <span class="st">&lt;http://schema.org/&gt;</span> <span class="op">.</span></span>
-<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>@prefix skos: <span class="st">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span> <span class="op">.</span></span>
-<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>@prefix synsem: <span class="st">&lt;http://www.w3.org/ns/lemon/synsem#&gt;</span> <span class="op">.</span></span>
-<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>@prefix wn: <span class="st">&lt;https://globalwordnet.github.io/schemas/wn#&gt;</span> <span class="op">.</span></span>
-<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>@prefix wordnetlicense: <span class="st">&lt;http://wordnet.princeton.edu/wordnet/license/&gt;</span> <span class="op">.</span></span></code></pre></div>
+<div class="sourceCode" id="cb40"><pre
+class="sourceCode sparql"><code class="sourceCode sparql"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>@prefix dc: <span class="st">&lt;http://purl.org/dc/terms/&gt;</span> <span class="op">.</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>@prefix iliid: <span class="st">&lt;http://ili.globalwordnet.org/ili/&gt;</span> <span class="op">.</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>@prefix lime: <span class="st">&lt;http://www.w3.org/ns/lemon/lime#&gt;</span> <span class="op">.</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>@prefix ontolex: <span class="st">&lt;http://www.w3.org/ns/lemon/ontolex#&gt;</span> <span class="op">.</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>@prefix owl: <span class="st">&lt;http://www.w3.org/2002/07/owl#&gt;</span> <span class="op">.</span></span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>@prefix rdfs: <span class="st">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span> <span class="op">.</span></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>@prefix schema: <span class="st">&lt;http://schema.org/&gt;</span> <span class="op">.</span></span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>@prefix skos: <span class="st">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span> <span class="op">.</span></span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>@prefix synsem: <span class="st">&lt;http://www.w3.org/ns/lemon/synsem#&gt;</span> <span class="op">.</span></span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>@prefix wn: <span class="st">&lt;https://globalwordnet.github.io/schemas/wn#&gt;</span> <span class="op">.</span></span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>@prefix wordnetlicense: <span class="st">&lt;http://wordnet.princeton.edu/wordnet/license/&gt;</span> <span class="op">.</span></span></code></pre></div>
 <p>Each wordnet is an instance of the class <code>lime:Lexicon</code>
 and must have the following properties</p>
 <ul>
@@ -1011,114 +1260,161 @@ and <code>skos:example</code> optionally with a
 <code>rdf:value</code>.</li>
 </ul>
 <p>A more extended example is given here:</p>
-<div class="sourceCode" id="cb35"><pre
-class="sourceCode sparql"><code class="sourceCode sparql"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-en&gt;</span> a lime:Lexicon <span class="op">;</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  rdfs:label <span class="st">&quot;Example wordnet (English)&quot;</span>@en <span class="op">;</span></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  dc:language <span class="st">&quot;en&quot;</span> <span class="op">;</span></span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  schema:email <span class="st">&quot;john@mccr.ae&quot;</span> <span class="op">;</span></span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  cc:license <span class="st">&lt;https://creativecommons.org/publicdomain/zero/1.0/&gt;</span> <span class="op">;</span></span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  owl:versionInfo <span class="st">&quot;1.0&quot;</span> <span class="op">;</span></span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  schema:citation <span class="st">&quot;CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).&quot;</span> <span class="op">;</span></span>
-<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>  schema:url <span class="st">&quot;http://globalwordnet.github.io/schemas/&quot;</span> <span class="op">;</span></span>
-<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>  dc:publisher <span class="st">&quot;Global Wordnet Association&quot;</span> <span class="op">;</span></span>
-<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>  lime:entry <span class="st">&lt;#w1&gt;</span><span class="op">,</span> <span class="st">&lt;#w2&gt;</span><span class="op">,</span> <span class="st">&lt;#w3&gt;</span> <span class="op">.</span></span>
-<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#w1&gt;</span> a ontolex:LexicalEntry <span class="op">;</span></span>
-<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a>  ontolex:canonicalForm <span class="op">[</span></span>
-<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a>    ontolex:writtenRep <span class="st">&quot;grandfather&quot;</span>@en </span>
-<span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
-<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:noun <span class="op">;</span></span>
-<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a>  ontolex:sense <span class="st">&lt;#example-en-10161911-n-1&gt;</span> <span class="op">.</span></span>
-<span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-en-10161911-n-1&gt;</span>  a ontolex:LexicalSense <span class="op">;</span></span>
-<span id="cb35-20"><a href="#cb35-20" aria-hidden="true" tabindex="-1"></a>  ontolex:reference <span class="st">&lt;#example-en-10161911-n&gt;</span> <span class="op">.</span></span>
-<span id="cb35-21"><a href="#cb35-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-22"><a href="#cb35-22" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#w2&gt;</span> a ontolex:LexicalEntry <span class="op">;</span></span>
-<span id="cb35-23"><a href="#cb35-23" aria-hidden="true" tabindex="-1"></a>  ontolex:canonicalForm <span class="op">[</span></span>
-<span id="cb35-24"><a href="#cb35-24" aria-hidden="true" tabindex="-1"></a>    ontolex:writtenRep <span class="st">&quot;paternal grandfather&quot;</span>@en </span>
-<span id="cb35-25"><a href="#cb35-25" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
-<span id="cb35-26"><a href="#cb35-26" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:noun <span class="op">;</span></span>
-<span id="cb35-27"><a href="#cb35-27" aria-hidden="true" tabindex="-1"></a>  ontolex:sense <span class="st">&lt;#example-en-1-n-1&gt;</span> <span class="op">.</span></span>
-<span id="cb35-28"><a href="#cb35-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-29"><a href="#cb35-29" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-en-1-n-1&gt;</span> a ontolex:LexicalSense <span class="op">;</span></span>
-<span id="cb35-30"><a href="#cb35-30" aria-hidden="true" tabindex="-1"></a>  ontolex:reference <span class="st">&lt;#example-en-1-n&gt;</span> <span class="op">.</span></span>
-<span id="cb35-31"><a href="#cb35-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-32"><a href="#cb35-32" aria-hidden="true" tabindex="-1"></a><span class="op">[]</span> a ontolex:SenseRelation <span class="op">;</span></span>
-<span id="cb35-33"><a href="#cb35-33" aria-hidden="true" tabindex="-1"></a>  vartrans:source <span class="st">&lt;#example-en-1-n-1&gt;</span> <span class="op">;</span></span>
-<span id="cb35-34"><a href="#cb35-34" aria-hidden="true" tabindex="-1"></a>  vartrans:category wn:derivation <span class="op">;</span></span>
-<span id="cb35-35"><a href="#cb35-35" aria-hidden="true" tabindex="-1"></a>  vartrans:target <span class="st">&lt;#example-en-10161911-n-1&gt;</span> <span class="op">;</span></span>
-<span id="cb35-36"><a href="#cb35-36" aria-hidden="true" tabindex="-1"></a>  dc:creator <span class="st">&quot;John McCrae&quot;</span>@en <span class="op">.</span></span>
-<span id="cb35-37"><a href="#cb35-37" aria-hidden="true" tabindex="-1"></a>          </span>
-<span id="cb35-38"><a href="#cb35-38" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#w3&gt;</span> a ontolex:LexicalEntry <span class="op">;</span></span>
-<span id="cb35-39"><a href="#cb35-39" aria-hidden="true" tabindex="-1"></a>  ontolex:canonicalForm <span class="op">[</span></span>
-<span id="cb35-40"><a href="#cb35-40" aria-hidden="true" tabindex="-1"></a>    ontolex:writtenRep <span class="st">&quot;pay&quot;</span>@en</span>
-<span id="cb35-41"><a href="#cb35-41" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
-<span id="cb35-42"><a href="#cb35-42" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:verb <span class="op">;</span></span>
-<span id="cb35-43"><a href="#cb35-43" aria-hidden="true" tabindex="-1"></a>  synsem:synBehavior <span class="st">&lt;#transitive&gt;</span><span class="op">,</span> <span class="st">&lt;#intransitive&gt;</span> <span class="op">.</span></span>
-<span id="cb35-44"><a href="#cb35-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-45"><a href="#cb35-45" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#intransitive&gt;</span> rdfs:label <span class="st">&quot;Somebody ----s&quot;</span>@en <span class="op">.</span></span>
-<span id="cb35-46"><a href="#cb35-46" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#transitive&gt;</span> rdfs:label <span class="st">&quot;Somebody ----s somebody&quot;</span>@en <span class="op">.</span></span>
-<span id="cb35-47"><a href="#cb35-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-48"><a href="#cb35-48" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-en-10161911-n&gt;</span> a ontolex:LexicalConcept <span class="op">;</span></span>
-<span id="cb35-49"><a href="#cb35-49" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:noun <span class="op">;</span></span>
-<span id="cb35-50"><a href="#cb35-50" aria-hidden="true" tabindex="-1"></a>  skos:inScheme <span class="st">&lt;#example-en&gt;</span> <span class="op">;</span></span>
-<span id="cb35-51"><a href="#cb35-51" aria-hidden="true" tabindex="-1"></a>  wn:ili ili:i90287 <span class="op">;</span></span>
-<span id="cb35-52"><a href="#cb35-52" aria-hidden="true" tabindex="-1"></a>  wn:definition <span class="op">[</span></span>
-<span id="cb35-53"><a href="#cb35-53" aria-hidden="true" tabindex="-1"></a>    rdf:value <span class="st">&quot;the father of your father or mother&quot;</span>@en</span>
-<span id="cb35-54"><a href="#cb35-54" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
-<span id="cb35-55"><a href="#cb35-55" aria-hidden="true" tabindex="-1"></a>  wn:memberList <span class="op">(</span> <span class="st">&lt;#example-en-1016911-n-1&gt;</span> <span class="st">&lt;#example-en-1-n-1&gt;</span> <span class="op">)</span> <span class="op">.</span></span>
-<span id="cb35-56"><a href="#cb35-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-57"><a href="#cb35-57" aria-hidden="true" tabindex="-1"></a><span class="op">[]</span> </span>
-<span id="cb35-58"><a href="#cb35-58" aria-hidden="true" tabindex="-1"></a>  vartrans:source <span class="st">&lt;#example-en-10161911-n&gt;</span> <span class="op">;</span></span>
-<span id="cb35-59"><a href="#cb35-59" aria-hidden="true" tabindex="-1"></a>  vartrans:category wn:hypernym <span class="op">;</span> </span>
-<span id="cb35-60"><a href="#cb35-60" aria-hidden="true" tabindex="-1"></a>  vartrans:target <span class="st">&lt;#example-en-10162692-n&gt;</span> <span class="op">.</span></span>
-<span id="cb35-61"><a href="#cb35-61" aria-hidden="true" tabindex="-1"></a>          </span>
-<span id="cb35-62"><a href="#cb35-62" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-en-1-n&gt;</span> a ontolex:LexicalConcept <span class="op">;</span></span>
-<span id="cb35-63"><a href="#cb35-63" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:noun <span class="op">;</span></span>
-<span id="cb35-64"><a href="#cb35-64" aria-hidden="true" tabindex="-1"></a>  skos:inScheme <span class="st">&lt;#example-en&gt;</span> <span class="op">;</span></span>
-<span id="cb35-65"><a href="#cb35-65" aria-hidden="true" tabindex="-1"></a>  wn:definition <span class="op">[</span></span>
-<span id="cb35-66"><a href="#cb35-66" aria-hidden="true" tabindex="-1"></a>    rdf:value <span class="st">&quot;the father of your father or mother&quot;</span>@en </span>
-<span id="cb35-67"><a href="#cb35-67" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
-<span id="cb35-68"><a href="#cb35-68" aria-hidden="true" tabindex="-1"></a>  wn:iliDefinition <span class="op">[</span></span>
-<span id="cb35-69"><a href="#cb35-69" aria-hidden="true" tabindex="-1"></a>    rdf:value <span class="st">&quot;the father of your father or mother&quot;</span>@en <span class="op">;</span></span>
-<span id="cb35-70"><a href="#cb35-70" aria-hidden="true" tabindex="-1"></a>    dc:source <span class="st">&quot;https://en.wiktionary.org/wiki/farfar&quot;</span></span>
-<span id="cb35-71"><a href="#cb35-71" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">.</span></span>
-<span id="cb35-72"><a href="#cb35-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-73"><a href="#cb35-73" aria-hidden="true" tabindex="-1"></a><span class="op">[]</span></span>
-<span id="cb35-74"><a href="#cb35-74" aria-hidden="true" tabindex="-1"></a>  vartrans:source <span class="st">&lt;#example-en-1-n&gt;</span> <span class="op">;</span></span>
-<span id="cb35-75"><a href="#cb35-75" aria-hidden="true" tabindex="-1"></a>  vartrans:category wn:hypernym <span class="op">;</span></span>
-<span id="cb35-76"><a href="#cb35-76" aria-hidden="true" tabindex="-1"></a>  vartrans:target <span class="st">&lt;#example-en-10162692-n&gt;</span> <span class="op">.</span></span>
-<span id="cb35-77"><a href="#cb35-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-78"><a href="#cb35-78" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-sv&gt;</span> a lime:Lexicon <span class="op">;</span></span>
-<span id="cb35-79"><a href="#cb35-79" aria-hidden="true" tabindex="-1"></a>  rdfs:label <span class="st">&quot;Example wordnet (Swedish)&quot;</span>@sv <span class="op">;</span></span>
-<span id="cb35-80"><a href="#cb35-80" aria-hidden="true" tabindex="-1"></a>  dc:language <span class="st">&quot;sv&quot;</span> <span class="op">;</span></span>
-<span id="cb35-81"><a href="#cb35-81" aria-hidden="true" tabindex="-1"></a>  schema:email <span class="st">&quot;john@mccr.ae&quot;</span> <span class="op">;</span></span>
-<span id="cb35-82"><a href="#cb35-82" aria-hidden="true" tabindex="-1"></a>  cc:license <span class="st">&lt;https://creativecommons.org/publicdomain/zero/1.0/&gt;</span> <span class="op">;</span></span>
-<span id="cb35-83"><a href="#cb35-83" aria-hidden="true" tabindex="-1"></a>  owl:versionInfo <span class="st">&quot;1.0&quot;</span> <span class="op">;</span></span>
-<span id="cb35-84"><a href="#cb35-84" aria-hidden="true" tabindex="-1"></a>  schema:citation <span class="st">&quot;CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).&quot;</span> <span class="op">;</span></span>
-<span id="cb35-85"><a href="#cb35-85" aria-hidden="true" tabindex="-1"></a>  schema:url <span class="st">&quot;http://globalwordnet.github.io/schemas&quot;</span> <span class="op">;</span></span>
-<span id="cb35-86"><a href="#cb35-86" aria-hidden="true" tabindex="-1"></a>  dc:publisher <span class="st">&quot;Global Wordnet Association&quot;</span> <span class="op">;</span></span>
-<span id="cb35-87"><a href="#cb35-87" aria-hidden="true" tabindex="-1"></a>  lime:entry <span class="st">&lt;#w4&gt;</span> <span class="op">.</span></span>
-<span id="cb35-88"><a href="#cb35-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-89"><a href="#cb35-89" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#w4&gt;</span> a ontolex:LexicalEntry <span class="op">;</span></span>
-<span id="cb35-90"><a href="#cb35-90" aria-hidden="true" tabindex="-1"></a>  ontolex:canonicalForm <span class="op">[</span></span>
-<span id="cb35-91"><a href="#cb35-91" aria-hidden="true" tabindex="-1"></a>    ontolex:writtenRep <span class="st">&quot;farfar&quot;</span>@sv </span>
-<span id="cb35-92"><a href="#cb35-92" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
-<span id="cb35-93"><a href="#cb35-93" aria-hidden="true" tabindex="-1"></a>  ontolex:otherForm <span class="op">[</span></span>
-<span id="cb35-94"><a href="#cb35-94" aria-hidden="true" tabindex="-1"></a>    ontolex:writtenRep <span class="st">&quot;farfäder&quot;</span>@sv <span class="op">;</span></span>
-<span id="cb35-95"><a href="#cb35-95" aria-hidden="true" tabindex="-1"></a>    wn:tag <span class="op">[</span></span>
-<span id="cb35-96"><a href="#cb35-96" aria-hidden="true" tabindex="-1"></a>        wn:category <span class="st">&quot;penn&quot;</span> <span class="op">;</span></span>
-<span id="cb35-97"><a href="#cb35-97" aria-hidden="true" tabindex="-1"></a>        rdf:value <span class="st">&quot;NNS&quot;</span> </span>
-<span id="cb35-98"><a href="#cb35-98" aria-hidden="true" tabindex="-1"></a>    <span class="op">]</span></span>
-<span id="cb35-99"><a href="#cb35-99" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
-<span id="cb35-100"><a href="#cb35-100" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:noun <span class="op">;</span></span>
-<span id="cb35-101"><a href="#cb35-101" aria-hidden="true" tabindex="-1"></a>  wn:sense <span class="st">&lt;#example-sv-2-n-1&gt;</span> <span class="op">.</span></span>
-<span id="cb35-102"><a href="#cb35-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-103"><a href="#cb35-103" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-sv-2-n-1&gt;</span> a ontolex:LexicalSense <span class="op">;</span></span>
-<span id="cb35-104"><a href="#cb35-104" aria-hidden="true" tabindex="-1"></a>  ontolex:reference <span class="st">&lt;#example-en-1-n&gt;</span> <span class="op">;</span></span>
-<span id="cb35-105"><a href="#cb35-105" aria-hidden="true" tabindex="-1"></a>  wn:example <span class="op">[</span></span>
-<span id="cb35-106"><a href="#cb35-106" aria-hidden="true" tabindex="-1"></a>    rdf:value <span class="st">&quot;Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför&quot;</span>@sv <span class="op">;</span></span>
-<span id="cb35-107"><a href="#cb35-107" aria-hidden="true" tabindex="-1"></a>    dc:source <span class="st">&quot;Europarl Corpus&quot;</span></span>
-<span id="cb35-108"><a href="#cb35-108" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">.</span></span></code></pre></div>
+<div class="sourceCode" id="cb41"><pre
+class="sourceCode sparql"><code class="sourceCode sparql"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-en&gt;</span> a lime:Lexicon <span class="op">;</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  rdfs:label <span class="st">&quot;Example wordnet (English)&quot;</span>@en <span class="op">;</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  dc:language <span class="st">&quot;en&quot;</span> <span class="op">;</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  schema:email <span class="st">&quot;john@mccr.ae&quot;</span> <span class="op">;</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  cc:license <span class="st">&lt;https://creativecommons.org/publicdomain/zero/1.0/&gt;</span> <span class="op">;</span></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>  owl:versionInfo <span class="st">&quot;1.0&quot;</span> <span class="op">;</span></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>  schema:citation <span class="st">&quot;CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).&quot;</span> <span class="op">;</span></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  schema:url <span class="st">&quot;http://globalwordnet.github.io/schemas/&quot;</span> <span class="op">;</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  dc:publisher <span class="st">&quot;Global Wordnet Association&quot;</span> <span class="op">;</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>  lime:entry <span class="st">&lt;#w1&gt;</span><span class="op">,</span> <span class="st">&lt;#w2&gt;</span><span class="op">,</span> <span class="st">&lt;#w3&gt;</span> <span class="op">.</span></span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#w1&gt;</span> a ontolex:LexicalEntry <span class="op">;</span></span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>  ontolex:canonicalForm <span class="op">[</span></span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>    ontolex:writtenRep <span class="st">&quot;grandfather&quot;</span>@en</span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:noun <span class="op">;</span></span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a>  ontolex:sense <span class="st">&lt;#example-en-10161911-n-1&gt;</span> <span class="op">.</span></span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-en-10161911-n-1&gt;</span>  a ontolex:LexicalSense <span class="op">;</span></span>
+<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a>  ontolex:reference <span class="st">&lt;#example-en-10161911-n&gt;</span> <span class="op">.</span></span>
+<span id="cb41-21"><a href="#cb41-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-22"><a href="#cb41-22" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#w2&gt;</span> a ontolex:LexicalEntry <span class="op">;</span></span>
+<span id="cb41-23"><a href="#cb41-23" aria-hidden="true" tabindex="-1"></a>  ontolex:canonicalForm <span class="op">[</span></span>
+<span id="cb41-24"><a href="#cb41-24" aria-hidden="true" tabindex="-1"></a>    ontolex:writtenRep <span class="st">&quot;paternal grandfather&quot;</span>@en</span>
+<span id="cb41-25"><a href="#cb41-25" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
+<span id="cb41-26"><a href="#cb41-26" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:noun <span class="op">;</span></span>
+<span id="cb41-27"><a href="#cb41-27" aria-hidden="true" tabindex="-1"></a>  ontolex:sense <span class="st">&lt;#example-en-1-n-1&gt;</span> <span class="op">.</span></span>
+<span id="cb41-28"><a href="#cb41-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-29"><a href="#cb41-29" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-en-1-n-1&gt;</span> a ontolex:LexicalSense <span class="op">;</span></span>
+<span id="cb41-30"><a href="#cb41-30" aria-hidden="true" tabindex="-1"></a>  ontolex:reference <span class="st">&lt;#example-en-1-n&gt;</span> <span class="op">.</span></span>
+<span id="cb41-31"><a href="#cb41-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-32"><a href="#cb41-32" aria-hidden="true" tabindex="-1"></a><span class="op">[]</span> a vartrans:SenseRelation <span class="op">;</span></span>
+<span id="cb41-33"><a href="#cb41-33" aria-hidden="true" tabindex="-1"></a>  vartrans:source <span class="st">&lt;#example-en-1-n-1&gt;</span> <span class="op">;</span></span>
+<span id="cb41-34"><a href="#cb41-34" aria-hidden="true" tabindex="-1"></a>  vartrans:category wn:derivation <span class="op">;</span></span>
+<span id="cb41-35"><a href="#cb41-35" aria-hidden="true" tabindex="-1"></a>  vartrans:target <span class="st">&lt;#example-en-10161911-n-1&gt;</span> <span class="op">;</span></span>
+<span id="cb41-36"><a href="#cb41-36" aria-hidden="true" tabindex="-1"></a>  dc:creator <span class="st">&quot;John McCrae&quot;</span>@en <span class="op">.</span></span>
+<span id="cb41-37"><a href="#cb41-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-38"><a href="#cb41-38" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#w3&gt;</span> a ontolex:LexicalEntry <span class="op">;</span></span>
+<span id="cb41-39"><a href="#cb41-39" aria-hidden="true" tabindex="-1"></a>  ontolex:canonicalForm <span class="op">[</span></span>
+<span id="cb41-40"><a href="#cb41-40" aria-hidden="true" tabindex="-1"></a>    ontolex:writtenRep <span class="st">&quot;pay&quot;</span>@en</span>
+<span id="cb41-41"><a href="#cb41-41" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
+<span id="cb41-42"><a href="#cb41-42" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:verb <span class="op">;</span></span>
+<span id="cb41-43"><a href="#cb41-43" aria-hidden="true" tabindex="-1"></a>  synsem:synBehavior <span class="st">&lt;#transitive&gt;</span><span class="op">,</span> <span class="st">&lt;#intransitive&gt;</span> <span class="op">.</span></span>
+<span id="cb41-44"><a href="#cb41-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-45"><a href="#cb41-45" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#intransitive&gt;</span> rdfs:label <span class="st">&quot;Somebody ----s&quot;</span>@en <span class="op">.</span></span>
+<span id="cb41-46"><a href="#cb41-46" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#transitive&gt;</span> rdfs:label <span class="st">&quot;Somebody ----s somebody&quot;</span>@en <span class="op">.</span></span>
+<span id="cb41-47"><a href="#cb41-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-48"><a href="#cb41-48" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-en-10161911-n&gt;</span> a ontolex:LexicalConcept <span class="op">;</span></span>
+<span id="cb41-49"><a href="#cb41-49" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:noun <span class="op">;</span></span>
+<span id="cb41-50"><a href="#cb41-50" aria-hidden="true" tabindex="-1"></a>  skos:inScheme <span class="st">&lt;#example-en&gt;</span> <span class="op">;</span></span>
+<span id="cb41-51"><a href="#cb41-51" aria-hidden="true" tabindex="-1"></a>  wn:ili iliid:i90287 <span class="op">;</span></span>
+<span id="cb41-52"><a href="#cb41-52" aria-hidden="true" tabindex="-1"></a>  wn:definition <span class="op">[</span></span>
+<span id="cb41-53"><a href="#cb41-53" aria-hidden="true" tabindex="-1"></a>    rdf:value <span class="st">&quot;the father of your father or mother&quot;</span>@en</span>
+<span id="cb41-54"><a href="#cb41-54" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
+<span id="cb41-55"><a href="#cb41-55" aria-hidden="true" tabindex="-1"></a>  wn:memberList <span class="op">(</span> <span class="st">&lt;#example-en-1016911-n-1&gt;</span> <span class="st">&lt;#example-en-1-n-1&gt;</span> <span class="op">)</span> <span class="op">.</span></span>
+<span id="cb41-56"><a href="#cb41-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-57"><a href="#cb41-57" aria-hidden="true" tabindex="-1"></a><span class="op">[]</span></span>
+<span id="cb41-58"><a href="#cb41-58" aria-hidden="true" tabindex="-1"></a>  vartrans:source <span class="st">&lt;#example-en-10161911-n&gt;</span> <span class="op">;</span></span>
+<span id="cb41-59"><a href="#cb41-59" aria-hidden="true" tabindex="-1"></a>  vartrans:category wn:hypernym <span class="op">;</span></span>
+<span id="cb41-60"><a href="#cb41-60" aria-hidden="true" tabindex="-1"></a>  vartrans:target <span class="st">&lt;#example-en-10162692-n&gt;</span> <span class="op">.</span></span>
+<span id="cb41-61"><a href="#cb41-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-62"><a href="#cb41-62" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-en-1-n&gt;</span> a ontolex:LexicalConcept <span class="op">;</span></span>
+<span id="cb41-63"><a href="#cb41-63" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:noun <span class="op">;</span></span>
+<span id="cb41-64"><a href="#cb41-64" aria-hidden="true" tabindex="-1"></a>  skos:inScheme <span class="st">&lt;#example-en&gt;</span> <span class="op">;</span></span>
+<span id="cb41-65"><a href="#cb41-65" aria-hidden="true" tabindex="-1"></a>  wn:definition <span class="op">[</span></span>
+<span id="cb41-66"><a href="#cb41-66" aria-hidden="true" tabindex="-1"></a>    rdf:value <span class="st">&quot;the father of your father or mother&quot;</span>@en</span>
+<span id="cb41-67"><a href="#cb41-67" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
+<span id="cb41-68"><a href="#cb41-68" aria-hidden="true" tabindex="-1"></a>  wn:iliDefinition <span class="op">[</span></span>
+<span id="cb41-69"><a href="#cb41-69" aria-hidden="true" tabindex="-1"></a>    rdf:value <span class="st">&quot;the father of your father or mother&quot;</span>@en <span class="op">;</span></span>
+<span id="cb41-70"><a href="#cb41-70" aria-hidden="true" tabindex="-1"></a>    dc:source <span class="st">&quot;https://en.wiktionary.org/wiki/farfar&quot;</span></span>
+<span id="cb41-71"><a href="#cb41-71" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">.</span></span>
+<span id="cb41-72"><a href="#cb41-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-73"><a href="#cb41-73" aria-hidden="true" tabindex="-1"></a><span class="op">[]</span></span>
+<span id="cb41-74"><a href="#cb41-74" aria-hidden="true" tabindex="-1"></a>  vartrans:source <span class="st">&lt;#example-en-1-n&gt;</span> <span class="op">;</span></span>
+<span id="cb41-75"><a href="#cb41-75" aria-hidden="true" tabindex="-1"></a>  vartrans:category wn:hypernym <span class="op">;</span></span>
+<span id="cb41-76"><a href="#cb41-76" aria-hidden="true" tabindex="-1"></a>  vartrans:target <span class="st">&lt;#example-en-10162692-n&gt;</span> <span class="op">.</span></span>
+<span id="cb41-77"><a href="#cb41-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-78"><a href="#cb41-78" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-sv&gt;</span> a lime:Lexicon <span class="op">;</span></span>
+<span id="cb41-79"><a href="#cb41-79" aria-hidden="true" tabindex="-1"></a>  rdfs:label <span class="st">&quot;Example wordnet (Swedish)&quot;</span>@sv <span class="op">;</span></span>
+<span id="cb41-80"><a href="#cb41-80" aria-hidden="true" tabindex="-1"></a>  dc:language <span class="st">&quot;sv&quot;</span> <span class="op">;</span></span>
+<span id="cb41-81"><a href="#cb41-81" aria-hidden="true" tabindex="-1"></a>  schema:email <span class="st">&quot;john@mccr.ae&quot;</span> <span class="op">;</span></span>
+<span id="cb41-82"><a href="#cb41-82" aria-hidden="true" tabindex="-1"></a>  cc:license <span class="st">&lt;https://creativecommons.org/publicdomain/zero/1.0/&gt;</span> <span class="op">;</span></span>
+<span id="cb41-83"><a href="#cb41-83" aria-hidden="true" tabindex="-1"></a>  owl:versionInfo <span class="st">&quot;1.0&quot;</span> <span class="op">;</span></span>
+<span id="cb41-84"><a href="#cb41-84" aria-hidden="true" tabindex="-1"></a>  schema:citation <span class="st">&quot;CILI: the Collaborative Interlingual Index. Francis Bond, Piek Vossen, John P. McCrae and Christiane Fellbaum, Proceedings of the Global WordNet Conference 2016, (2016).&quot;</span> <span class="op">;</span></span>
+<span id="cb41-85"><a href="#cb41-85" aria-hidden="true" tabindex="-1"></a>  schema:url <span class="st">&quot;http://globalwordnet.github.io/schemas&quot;</span> <span class="op">;</span></span>
+<span id="cb41-86"><a href="#cb41-86" aria-hidden="true" tabindex="-1"></a>  dc:publisher <span class="st">&quot;Global Wordnet Association&quot;</span> <span class="op">;</span></span>
+<span id="cb41-87"><a href="#cb41-87" aria-hidden="true" tabindex="-1"></a>  lime:entry <span class="st">&lt;#w4&gt;</span> <span class="op">.</span></span>
+<span id="cb41-88"><a href="#cb41-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-89"><a href="#cb41-89" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#w4&gt;</span> a ontolex:LexicalEntry <span class="op">;</span></span>
+<span id="cb41-90"><a href="#cb41-90" aria-hidden="true" tabindex="-1"></a>  ontolex:canonicalForm <span class="op">[</span></span>
+<span id="cb41-91"><a href="#cb41-91" aria-hidden="true" tabindex="-1"></a>    ontolex:writtenRep <span class="st">&quot;farfar&quot;</span>@sv</span>
+<span id="cb41-92"><a href="#cb41-92" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
+<span id="cb41-93"><a href="#cb41-93" aria-hidden="true" tabindex="-1"></a>  ontolex:otherForm <span class="op">[</span></span>
+<span id="cb41-94"><a href="#cb41-94" aria-hidden="true" tabindex="-1"></a>    ontolex:writtenRep <span class="st">&quot;farfäder&quot;</span>@sv <span class="op">;</span></span>
+<span id="cb41-95"><a href="#cb41-95" aria-hidden="true" tabindex="-1"></a>    wn:tag <span class="op">[</span></span>
+<span id="cb41-96"><a href="#cb41-96" aria-hidden="true" tabindex="-1"></a>        wn:category <span class="st">&quot;penn&quot;</span> <span class="op">;</span></span>
+<span id="cb41-97"><a href="#cb41-97" aria-hidden="true" tabindex="-1"></a>        rdf:value <span class="st">&quot;NNS&quot;</span></span>
+<span id="cb41-98"><a href="#cb41-98" aria-hidden="true" tabindex="-1"></a>    <span class="op">]</span></span>
+<span id="cb41-99"><a href="#cb41-99" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>
+<span id="cb41-100"><a href="#cb41-100" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:noun <span class="op">;</span></span>
+<span id="cb41-101"><a href="#cb41-101" aria-hidden="true" tabindex="-1"></a>  ontolex:sense <span class="st">&lt;#example-sv-2-n-1&gt;</span> <span class="op">.</span></span>
+<span id="cb41-102"><a href="#cb41-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-103"><a href="#cb41-103" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-sv-2-n-1&gt;</span> a ontolex:LexicalSense <span class="op">;</span></span>
+<span id="cb41-104"><a href="#cb41-104" aria-hidden="true" tabindex="-1"></a>  ontolex:reference <span class="st">&lt;#example-en-1-n&gt;</span> <span class="op">;</span></span>
+<span id="cb41-105"><a href="#cb41-105" aria-hidden="true" tabindex="-1"></a>  wn:example <span class="op">[</span></span>
+<span id="cb41-106"><a href="#cb41-106" aria-hidden="true" tabindex="-1"></a>    rdf:value <span class="st">&quot;Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför&quot;</span>@sv <span class="op">;</span></span>
+<span id="cb41-107"><a href="#cb41-107" aria-hidden="true" tabindex="-1"></a>    dc:source <span class="st">&quot;Europarl Corpus&quot;</span></span>
+<span id="cb41-108"><a href="#cb41-108" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">.</span></span></code></pre></div>
+<p><strong>Lexicon Extensions in RDF</strong></p>
+<p>A lexicon extension is an instance of
+<code>wn:LexiconExtension</code>, a subclass of
+<code>lime:Lexicon</code>, and carries a <code>wn:extends</code>
+property pointing to a blank node that gives the <code>wn:ref</code>
+(identifier) and <code>owl:versionInfo</code> (version) of the base
+lexicon:</p>
+<div class="sourceCode" id="cb42"><pre
+class="sourceCode sparql"><code class="sourceCode sparql"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#ewn-cs-example&gt;</span> a wn:LexiconExtension <span class="op">;</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  rdfs:label <span class="st">&quot;English WordNet Computer Science Terms (example)&quot;</span>@en <span class="op">;</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  dc:language <span class="st">&quot;en&quot;</span> <span class="op">;</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  schema:email <span class="st">&quot;goodmami@uw.edu&quot;</span> <span class="op">;</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  cc:license <span class="st">&lt;https://creativecommons.org/publicdomain/zero/1.0/&gt;</span> <span class="op">;</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  owl:versionInfo <span class="st">&quot;1.0&quot;</span> <span class="op">;</span></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  wn:extends <span class="op">[</span> wn:ref <span class="st">&quot;ewn&quot;</span> <span class="op">;</span> owl:versionInfo <span class="st">&quot;2020&quot;</span> <span class="op">]</span> <span class="op">;</span></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  lime:entry <span class="st">&lt;#ewn-process-n&gt;</span> <span class="op">;</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>  skos:member <span class="st">&lt;#ewn-20000123-n&gt;</span> <span class="op">.</span></span></code></pre></div>
+<p>Unlike the XML and JSON forms, RDF does not need a separate class for
+“external” lexical entries, senses or synsets. Since resources are
+identified by URI rather than by position in a tree, a lexicon extension
+simply asserts further triples about the identifiers of the base
+lexicon’s <code>ontolex:LexicalEntry</code>,
+<code>ontolex:LexicalSense</code> and
+<code>ontolex:LexicalConcept</code> resources, and these merge
+automatically with the base lexicon’s own triples about the same
+URIs:</p>
+<div class="sourceCode" id="cb43"><pre
+class="sourceCode sparql"><code class="sourceCode sparql"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#ewn-process-n&gt;</span> a ontolex:LexicalEntry <span class="op">;</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  ontolex:sense <span class="st">&lt;#ewn-process-n-20000123&gt;</span> <span class="op">.</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#ewn-process-n-20000123&gt;</span> a ontolex:LexicalSense <span class="op">;</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  ontolex:reference <span class="st">&lt;#ewn-20000123-n&gt;</span> <span class="op">.</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#ewn-20000123-n&gt;</span> a ontolex:LexicalConcept <span class="op">;</span></span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>  wn:definition <span class="op">[</span> rdf:value <span class="st">&quot;a running instance of a computer program&quot;</span>@en <span class="op">]</span> <span class="op">;</span></span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>  skos:inScheme <span class="st">&lt;#ewn-cs-example&gt;</span> <span class="op">.</span></span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a><span class="op">[]</span></span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>  vartrans:source <span class="st">&lt;#ewn-20000123-n&gt;</span> <span class="op">;</span></span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>  vartrans:category wn:hypernym <span class="op">;</span></span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>  vartrans:target <span class="st">&lt;#ewn-06581154-n&gt;</span> <span class="op">.</span></span></code></pre></div>
+<p>A <code>wn:requires</code> property, with the same
+<code>wn:ref</code>/<code>owl:versionInfo</code> blank node shape as
+<code>wn:extends</code>, may be used on either a
+<code>lime:Lexicon</code> or a <code>wn:LexiconExtension</code> to
+indicate another lexicon that should be loaded to fully interpret this
+one.</p>
 </body>
 </html>

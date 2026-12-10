@@ -1,6 +1,6 @@
 @prefix cc: <http://creativecommons.org/ns#> .
-@prefix dc: <http://purl.org/dc/elements/1.1/> .
-@prefix ili: <http://ili.globalwordnet.org/ili/> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix iliid: <http://ili.globalwordnet.org/ili/> .
 @prefix lime: <http://www.w3.org/ns/lemon/lime#> .
 @prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -10,7 +10,7 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix synsem: <http://www.w3.org/ns/lemon/synsem#> .
 @prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .
-@prefix wn: <http://globalwordnet.github.io/schemas/wn#> .
+@prefix wn: <https://globalwordnet.github.io/schemas/wn#> .
 
 <#example-en> a lime:Lexicon ;
   rdfs:label "Example wordnet (English)"@en ;
@@ -43,7 +43,7 @@
 <#example-en-1-n-1> a ontolex:LexicalSense ;
   ontolex:reference <#example-en-1-n> .
 
-[] a ontolex:Sense ;
+[] a vartrans:SenseRelation ;
   vartrans:source <#example-en-1-n-1> ;
   vartrans:category wn:derivation ;
   vartrans:target <#example-en-10161911-n-1> ;
@@ -62,7 +62,7 @@
 <#example-en-10161911-n> a ontolex:LexicalConcept ;
   wn:partOfSpeech wn:noun ;
   skos:inScheme <#example-en> ;
-  wn:ili ili:i90287 ;
+  wn:ili iliid:i90287 ;
   wn:definition [
     rdf:value "the father of your father or mother"@en
   ] .
@@ -111,11 +111,12 @@
     ]
   ] ;
   wn:partOfSpeech wn:noun ;
-  wn:sense <#example-sv-2-n-1> .
+  ontolex:sense <#example-sv-2-n-1> .
 
 <#example-sv-2-n-1> a ontolex:LexicalSense ;
   ontolex:reference <#example-en-1-n> ;
   wn:example [
     rdf:value "Jag vill berätta för er att min farfar var svensk beredskapssoldat vid norska gränsen under andra världskriget, ett krig som Sverige stod utanför"@sv ;
+    wn:offsets "32:38" ;
     dc:source "Europarl Corpus"
   ] .
