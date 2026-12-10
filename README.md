@@ -17,3 +17,11 @@ Building the metadata
     rapper -i turtle -o rdfxml-abbrev wn-simple-$VERSION.ttl > wn-simple.rdf
     rapper -i turtle -o rdfxml-abbrev nomlex-$VERSION.ttl > nomlex.rdf
 
+Testing
+-------
+
+The schemas, ontologies and examples are checked by GitHub Actions on every
+pull request. To run the same checks locally:
+
+    pip install -r scripts/requirements.txt
+    python scripts/validate.py
