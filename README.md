@@ -9,7 +9,7 @@ Building the metadata
 
 `index.html` is constructed with PanDoc
 
-    pandoc -t html -H template/header -A template/afterbody -B template/beforebody --shift-heading-level-by=-1 index.md > index.html
+    bash mkindex.sh
 
 `wn.rdf` is generated from the Turtle with Rapper
 
