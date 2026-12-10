@@ -1043,7 +1043,7 @@ class="sourceCode json"><code class="sourceCode json"><span id="cb32-1"><a href=
 <span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="er">}],</span></span></code></pre></div>
 <p>Synsets are listed under the <code>synset</code> property. A synset
 requires only an <code>@id</code>. It may take an <code>ili</code> which
-is a code from the CILI (starting with <code>ili:i</code>), a
+is a code from the CILI (starting with <code>iliid:i</code>), a
 <code>definition</code>, an <code>iliDefinition</code> (which must be
 given in English), <code>status</code>, <code>confidenceScore</code>,
 <code>relations</code> and Dublin Core properties.</p>
@@ -1054,7 +1054,7 @@ only a <code>iliDefinition</code>.</p>
 class="sourceCode json"><code class="sourceCode json"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;synset&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;example-en-10161911-n&quot;</span><span class="fu">,</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;partOfSpeech&quot;</span><span class="fu">:</span> <span class="st">&quot;noun&quot;</span><span class="fu">,</span></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;ili&quot;</span><span class="fu">:</span> <span class="st">&quot;ili:i90287&quot;</span><span class="fu">,</span></span></code></pre></div>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;ili&quot;</span><span class="fu">:</span> <span class="st">&quot;iliid:i90287&quot;</span><span class="fu">,</span></span></code></pre></div>
 <p>Definitions must have a <code>gloss</code> and may be have a
 <code>language</code>, in addition, <code>status</code>,
 <code>confidenceScore</code> and Dublin Core properties may be added. An
@@ -1218,7 +1218,7 @@ RDF.</p>
 <p>The standard namespaces are</p>
 <div class="sourceCode" id="cb40"><pre
 class="sourceCode sparql"><code class="sourceCode sparql"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>@prefix dc: <span class="st">&lt;http://purl.org/dc/terms/&gt;</span> <span class="op">.</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>@prefix ili: <span class="st">&lt;http://ili.globalwordnet.org/ili/&gt;</span> <span class="op">.</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>@prefix iliid: <span class="st">&lt;http://ili.globalwordnet.org/ili/&gt;</span> <span class="op">.</span></span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>@prefix lime: <span class="st">&lt;http://www.w3.org/ns/lemon/lime#&gt;</span> <span class="op">.</span></span>
 <span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>@prefix ontolex: <span class="st">&lt;http://www.w3.org/ns/lemon/ontolex#&gt;</span> <span class="op">.</span></span>
 <span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>@prefix owl: <span class="st">&lt;http://www.w3.org/2002/07/owl#&gt;</span> <span class="op">.</span></span>
@@ -1304,7 +1304,7 @@ class="sourceCode sparql"><code class="sourceCode sparql"><span id="cb41-1"><a h
 <span id="cb41-48"><a href="#cb41-48" aria-hidden="true" tabindex="-1"></a><span class="st">&lt;#example-en-10161911-n&gt;</span> a ontolex:LexicalConcept <span class="op">;</span></span>
 <span id="cb41-49"><a href="#cb41-49" aria-hidden="true" tabindex="-1"></a>  wn:partOfSpeech wn:noun <span class="op">;</span></span>
 <span id="cb41-50"><a href="#cb41-50" aria-hidden="true" tabindex="-1"></a>  skos:inScheme <span class="st">&lt;#example-en&gt;</span> <span class="op">;</span></span>
-<span id="cb41-51"><a href="#cb41-51" aria-hidden="true" tabindex="-1"></a>  wn:ili ili:i90287 <span class="op">;</span></span>
+<span id="cb41-51"><a href="#cb41-51" aria-hidden="true" tabindex="-1"></a>  wn:ili iliid:i90287 <span class="op">;</span></span>
 <span id="cb41-52"><a href="#cb41-52" aria-hidden="true" tabindex="-1"></a>  wn:definition <span class="op">[</span></span>
 <span id="cb41-53"><a href="#cb41-53" aria-hidden="true" tabindex="-1"></a>    rdf:value <span class="st">&quot;the father of your father or mother&quot;</span>@en</span>
 <span id="cb41-54"><a href="#cb41-54" aria-hidden="true" tabindex="-1"></a>  <span class="op">]</span> <span class="op">;</span></span>

@@ -707,7 +707,7 @@ The syntactic behavior is given here as follows:
  
 Synsets are listed under the `synset` property.
 A synset requires only an `@id`. It may take an `ili` which is a code from the 
-CILI (starting with `ili:i`), a `definition`, an `iliDefinition` (which must 
+CILI (starting with `iliid:i`), a `definition`, an `iliDefinition` (which must 
 be given in English), `status`, `confidenceScore`, `relations` and Dublin Core properties.
 
 In contrast to the XML form the `ili` is optional. If there is no match omit this
@@ -717,7 +717,7 @@ tag, if you wish to propose a new synset add only a `iliDefinition`.
 "synset": [{
     "@id": "example-en-10161911-n",
     "partOfSpeech": "noun",
-    "ili": "ili:i90287",
+    "ili": "iliid:i90287",
 ```
 
 Definitions must have a `gloss` and may be have a `language`, in addition, 
@@ -888,7 +888,7 @@ The standard namespaces are
 
 ```sparql
 @prefix dc: <http://purl.org/dc/terms/> .
-@prefix ili: <http://ili.globalwordnet.org/ili/> .
+@prefix iliid: <http://ili.globalwordnet.org/ili/> .
 @prefix lime: <http://www.w3.org/ns/lemon/lime#> .
 @prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -971,7 +971,7 @@ A more extended example is given here:
 <#example-en-10161911-n> a ontolex:LexicalConcept ;
   wn:partOfSpeech wn:noun ;
   skos:inScheme <#example-en> ;
-  wn:ili ili:i90287 ;
+  wn:ili iliid:i90287 ;
   wn:definition [
     rdf:value "the father of your father or mother"@en
   ] ;
