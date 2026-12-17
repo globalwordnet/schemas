@@ -122,7 +122,7 @@
         <Synset id="example-en-10162692-n" ili="i90292" partOfSpeech="n">
         </Synset>
     </Lexicon>
-    <Lexicon id="example_sv"
+    <Lexicon id="example-sv"
              label="Example wordnet (Swedish)"
              language="sv" 
              email="john@mccr.ae"

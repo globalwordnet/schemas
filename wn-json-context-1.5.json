@@ -44,7 +44,7 @@
         "note": { "@id": "wn:note" },
         "sourceSense": { "@id": "wn:sourceSense", "@type": "@id" },
         "category": { "@id": "wn:category" },
-        "members": { "@id": "wn:memberList", "@container": "@list" },
+        "members": { "@id": "wn:memberList", "@type": "@id", "@container": "@list" },
         "lexfile": { "@id": "wn:lexfile" },
         "pronunciation": { "@id": "wn:pronunciation", "@type": "@id" },
         "variety": { "@id": "wn:variety", "@type": "@id" },
