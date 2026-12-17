@@ -191,7 +191,7 @@ have an ID that starts with ID of the lexicon followed by a dash, e.g., `example
 
 ```xml
 <Synset id="example-en-10161911-n" ili="i90287" partOfSpeech="n"
-    members="example-en-10161911-n-1 example-en-1-n-1">
+    members="example-en-10161911-n-1">
     <Definition>
         the father of your father or mother
     </Definition>
@@ -770,7 +770,7 @@ Synset relations are given as for sense relations except the `target` must be th
 Indicate the members and the order they occur in:
 
 ```json
-      "members": ["example-en-10161911-n-1", "example-en-1-n-1"]
+      "members": ["example-en-10161911-n-1"]
   }, {
       "@id": "example-en-1-n",
       "partOfSpeech": "noun",
@@ -981,7 +981,7 @@ A more extended example is given here:
   wn:definition [
     rdf:value "the father of your father or mother"@en
   ] ;
-  wn:memberList ( <#example-en-1016911-n-1> <#example-en-1-n-1> ) .
+  wn:memberList ( <#example-en-10161911-n-1> ) .
 
 []
   vartrans:source <#example-en-10161911-n> ;
